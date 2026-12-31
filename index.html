@@ -120,6 +120,12 @@
   .horo-teaser h2{margin:0 0 4px}
   .horo-teaser p{margin:6px auto 0;max-width:600px;color:#fff6e0;font-size:19px;line-height:1.55}
   .horo-teaser .horo-cta{display:inline-flex;align-items:center;gap:9px;min-height:52px;margin-top:20px;padding:8px 28px;border-radius:999px;font-size:19px;font-weight:600;color:#fff6da;border:var(--gold-border);background:linear-gradient(120deg,rgba(124,58,237,.78),rgba(219,39,119,.78));box-shadow:0 0 22px rgba(245,197,81,.3),0 10px 28px rgba(0,0,0,.4)}
+  .astro-grid{display:grid;grid-template-columns:1fr;gap:24px;max-width:1040px;margin:52px auto 0}
+  .astro-grid .horo-teaser{display:flex;flex-direction:column;align-items:center;max-width:none;margin:0;padding:26px 24px 24px}
+  .astro-grid .horo-teaser h2{font-size:clamp(42px,6vw,52px)}
+  .astro-grid .horo-teaser .horo-cta{margin-top:auto}
+  .astro-grid .horo-teaser p:not(.label):not(.horo-date){margin-bottom:20px}
+  @media(min-width:900px){.astro-grid{grid-template-columns:repeat(3,1fr)}}
   .about,.contact{max-width:760px;margin:44px auto 0;text-align:center;border:var(--gold-border);background:var(--panel-bg);backdrop-filter:blur(2px) saturate(1.12);-webkit-backdrop-filter:blur(2px) saturate(1.12);box-shadow:var(--panel-glow);border-radius:26px;padding:26px 28px 24px;scroll-margin-top:20px}
   .about p,.contact p{margin:8px auto 0;max-width:640px;color:#fff6e0;font-size:20px;line-height:1.6}
   .contact .mail-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;max-width:100%;margin-top:20px;padding:8px 28px;border-radius:999px;font-size:19px;font-weight:600;color:#fff6da;text-decoration:none;overflow-wrap:anywhere;border:var(--gold-border);background:linear-gradient(120deg,rgba(255,106,0,.78),rgba(255,46,136,.78));box-shadow:0 0 22px rgba(245,197,81,.3),0 10px 28px rgba(0,0,0,.4);transition:transform .15s,box-shadow .15s}
@@ -279,10 +285,10 @@
             <span class="cta">View Enchanted Storybook <span class="arrow" aria-hidden="true">→</span></span>
           </div>
         </a>
-        <article class="product rainbow" aria-label="Rainbow Rush Tarot — coming soon">
+        <a class="product rainbow" href="../rainbow-rush-tarot/" aria-label="Rainbow Rush Tarot — view this deck">
           <div class="bg" aria-hidden="true"></div><div class="veil" aria-hidden="true"></div>
           <div class="body">
-            <div class="topline"><span class="deck-no">Deck No. 04 · The Rainbow</span><span class="status">Coming Soon</span></div>
+            <div class="topline"><span class="deck-no">Deck No. 04 · The Rainbow</span><span class="status">Complete Deck</span></div>
             <div class="fan">
               <img class="left" src="assets/37a64d824717.webp" alt="">
               <img class="right" src="assets/a2cd16cd158c.webp" alt="">
@@ -290,26 +296,40 @@
             </div>
             <h3>Rainbow Rush Tarot</h3>
             <p class="tag">Rainbow Collection · Beginner Friendly</p>
-            <p>All the color, all the sparkle — a neon rainbow rush of joy is on its way to you.</p>
+            <p>All the color, all the sparkle — a neon rainbow rush of joy, ready to read.</p>
             <ul class="facts">
               <li><span class="g">✦</span><span><strong>78 reading cards</strong></span></li>
               <li><span class="g">✦</span><span><strong>2 bonus keepsake cards</strong></span></li>
               <li><span class="g">✦</span><span><strong>Upright and reversed meanings</strong> on every card</span></li>
-              <li><span class="g">✦</span><span><strong>Coming soon</strong> — check back for updates</span></li>
+              <li><span class="g">✦</span><span><strong>Zodiac guidance</strong> included</span></li>
             </ul>
             <p class="price">Deck <strong>$65</strong> &nbsp;·&nbsp; Deck + 128-page guidebook <strong>$95</strong></p>
-            <span class="cta">Coming Soon</span>
+            <span class="cta">View Rainbow Rush <span class="arrow" aria-hidden="true">→</span></span>
           </div>
-        </article>
+        </a>
       </div>
     </section>
-    <a class="horo-teaser" href="../astrology/" aria-label="Daily Horoscope — check your sign on the Astrology page">
-      <p class="label">Written in the Stars</p>
-      <h2>Daily Horoscope</h2>
-      <p class="horo-date" id="horo-date"></p>
-      <p>The stars have something to say about your day. Find your sign and see what today is asking of you — fresh readings for all twelve signs, every single day.</p>
-      <span class="horo-cta">Check Your Sign <span aria-hidden="true">→</span></span>
-    </a>
+    <section class="astro-grid" aria-label="Astrology">
+      <a class="horo-teaser" href="../astrology/#daily-horoscope" aria-label="Daily Horoscope — check your sign on the Astrology page">
+        <p class="label">Written in the Stars</p>
+        <h2>Daily Horoscope</h2>
+        <p class="horo-date" id="horo-date"></p>
+        <p>The stars have something to say about your day. Find your sign and see what today is asking of you — fresh readings for all twelve signs, every single day.</p>
+        <span class="horo-cta">Check Your Sign <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="horo-teaser" href="../astrology/#compatibility" aria-label="Compatibility — check how your signs match up on the Astrology page">
+        <p class="label">Love &amp; Beyond</p>
+        <h2>Compatibility</h2>
+        <p>See how your signs really match up — romantic partners, friends, family, and coworkers. Pick two signs and find out where you spark, where you clash, and how to meet in the middle.</p>
+        <span class="horo-cta">Check Your Match <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="horo-teaser" href="../astrology/#every-sign" aria-label="Every Sign — meet all twelve zodiac signs on the Astrology page">
+        <p class="label">The Twelve Signs</p>
+        <h2>Every Sign</h2>
+        <p>Meet all twelve zodiac signs — their dates, elements, ruling planets, strengths, and what makes each one tick, from bold Aries all the way to dreamy Pisces.</p>
+        <span class="horo-cta">Meet Every Sign <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
     <section id="coming-soon" aria-labelledby="soon-heading">
       <div class="panel-head">
         <p class="label">More Magic Loading</p>
