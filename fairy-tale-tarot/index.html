@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Enchanted Storybook Tarot</title>
+<meta name="description" content="Enchanted Storybook Tarot — a rich, beginner-friendly 80-card storybook tarot deck (78 reading cards plus two bonus keepsakes) with upright and reversed meanings printed right on every card. Flip a card, learn the meanings, and browse the whole deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  :root{
+    --midnight:#030b21;--navy:#081c42;--royal:#0d2f5e;--emerald:#0b3d2e;--emerald2:#14624a;
+    --ruby:#7e1a30;--ruby2:#a32442;--gold:#e8b84b;--gold2:#f6d98a;--amber:#f0a832;
+    --cream:#fdf3d8;--parch:#f7ead0;--ink:#160f2e;
+  }
+  body{
+    margin:0;color:var(--cream);font-family:"EB Garamond",Georgia,serif;
+    background:#030b21;
+    min-height:100vh;overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  /* The page itself wears the card back: stone cottage, thatched roof,
+     lantern-lit windows, red roses, fireflies and crescent moon in the
+     deep midnight-blue forest, fixed behind the whole page. */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:url("../assets/0cf62405bce1.webp") center 24%/cover no-repeat;
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(820px 520px at 24% 8%,rgba(240,168,50,.16),transparent 62%),
+      radial-gradient(760px 560px at 88% 30%,rgba(163,36,66,.12),transparent 62%),
+      linear-gradient(180deg,rgba(2,8,26,.52) 0%,rgba(2,8,26,.74) 46%,rgba(2,10,24,.88) 100%);
+  }
+  #sparkles{position:fixed;inset:0;z-index:1;pointer-events:none}
+  .wrap{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:22px 16px 64px}
+  button,[role="button"],input{min-height:44px}
+  a:focus-visible,button:focus-visible,input:focus-visible,.card3d:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  header{
+    text-align:center;padding:36px 24px 32px;border-radius:26px;
+    border:2.5px solid var(--gold);
+    background:
+      linear-gradient(180deg,rgba(3,10,30,.48),rgba(3,10,30,.74) 78%),
+      url("../assets/0cf62405bce1.webp") center 20%/cover no-repeat;
+    box-shadow:0 28px 60px rgba(0,0,0,.65),inset 0 0 0 5px rgba(3,11,33,.82),inset 0 0 0 6.5px rgba(232,184,75,.5);
+  }
+  .brand{
+    display:flex;align-items:center;justify-content:center;gap:12px;
+    margin:0 auto 20px;max-width:640px;
+    font-family:Cinzel,serif;font-weight:800;font-size:clamp(21px,5.2vw,38px);
+    letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;
+    background:linear-gradient(180deg,#fff3cf 0%,var(--gold2) 42%,var(--gold) 68%,#b97e1e 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(0,0,0,.75)) drop-shadow(0 8px 22px rgba(232,184,75,.35));
+  }
+  .brand::before,.brand::after{content:"";flex:1;height:2px;min-width:12px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .brand .bstar{font-size:.52em;letter-spacing:0}
+  .moon{display:block;margin:0 auto 6px;width:64px;height:auto;filter:drop-shadow(0 0 18px rgba(232,184,75,.65))}
+  .worktitle{display:inline-block;font-family:Cinzel,serif;font-size:12.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);border:1.5px solid rgba(232,184,75,.65);border-radius:999px;padding:6px 16px;background:rgba(10,26,61,.65);margin-bottom:16px}
+  h1{
+    font-family:Cinzel,serif;font-weight:800;margin:0;line-height:1.04;
+    font-size:clamp(42px,9.5vw,78px);letter-spacing:.03em;
+    background:linear-gradient(180deg,#fff3cf 0%,var(--gold2) 38%,var(--gold) 62%,#b97e1e 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 rgba(0,0,0,.75)) drop-shadow(0 10px 26px rgba(232,184,75,.35));
+  }
+  .rule{display:flex;align-items:center;gap:14px;max-width:520px;margin:18px auto 0;color:var(--gold)}
+  .rule::before,.rule::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  .rule span{font-size:18px}
+  .tagline{margin:16px auto 0;max-width:660px;font-size:clamp(18px,2.8vw,21.5px);line-height:1.55;font-weight:500;color:#f3e7c8;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+  .tagline .hl{color:var(--gold2);font-weight:700}
+  .topnav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+  .topnav a{
+    color:var(--cream);text-decoration:none;font-family:Cinzel,serif;font-weight:700;
+    font-size:14.5px;letter-spacing:.06em;padding:11px 20px;min-height:46px;display:inline-flex;align-items:center;
+    background:linear-gradient(180deg,#12315e,#071a3d);border:2px solid var(--gold);border-radius:999px;
+    box-shadow:0 6px 18px rgba(0,0,0,.55),inset 0 1px 0 rgba(246,217,138,.35);
+    transition:transform .15s,box-shadow .15s,background .15s;
+  }
+  .topnav a:hover{transform:translateY(-2px);background:linear-gradient(180deg,#1a3a7d,#0e2350);box-shadow:0 10px 24px rgba(0,0,0,.6),0 0 18px rgba(232,184,75,.35)}
+
+  .panel{
+    background:
+      linear-gradient(180deg,rgba(5,16,42,.90),rgba(3,10,28,.95)),
+      url("../assets/0cf62405bce1.webp") center 30%/cover no-repeat;
+    border:2.5px solid var(--gold);border-radius:22px;
+    box-shadow:0 24px 55px rgba(0,0,0,.6),inset 0 0 0 5px rgba(5,13,36,.9),inset 0 0 0 6.5px rgba(232,184,75,.45);
+    padding:32px 30px 28px;position:relative;
+  }
+  .intro{max-width:840px;margin:40px auto 0;text-align:center}
+  .intro h2,.section-title{font-family:Cinzel,serif;font-weight:700;margin:0 0 12px;line-height:1.18;font-size:clamp(25px,4.8vw,36px);color:var(--gold2);text-shadow:0 3px 14px rgba(0,0,0,.7)}
+  .intro p{margin:0 auto;max-width:700px;font-size:18.5px;line-height:1.65;color:#efe2c2}
+  .intro p+p{margin-top:14px}
+  .intro strong{color:var(--gold2)}
+  .suits{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px;text-align:left}
+  .suit{border:2px solid rgba(232,184,75,.75);border-radius:16px;padding:15px 16px 13px;box-shadow:0 12px 26px rgba(0,0,0,.45)}
+  .suit h3{font-family:Cinzel,serif;font-weight:700;margin:0 0 4px;font-size:16.5px;letter-spacing:.03em;color:#fff}
+  .suit p{margin:0;font-size:16px;line-height:1.45;color:#f5ead2}
+  .suit.wands{background:linear-gradient(160deg,#6b3410,#7e1a30)}
+  .suit.cups{background:linear-gradient(160deg,#0d2f5e,#0b3d2e)}
+  .suit.swords{background:linear-gradient(160deg,#16305e,#1c2b4a)}
+  .suit.pentacles{background:linear-gradient(160deg,#0b3d2e,#274d1d)}
+  @media (max-width:680px){.suits{grid-template-columns:1fr 1fr}.panel{padding:26px 20px 22px}}
+  @media (max-width:400px){.suits{grid-template-columns:1fr}}
+
+  .stage,.browse{
+    border:2.5px solid rgba(232,184,75,.85);border-radius:26px;
+    background:
+      linear-gradient(180deg,rgba(4,13,36,.82),rgba(3,10,28,.92)),
+      url("../assets/0cf62405bce1.webp") center 34%/cover no-repeat;
+    box-shadow:0 24px 55px rgba(0,0,0,.6),inset 0 0 0 5px rgba(3,11,33,.78),inset 0 0 0 6.5px rgba(232,184,75,.4);
+  }
+  .stage{display:flex;flex-direction:column;align-items:center;margin-top:52px;scroll-margin-top:18px;padding:34px 20px 36px}
+  .section-head{text-align:center;margin-bottom:6px;padding:0 4px}
+  .kicker{display:inline-block;font-family:Cinzel,serif;font-weight:700;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:#1a1206;background:linear-gradient(180deg,var(--gold2),var(--gold));border:2px solid #8a5f14;border-radius:999px;padding:7px 18px;box-shadow:0 8px 20px rgba(0,0,0,.5);margin-bottom:14px}
+  .section-head p{margin:2px auto 0;max-width:600px;color:#ecdfbe;font-size:18px;line-height:1.55;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .persp{perspective:1400px;padding:18px 10px 8px}
+  .card3d{width:min(84vw,356px);aspect-ratio:4/7;position:relative;cursor:pointer;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .inner{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+  .face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,.7),0 0 0 2px rgba(232,184,75,.8),0 0 44px rgba(232,184,75,.22);background:#071331}
+  .face.back{transform:rotateY(180deg)}
+  .face .art,.face .art img{width:100%;height:100%;display:block}
+  .face .art img{object-fit:cover;pointer-events:none}
+  .shine{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 30%,rgba(255,240,200,.5) 50%,transparent 70%)}
+  .hint{margin:8px 0 0;font-size:16.5px;font-style:italic;color:#d9c894;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+  .hint .arr{color:var(--gold);font-style:normal}
+  .navrow{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+  .btn{
+    font-family:Cinzel,serif;font-weight:700;font-size:15px;letter-spacing:.05em;text-decoration:none;cursor:pointer;
+    color:var(--cream);background:linear-gradient(180deg,#122a5e,#0a1a3d);border:2px solid var(--gold);border-radius:999px;
+    padding:12px 24px;min-height:48px;display:inline-flex;align-items:center;box-shadow:0 8px 20px rgba(0,0,0,.55);
+    transition:transform .15s,box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(0,0,0,.6),0 0 18px rgba(232,184,75,.35)}
+  .btn.flip{background:linear-gradient(180deg,#14624a,#0b3d2e)}
+  .btn.draw{background:linear-gradient(180deg,var(--ruby2),var(--ruby));font-family:Cinzel,serif}
+  .count{text-align:center;min-width:104px}
+  .count span{display:block;font-family:Cinzel,serif;font-weight:800;font-size:21px;color:var(--gold2);text-shadow:0 2px 10px rgba(0,0,0,.8)}
+  .count small{display:block;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#cdbb8a;margin-top:1px}
+  .burst{position:absolute;pointer-events:none;z-index:5;text-shadow:0 0 12px currentColor}
+
+  .detail{max-width:840px;margin:44px auto 0;scroll-margin-top:18px}
+  .detail h2{font-family:Cinzel,serif;font-weight:800;margin:0;font-size:clamp(28px,5.4vw,40px);line-height:1.15;color:var(--gold2);text-shadow:0 3px 14px rgba(0,0,0,.7)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+  .tag{font-family:Cinzel,serif;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;border:1.5px solid rgba(232,184,75,.8);border-radius:999px;padding:6px 14px;background:rgba(11,61,46,.6)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .col{border:2px solid rgba(232,184,75,.7);border-radius:16px;padding:18px 19px 15px;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+  .col.up{background:linear-gradient(165deg,rgba(20,98,74,.88),rgba(7,44,33,.94))}
+  .col.rev{background:linear-gradient(165deg,rgba(140,28,52,.86),rgba(66,10,26,.94))}
+  .col h3{font-family:Cinzel,serif;margin:0 0 7px;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+  .col p{margin:0;font-size:19.5px;line-height:1.5;font-weight:600;color:#fdf6e0}
+  .col .plain{margin-top:10px;font-size:16.5px;font-weight:400;font-style:italic;color:#ecdfbe}
+  .bonus-quote{margin:6px 0 0;font-size:clamp(27px,5vw,38px);line-height:1.3;font-style:italic;font-weight:700;color:var(--gold2);text-shadow:0 3px 16px rgba(0,0,0,.8)}
+  .sym{margin:20px 0 0;font-size:18px;line-height:1.65;color:#efe2c2}
+  @media (max-width:620px){.cols{grid-template-columns:1fr}}
+
+  .browse{margin-top:56px;scroll-margin-top:18px;padding:34px 22px 36px}
+  .filters{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:24px}
+  .chip{font-family:Cinzel,serif;font-weight:700;font-size:13.5px;letter-spacing:.05em;cursor:pointer;color:var(--cream);
+    background:rgba(6,20,46,.85);border:2px solid rgba(232,184,75,.65);border-radius:999px;padding:10px 18px;min-height:44px;
+    transition:transform .14s,background .14s,color .14s}
+  .chip:hover{transform:translateY(-2px)}
+  .chip.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1206;border-color:#8a5f14}
+  .searchrow{max-width:520px;margin:18px auto 0}
+  .search{width:100%;font-family:"EB Garamond",serif;font-size:18.5px;color:var(--cream);
+    background:rgba(3,11,33,.88);border:2px solid rgba(232,184,75,.7);border-radius:999px;padding:12px 22px;min-height:50px}
+  .search::placeholder{color:#b7a678;font-style:italic}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:16px;margin-top:28px}
+  .mini{padding:0;border:2px solid rgba(232,184,75,.55);border-radius:14px;overflow:hidden;cursor:pointer;text-align:center;
+    background:#071331;box-shadow:0 14px 30px rgba(0,0,0,.5);transition:transform .16s,box-shadow .16s,border-color .16s;font-family:inherit}
+  .mini:hover{transform:translateY(-4px);border-color:var(--gold);box-shadow:0 20px 38px rgba(0,0,0,.6),0 0 20px rgba(232,184,75,.3)}
+  .mini.on{border-color:var(--gold);box-shadow:0 0 0 2.5px var(--gold),0 18px 36px rgba(0,0,0,.6),0 0 26px rgba(232,184,75,.45)}
+  .mini .art{display:block;aspect-ratio:4/7;overflow:hidden}
+  .mini .art img{width:100%;height:100%;object-fit:cover;display:block}
+  .mband{display:block;font-family:Cinzel,serif;font-weight:700;font-size:12.5px;letter-spacing:.03em;line-height:1.35;
+    color:var(--gold2);background:linear-gradient(180deg,#0a1e44,#050f28);padding:9px 6px 10px;border-top:1.5px solid rgba(232,184,75,.5)}
+  .empty{text-align:center;font-size:19px;font-style:italic;color:#ecdfbe;margin-top:30px}
+  @media (max-width:480px){.grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}}
+  @media (max-width:560px){header{padding:28px 16px 26px}.stage,.browse{padding:28px 14px 30px}footer{padding:30px 16px 26px}}
+
+  footer{
+    margin-top:70px;text-align:center;padding:36px 22px 30px;border-radius:26px;
+    border:2.5px solid rgba(232,184,75,.85);
+    background:
+      linear-gradient(180deg,rgba(4,13,36,.84),rgba(3,10,28,.94)),
+      url("../assets/0cf62405bce1.webp") center 72%/cover no-repeat;
+    box-shadow:0 24px 55px rgba(0,0,0,.6),inset 0 0 0 5px rgba(3,11,33,.78),inset 0 0 0 6.5px rgba(232,184,75,.4);
+  }
+  .gold-bar{height:3px;max-width:640px;margin:0 auto 26px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-radius:99px}
+  .fbrand{font-family:Cinzel,serif;font-weight:800;font-size:clamp(24px,5vw,32px);letter-spacing:.2em;text-transform:uppercase;color:var(--gold2);margin:0 0 6px;text-shadow:0 3px 14px rgba(0,0,0,.7),0 0 24px rgba(232,184,75,.35)}
+  .fdeck{font-family:Cinzel,serif;font-weight:700;font-size:19px;letter-spacing:.05em;color:var(--cream);margin:0 0 14px;text-shadow:0 3px 14px rgba(0,0,0,.7)}
+  footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 4px}
+  footer nav a{color:#ecdfbe;text-decoration:none;font-family:Cinzel,serif;font-weight:700;font-size:13.5px;letter-spacing:.06em;padding:10px 13px;min-height:44px;display:inline-flex;align-items:center}
+  footer nav a:hover{color:var(--gold2);text-decoration:underline}
+  footer p{max-width:680px;margin:14px auto 0;font-size:17.5px;line-height:1.65;color:#dccda6}
+  footer .copy{margin-top:18px;font-family:Cinzel,serif;font-weight:700;font-size:14.5px;letter-spacing:.05em;color:var(--gold2)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body id="top">
+<canvas id="sparkles" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header>
+    <p class="brand"><span class="bstar" aria-hidden="true">✦</span><span>Yenoh Tarot</span><span class="bstar" aria-hidden="true">✦</span></p>
+    <svg class="moon" viewBox="0 0 100 100" aria-hidden="true"><path d="M68 8 A42 42 0 1 0 92 66 A34 34 0 0 1 68 8Z" fill="#e8b84b"/><path d="M74 22l2.6 6.4 6.9.6-5.2 4.6 1.6 6.8-5.9-3.7-5.9 3.7 1.6-6.8-5.2-4.6 6.9-.6z" fill="#f6d98a"/></svg>
+    <div><span class="worktitle">by Tiara K McDaniel</span></div>
+    <h1>Enchanted Storybook Tarot</h1>
+    <div class="rule" aria-hidden="true"><span>✦</span></div>
+    <p class="tagline">Once upon a time, in a lantern-lit cottage at the edge of a deep, dark forest, a tarot deck learned to tell its own story — <span class="hl">upright and reversed meanings printed right on every card.</span> No memorizing, no guesswork. Just shuffle and read.</p>
+    <nav class="topnav" aria-label="Main">
+      <a href="../tiara-k-mcdaniel-tarot-decks-home/">Home</a>
+      <a href="#stage">Flip a Card</a>
+      <a href="#detail">Card Meanings</a>
+      <a href="#browse">Browse the Deck</a>
+    </nav>
+  </header>
+
+  <section class="panel intro" aria-labelledby="intro-heading">
+    <h2 id="intro-heading">New to tarot? You are exactly who this deck was made for.</h2>
+    <p>Enchanted Storybook Tarot gathers <strong>80 cards</strong> into a rich storybook world of midnight blue, emerald, ruby, and gold: <strong>78 reading cards</strong> — the 22 Major Arcana plus the four suits of Wands, Cups, Swords, and Pentacles — and <strong>two bonus keepsake cards</strong> tucked in at the front of the box. Every reading card carries its name and both of its meanings at the bottom, so your very first reading can happen the day the deck lands in your hands.</p>
+    <p>You shuffle and read with the 78; the two bonus cards are just for show — keepsakes to admire, and only part of a reading if you feel like adding them. First in the box you will find <strong>Happily Ever After</strong>, and right behind it an encouragement card to keep close: <strong>“Every story deserves a happy ending.”</strong> Flip a card below to see it up close, shuffle for a surprise draw, or browse the whole deck and tap any card to learn what it means.</p>
+    <div class="suits">
+      <div class="suit wands"><h3>Wands · Fire</h3><p>Passion, ideas, ambition, and getting things moving.</p></div>
+      <div class="suit cups"><h3>Cups · Water</h3><p>Feelings, love, family, and everything the heart is doing.</p></div>
+      <div class="suit swords"><h3>Swords · Air</h3><p>Thoughts, truth, decisions, and clear-eyed honesty.</p></div>
+      <div class="suit pentacles"><h3>Pentacles · Earth</h3><p>Money, work, home, and building something real.</p></div>
+    </div>
+  </section>
+
+  <section class="stage" id="stage">
+    <div class="section-head">
+      <span class="kicker">Flip a Card</span>
+      <h2 class="section-title">Take a Peek at the Deck</h2>
+      <p>Every card shares the same wordless storybook back — a cottage door, a winding path, and a golden crescent moon. Flip one over to see the front: name, upright meaning, and reversed meaning, all right there.</p>
+    </div>
+    <div class="persp">
+      <div class="card3d" id="card3d" tabindex="0" role="button" aria-label="Tarot card. Swipe or drag sideways, tap, or press F to flip it over.">
+        <div class="inner" id="inner">
+          <div class="face front" id="faceFront"></div>
+          <div class="face back" id="faceBack"></div>
+        </div>
+      </div>
+    </div>
+    <p class="hint"><span class="arr">←</span> Swipe to flip <span class="arr">→</span> &nbsp;·&nbsp; A tap works, too!</p>
+    <div class="navrow">
+      <a class="btn" id="prevBtn" href="#stage">← Previous</a>
+      <div class="count"><span id="countNum">3 of 80</span><small id="countSuit">Major Arcana</small></div>
+      <a class="btn" id="nextBtn" href="#stage">Next →</a>
+    </div>
+    <div class="navrow">
+      <a class="btn flip" id="flipBtn" href="#stage">✦ Flip Card</a>
+      <button class="btn draw" id="drawBtn" type="button">☾ Shuffle &amp; Draw</button>
+    </div>
+  </section>
+
+  <section class="panel detail" id="detail" aria-live="polite"></section>
+
+  <section class="browse" id="browse">
+    <div class="section-head">
+      <span class="kicker">Browse the Deck</span>
+      <h2 class="section-title">All 80 Cards</h2>
+      <p>Happily Ever After and the encouragement card come first, then The Fool at number 0 through the King of Pentacles — tap any card to bring it up top and read its meanings.</p>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter cards"></div>
+    <div class="searchrow">
+      <input class="search" id="search" type="search" placeholder="Search for a card… try “Tower” or “Cups”" aria-label="Search cards">
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>No cards match that search — try another name.</p>
+  </section>
+
+  <footer>
+    <div class="gold-bar" aria-hidden="true"></div>
+    <p class="fbrand">Yenoh Tarot</p>
+    <p class="fdeck">Enchanted Storybook Tarot</p>
+    <nav aria-label="Footer">
+      <a href="../tiara-k-mcdaniel-tarot-decks-home/">Home</a>
+      <a href="#stage">Flip a Card</a>
+      <a href="#detail">Card Meanings</a>
+      <a href="#browse">Browse the Deck</a>
+      <a href="#top">Back to Top ↑</a>
+    </nav>
+    <p>Enchanted Storybook Tarot is an 80-card beginner deck: 78 reading cards with upright and reversed meanings written right on every card, plus two bonus keepsake cards at the front of the box — just for show, and only part of a reading if you want them there. Shuffle and read with the 78, and let every reading begin like a good story.</p>
+    <p class="copy">© 2026 Tiara K McDaniel. All Rights Reserved.</p>
+  </footer>
+</div>
+<script>
+"use strict";
+/* The one shared card back for the whole deck: the lantern-lit storybook
+   cottage under a crescent moon. No words on the back. */
+var CARD_BACK_IMG="../assets/0cf62405bce1.webp";
+
+/* [number, name, suit, upright, reversed, image]
+   Meanings are transcribed from each card's printed footer. */
+var CARDS=[
+["Bonus Card 1","Happily Ever After","Bonus","Happy endings, love, dreams come true","Waiting for your ending, hope delayed","../assets/cce470f2a1c2.webp"],
+["Bonus Card 2","Every Story Deserves a Happy Ending","Bonus","Every story deserves a happy ending.","","../assets/d01020067c43.webp"],
+["0","The Fool","Major Arcana","New beginnings, adventure, free spirit","Recklessness, fear, holding back","../assets/205f97797b93.webp"],
+["I","The Magician","Major Arcana","Manifestation, power, new beginnings","Manipulation, trickery, wasted talent","../assets/bed0622d7736.webp"],
+["II","The High Priestess","Major Arcana","Intuition, mystery, inner wisdom","Secrets, disconnected intuition, hidden motives","../assets/992628ff0820.webp"],
+["III","The Empress","Major Arcana","Abundance, nurturing, creativity","Creative block, dependence, neglect","../assets/e3d88c630a12.webp"],
+["IV","The Emperor","Major Arcana","Authority, structure, stability","Domination, rigidity, lack of discipline","../assets/5d89d7cc18cd.webp"],
+["V","The Hierophant","Major Arcana","Tradition, guidance, spiritual wisdom","Rebellion, unconventional, challenging tradition","../assets/dd114bbf3332.webp"],
+["VI","The Lovers","Major Arcana","Love, harmony, choices, union","Disharmony, imbalance, bad choices","../assets/25ca7f496fca.webp"],
+["VII","The Chariot","Major Arcana","Determination, victory, willpower","Lack of direction, loss of control","../assets/40db7be13527.webp"],
+["VIII","Strength","Major Arcana","Courage, inner strength, patience","Self-doubt, weakness, insecurity","../assets/4458fe330ba4.webp"],
+["IX","The Hermit","Major Arcana","Soul searching, inner guidance, solitude","Isolation, loneliness, losing your way","../assets/4714060c1472.webp"],
+["X","Wheel of Fortune","Major Arcana","Change, cycles, destiny, good fortune","Bad luck, resistance to change, setbacks","../assets/f255d1e7f66d.webp"],
+["XI","Justice","Major Arcana","Fairness, truth, balance, law","Unfairness, dishonesty, imbalance","../assets/353dc156e011.webp"],
+["XII","The Hanged Man","Major Arcana","Pause, surrender, new perspective","Stalling, resistance, indecision","../assets/9162882bd70e.webp"],
+["XIII","Death","Major Arcana","Transformation, endings, new beginnings","Resistance to change, stagnation, fear","../assets/a2bec535ae26.webp"],
+["XIV","Temperance","Major Arcana","Balance, patience, moderation, harmony","Imbalance, excess, impatience","../assets/955bd947546f.webp"],
+["XV","The Devil","Major Arcana","Bondage, addiction, temptation, materialism","Release, freedom, breaking free","../assets/5724260d87fe.webp"],
+["XVI","The Tower","Major Arcana","Sudden change, upheaval, revelation","Avoiding disaster, fear of change, delayed upheaval","../assets/bc2d6c2cc24c.webp"],
+["XVII","The Star","Major Arcana","Hope, inspiration, renewal, healing","Hopelessness, lack of faith, despair","../assets/d034098a698e.webp"],
+["XVIII","The Moon","Major Arcana","Illusion, intuition, dreams, subconscious","Confusion, fear, hidden truths revealed","../assets/6c937fd6d41b.webp"],
+["XIX","The Sun","Major Arcana","Joy, success, vitality, positivity","Temporary setbacks, lack of enthusiasm, delayed joy","../assets/90ffbbe08cb7.webp"],
+["XX","Judgement","Major Arcana","Awakening, rebirth, calling, absolution","Self-doubt, refusal to forgive, missed calling","../assets/c137fb6a994f.webp"],
+["XXI","The World","Major Arcana","Completion, fulfillment, wholeness, success","Incompletion, seeking closure, unfulfilled goals","../assets/8f7b940f9ded.webp"],
+["","Ace of Wands","Wands","Inspiration, new opportunities, growth, potential","Lack of direction, delays, lack of motivation","../assets/9632c59c00fb.webp"],
+["","Two of Wands","Wands","Future planning, progress, decisions, discovery","Fear of the unknown, lack of planning, poor decisions","../assets/551474afbdc0.webp"],
+["","Three of Wands","Wands","Expansion, foresight, overseas opportunities","Lack of foresight, delays, obstacles","../assets/ddd30319c597.webp"],
+["","Four of Wands","Wands","Celebration, harmony, marriage, home, community","Lack of support, transience, home conflicts","../assets/7f57fca70554.webp"],
+["","Five of Wands","Wands","Conflict, disagreements, competition, tension","Inner conflict, conflict avoidance, tension release","../assets/95731c71ff39.webp"],
+["","Six of Wands","Wands","Public recognition, victory, progress, self-confidence","Private achievement, fall from grace, egotism","../assets/0ae49ee1baee.webp"],
+["","Seven of Wands","Wands","Challenge, competition, protection, perseverance","Exhaustion, giving up, overwhelmed","../assets/34cc683ce220.webp"],
+["","Eight of Wands","Wands","Movement, fast-paced change, action, alignment","Delays, frustration, resisting change","../assets/38f322e314e3.webp"],
+["","Nine of Wands","Wands","Resilience, courage, persistence, test of faith","Inner resources, struggle, overwhelm","../assets/f10d3846dc4d.webp"],
+["","Ten of Wands","Wands","Burden, extra responsibility, hard work, completion","Doing it all, carrying the burden, delegation","../assets/7e0f0a6dcc09.webp"],
+["","Page of Wands","Wands","Inspiration, ideas, discovery, free spirit","Lack of direction, procrastination, creating conflict","../assets/10bd263fa87a.webp"],
+["","Knight of Wands","Wands","Energy, passion, inspired action, adventure, impulsiveness","Passion project, haste, scattered energy","../assets/35cba6d62871.webp"],
+["","Queen of Wands","Wands","Courage, confidence, independence, social butterfly, determination","Self-respect, self-confidence, introverted, re-establish self","../assets/2ff5888aba4c.webp"],
+["","King of Wands","Wands","Natural-born leader, vision, entrepreneur, honour","Impulsiveness, haste, ruthless, high expectations","../assets/822911fee190.webp"],
+["","Ace of Cups","Cups","New love, emotional beginnings, joy, intuition","Blocked emotions, emptiness, repressed feelings","../assets/270243bc762e.webp"],
+["","Two of Cups","Cups","Partnership, mutual love, harmony, connection","Disharmony, imbalance, broken connection","../assets/b4950a7f1651.webp"],
+["","Three of Cups","Cups","Friendship, celebration, community, joy","Gossip, isolation, overindulgence","../assets/caf1ecda7779.webp"],
+["","Four of Cups","Cups","Contemplation, apathy, missed opportunity","New interest, awakening, seizing opportunity","../assets/f803a5a04972.webp"],
+["","Five of Cups","Cups","Loss, grief, regret, disappointment","Acceptance, moving on, forgiveness","../assets/05172e40dce1.webp"],
+["","Six of Cups","Cups","Nostalgia, childhood memories, innocence, kindness","Stuck in the past, naivety, moving forward","../assets/89da6302bc46.webp"],
+["","Seven of Cups","Cups","Choices, fantasy, illusion, daydreaming","Clarity, focus, grounded decisions","../assets/3b804c6eb0eb.webp"],
+["","Eight of Cups","Cups","Walking away, seeking deeper meaning, letting go","Fear of leaving, stagnation, avoidance","../assets/d371fd282a81.webp"],
+["","Nine of Cups","Cups","Contentment, wishes fulfilled, satisfaction","Dissatisfaction, greed, unfulfilled wishes","../assets/662cb47a9f96.webp"],
+["","Ten of Cups","Cups","Harmony, family happiness, lasting joy","Family conflict, broken home, disharmony","../assets/f06bf7846231.webp"],
+["","Page of Cups","Cups","Creativity, curiosity, new feelings, intuition","Immaturity, emotional blocks, insecurity","../assets/beb26430c271.webp"],
+["","Knight of Cups","Cups","Romance, charm, idealism, following the heart","Moodiness, unrealistic dreams, disappointment","../assets/5394b97cdb17.webp"],
+["","Queen of Cups","Cups","Compassion, intuition, emotional wisdom, care","Emotional overwhelm, insecurity, martyrdom","../assets/048ddaac3692.webp"],
+["","King of Cups","Cups","Emotional balance, wisdom, calm leadership","Emotional manipulation, moodiness, coldness","../assets/75d74178acbc.webp"],
+["","Ace of Swords","Swords","Clarity, truth, breakthrough","Confusion, clouded judgment","../assets/36bc641cc12f.webp"],
+["","Two of Swords","Swords","Difficult choice, stalemate","Indecision, confusion","../assets/41407ee6cfed.webp"],
+["","Three of Swords","Swords","Heartbreak, sorrow","Healing, forgiveness","../assets/e6377ad7f646.webp"],
+["","Four of Swords","Swords","Rest, recovery","Restlessness, burnout","../assets/d39205f18012.webp"],
+["","Five of Swords","Swords","Conflict, defeat","Reconciliation, moving on","../assets/4fd0c9f15ed3.webp"],
+["","Six of Swords","Swords","Transition, moving on","Stuck, resistance","../assets/7e9f80cf566a.webp"],
+["","Seven of Swords","Swords","Deception, strategy","Coming clean, honesty","../assets/30f1c0478e6c.webp"],
+["","Eight of Swords","Swords","Feeling trapped, restriction","Freedom, release","../assets/f769096e983d.webp"],
+["","Nine of Swords","Swords","Anxiety, worry, nightmares","Hope, release from fear","../assets/f6f629782141.webp"],
+["","Ten of Swords","Swords","Painful ending, betrayal","Recovery, new dawn","../assets/738f7dcf39b7.webp"],
+["","Page of Swords","Swords","Curiosity, new ideas","Scattered, gossip","../assets/aa79f654efd5.webp"],
+["","Knight of Swords","Swords","Swift action, determination","Recklessness, haste","../assets/d7c9c1737735.webp"],
+["","Queen of Swords","Swords","Clear mind, independence","Cold, harsh words","../assets/7e24e1f2a69b.webp"],
+["","King of Swords","Swords","Authority, truth, logic","Manipulation, misuse of power","../assets/666d64a0475b.webp"],
+["","Ace of Pentacles","Pentacles","New opportunity, prosperity, abundance","Missed opportunity, lack of planning, scarcity","../assets/cf8b177f9cfa.webp"],
+["","Two of Pentacles","Pentacles","Balance, juggling priorities, adaptability","Imbalance, overwhelm, disorganisation","../assets/66bc57c5655b.webp"],
+["","Three of Pentacles","Pentacles","Teamwork, craftsmanship, collaboration","Lack of teamwork, poor workmanship, delays","../assets/7cb285064baf.webp"],
+["","Four of Pentacles","Pentacles","Holding on, security, stability","Letting go, generosity, insecurity","../assets/e45e26a5149d.webp"],
+["","Five of Pentacles","Pentacles","Hardship, financial loss, feeling left out","Recovery, new hope, help arriving","../assets/ea2a1c5b1c49.webp"],
+["","Six of Pentacles","Pentacles","Generosity, giving and receiving, charity","Selfishness, debt, one-sided giving","../assets/f8d5188c2e0f.webp"],
+["","Seven of Pentacles","Pentacles","Patience, hard work, rewards growing","Impatience, wasted effort, no reward yet","../assets/e19bddd61f6c.webp"],
+["","Eight of Pentacles","Pentacles","Hard work, skill, mastery, dedication","Lack of focus, shortcuts, burnout","../assets/3265e7aed01c.webp"],
+["","Nine of Pentacles","Pentacles","Luxury, self-sufficiency, independence","Over-spending, isolation, false success","../assets/6c82927282c6.webp"],
+["","Ten of Pentacles","Pentacles","Family, legacy, wealth, lasting security","Family conflict, loss, unstable foundations","../assets/26a7e3045550.webp"],
+["","Page of Pentacles","Pentacles","New opportunity, eager learning, a fresh start","Lack of focus, missed chances, daydreaming","../assets/9b2ac4a59a8d.webp"],
+["","Knight of Pentacles","Pentacles","Steady, reliable, hardworking, patient","Stuck, lazy, overly cautious","../assets/028fd2d68411.webp"],
+["","Queen of Pentacles","Pentacles","Nurturing, abundance, warmth, practical care","Neglect, imbalance, smothering","../assets/bc49c6a11d4a.webp"],
+["","King of Pentacles","Pentacles","Wealth, mastery, success, generosity","Greed, stubbornness, poor judgment","../assets/8369e7053630.webp"]
+].map(function(r){
+  return {num:r[0],name:r[1],suit:r[2],up:r[3],rev:r[4],img:r[5],bonus:r[2]==="Bonus"};
+});
+
+var SUIT_INFO={
+  "Bonus":{tag:"Bonus · Keepsake",note:"The two bonus cards live at the front of the box as keepsakes — just for show, and only part of a reading if you feel like adding them. You shuffle and read with the 78 reading cards."},
+  "Major Arcana":{tag:"Major Arcana · Big Life Lessons",note:"The Major Arcana are the deck's headline cards — the big turning points, lessons, and chapters of a life. When one shows up in a reading, pay extra attention: the story is turning a page."},
+  "Wands":{tag:"Wands · Fire",note:"Wands are the suit of fire: passion, ideas, ambition, and momentum. Wands cards ask what lights you up — and whether you are actually moving toward it."},
+  "Cups":{tag:"Cups · Water",note:"Cups are the suit of water: feelings, love, family, and intuition. Cups cards ask what your heart is doing, even when your head has other plans."},
+  "Swords":{tag:"Swords · Air",note:"Swords are the suit of air: thoughts, truth, communication, and decisions. Swords cards ask what is really true here — and what needs to be said out loud."},
+  "Pentacles":{tag:"Pentacles · Earth",note:"Pentacles are the suit of earth: money, work, home, health, and the practical stuff. Pentacles cards ask what you are building, earning, and taking care of in the real world."}
+};
+
+var state={filter:"All",query:"",list:CARDS.map(function(_,i){return i;}),pos:2,flipped:false};
+var $=function(id){return document.getElementById(id);};
+var inner=$("inner"),card3d=$("card3d");
+var rot=0,dragging=false;
+
+function displayName(card){return card.num?card.num+" · "+card.name:card.name;}
+function frontHTML(card){
+  var alt=card.bonus&&!card.rev
+    ? "Encouragement bonus card from the Enchanted Storybook Tarot deck, reading \u201cEvery story deserves a happy ending.\u201d in large gold letters over the storybook cottage"
+    : card.name+" card from the Enchanted Storybook Tarot deck, with its upright and reversed meanings printed at the bottom";
+  return '<div class="art"><img src="'+card.img+'" alt="'+alt+'" loading="eager"></div><div class="shine"></div>';
+}
+function backHTML(){
+  return '<div class="art"><img src="'+CARD_BACK_IMG+'" alt="" loading="eager"></div><div class="shine"></div>';
+}
+function currentCard(){return CARDS[state.list[state.pos]];}
+function renderStage(keepFlip){
+  var card=currentCard();
+  $("faceFront").innerHTML=frontHTML(card);
+  $("faceBack").innerHTML=backHTML();
+  if(!keepFlip){state.flipped=false;rot=0;applyRot(false);}
+  $("countNum").textContent=(state.pos+1)+" of "+state.list.length;
+  $("countSuit").textContent=card.suit;
+  var info=SUIT_INFO[card.suit];
+  if(card.bonus&&!card.rev){
+    $("detail").innerHTML=
+      '<h2>'+displayName(card)+'</h2>'
+      +'<div class="tags"><span class="tag">'+info.tag+'</span>'
+      +'<span class="tag">Card '+(state.list[state.pos]+1)+' of 80</span>'
+      +'<span class="tag">Encouragement Card</span></div>'
+      +'<p class="bonus-quote">“Every story deserves a happy ending.”</p>'
+      +'<p class="sym">An encouragement keepsake to keep at the front of the deck — no person, just the lantern-lit cottage and a promise in gold. '+info.note+'</p>';
+  }else{
+    $("detail").innerHTML=
+      '<h2>'+displayName(card)+'</h2>'
+      +'<div class="tags"><span class="tag">'+info.tag+'</span>'
+      +'<span class="tag">Card '+(state.list[state.pos]+1)+' of 80</span></div>'
+      +'<div class="cols">'
+      +'<div class="col up"><h3>☀ Upright</h3><p>'+card.up+'</p>'
+      +'<p class="plain">When this card lands right side up, its energy is flowing freely — read it as the headline of the moment.</p></div>'
+      +'<div class="col rev"><h3>☾ Reversed</h3><p>'+card.rev+'</p>'
+      +'<p class="plain">When this card lands upside down, its energy is blocked, delayed, or turned inward — a gentle nudge to look closer.</p></div>'
+      +'</div>'
+      +'<p class="sym">'+info.note+'</p>';
+  }
+  document.querySelectorAll(".mini").forEach(function(el){
+    el.classList.toggle("on",+el.dataset.idx===state.list[state.pos]);
+  });
+}
+
+/* Only the face actually pointing at the viewer is ever painted, read from
+   the live rotation, so the front can never show mirrored on the back. */
+var faceFrontEl=$("faceFront"),faceBackEl=$("faceBack"),syncUntil=0,syncRunning=false;
+function setFacing(frontFacing){
+  faceFrontEl.style.visibility=frontFacing?"visible":"hidden";
+  faceBackEl.style.visibility=frontFacing?"hidden":"visible";
+  faceFrontEl.setAttribute("aria-hidden",frontFacing?"false":"true");
+  faceBackEl.setAttribute("aria-hidden",frontFacing?"true":"false");
+}
+function syncFaces(){
+  var t=getComputedStyle(inner).transform,m11=null;
+  if(t&&t!=="none"){m11=parseFloat(t.slice(t.indexOf("(")+1,-1).split(",")[0]);}
+  if(m11===null||isNaN(m11))m11=Math.cos(rot*Math.PI/180);
+  setFacing(m11>=0);
+}
+function syncFacesFor(ms){
+  syncUntil=Math.max(syncUntil,performance.now()+ms);
+  if(syncRunning)return;
+  syncRunning=true;
+  (function frame(){
+    syncFaces();
+    if(performance.now()<syncUntil){requestAnimationFrame(frame);}
+    else{syncRunning=false;syncFaces();}
+  })();
+}
+function applyRot(animate){
+  inner.style.transition=animate?"transform .68s cubic-bezier(.2,1.35,.32,1)":"none";
+  inner.style.transform="rotateY("+rot+"deg) scale("+(dragging?1.03:1)+")";
+  var sh=Math.abs(Math.sin(rot*Math.PI/180));
+  document.querySelectorAll(".shine").forEach(function(el){el.style.opacity=(sh*.85).toFixed(2);});
+  if(animate){syncFacesFor(780);}
+  else{setFacing(Math.cos(rot*Math.PI/180)>=0);}
+}
+function burst(){
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var cols=["#e8b84b","#f6d98a","#f59e0b","#c81e4a","#0a7a55","#ffffff"];
+  var glyphs=["✦","☾","★","✧"];
+  for(var i=0;i<24;i++){
+    var d=document.createElement("div");d.className="burst";
+    d.textContent=glyphs[i%glyphs.length];
+    d.style.color=cols[i%cols.length];
+    d.style.fontSize=(11+Math.random()*13)+"px";
+    d.style.left="50%";d.style.top="42%";
+    card3d.appendChild(d);
+    var a=Math.random()*Math.PI*2,dist=95+Math.random()*155;
+    d.animate([
+      {transform:"translate(-50%,-50%) scale(1) rotate(0deg)",opacity:1},
+      {transform:"translate(calc(-50% + "+(Math.cos(a)*dist)+"px),calc(-50% + "+(Math.sin(a)*dist-46)+"px)) scale(0) rotate("+(Math.random()*220-110)+"deg)",opacity:0}
+    ],{duration:760+Math.random()*450,easing:"cubic-bezier(.17,.84,.44,1)"}).onfinish=(function(el){return function(){el.remove();};})(d);
+  }
+}
+function flipTo(target){
+  state.flipped=target;rot=target?180:0;applyRot(true);
+  setTimeout(burst,240);
+  if(navigator.vibrate)navigator.vibrate(12);
+}
+function toggleFlip(){flipTo(!state.flipped);}
+
+var drag=null;
+card3d.addEventListener("pointerdown",function(e){
+  drag={x0:e.clientX,t0:performance.now(),base:rot,lastX:e.clientX,lastT:performance.now(),vel:0,moved:0};
+  dragging=true;
+  try{card3d.setPointerCapture(e.pointerId);}catch(err){}
+  inner.style.transition="none";
+});
+card3d.addEventListener("pointermove",function(e){
+  if(!drag)return;
+  var dx=e.clientX-drag.x0;
+  drag.moved=Math.max(drag.moved,Math.abs(dx));
+  var now=performance.now();
+  if(now>drag.lastT)drag.vel=(e.clientX-drag.lastX)/(now-drag.lastT);
+  drag.lastX=e.clientX;drag.lastT=now;
+  rot=drag.base+dx*0.55;
+  applyRot(false);
+});
+function endDrag(){
+  if(!drag)return;
+  var dt=performance.now()-drag.t0,wasDrag=drag.moved>10,vel=drag.vel;
+  drag=null;dragging=false;
+  if(!wasDrag&&dt<400){toggleFlip();return;}
+  var delta=rot-(state.flipped?180:0);
+  if(Math.abs(delta)>52||Math.abs(vel)>0.55){
+    var target=!state.flipped;
+    state.flipped=target;
+    rot=target?(delta<0?-180:180):(delta<0?-360:360);
+    applyRot(true);setTimeout(burst,240);
+    if(navigator.vibrate)navigator.vibrate(12);
+    setTimeout(function(){rot=target?180:0;inner.style.transition="none";applyRot(false);},700);
+  }else{
+    rot=state.flipped?180:0;applyRot(true);
+  }
+}
+card3d.addEventListener("pointerup",endDrag);
+card3d.addEventListener("pointercancel",endDrag);
+card3d.addEventListener("keydown",function(e){
+  if(e.key==="f"||e.key==="F"||e.key===" "){e.preventDefault();toggleFlip();}
+  if(e.key==="ArrowRight")step(1);
+  if(e.key==="ArrowLeft")step(-1);
+});
+function step(d){
+  state.pos=(state.pos+d+state.list.length)%state.list.length;
+  renderStage(false);
+  inner.animate([{transform:"rotateY(0) translateX("+(d*36)+"px) scale(.96)",opacity:.4},
+                 {transform:"rotateY(0) translateX(0) scale(1)",opacity:1}],
+                {duration:340,easing:"cubic-bezier(.2,.9,.3,1)"});
+  syncFacesFor(420);
+}
+$("prevBtn").addEventListener("click",function(e){e.preventDefault();step(-1);});
+$("nextBtn").addEventListener("click",function(e){e.preventDefault();step(1);});
+$("flipBtn").addEventListener("click",function(e){e.preventDefault();toggleFlip();});
+$("drawBtn").addEventListener("click",function(){
+  /* Shuffle and read with the 78 reading cards only — the two bonus
+     keepsakes are never drawn. */
+  var pool=state.list.filter(function(i){return i>=2;});
+  if(!pool.length)pool=CARDS.map(function(_,i){return i;}).filter(function(i){return i>=2;});
+  var pick=pool[Math.floor(Math.random()*pool.length)];
+  if(state.list.indexOf(pick)===-1){
+    state.filter="All";state.query="";$("search").value="";
+    document.querySelectorAll(".chip").forEach(function(c){c.classList.toggle("on",c.textContent.indexOf("All")===0);});
+    state.list=CARDS.map(function(_,i){return i;});
+    renderGrid();
+  }
+  state.pos=state.list.indexOf(pick);
+  renderStage(true);
+  state.flipped=true;rot=180;applyRot(false);
+  inner.animate([{transform:"rotateY(180deg) rotate(-4deg) scale(.9)",opacity:.3},
+                 {transform:"rotateY(180deg) rotate(0) scale(1)",opacity:1}],
+                {duration:520,easing:"cubic-bezier(.2,1.2,.3,1)"});
+  syncFacesFor(620);
+  setTimeout(burst,300);
+  $("stage").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+var FILTERS=["All","Bonus","Major Arcana","Wands","Cups","Swords","Pentacles"];
+var filtersEl=$("filters");
+FILTERS.forEach(function(f){
+  var b=document.createElement("button");
+  b.type="button";b.className="chip"+(f==="All"?" on":"");
+  b.textContent=f==="All"?"All 80 Cards":f;
+  b.addEventListener("click",function(){
+    state.filter=f;
+    filtersEl.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on");});
+    b.classList.add("on");applyFilter();
+  });
+  filtersEl.appendChild(b);
+});
+$("search").addEventListener("input",function(e){state.query=e.target.value.trim().toLowerCase();applyFilter();});
+function applyFilter(){
+  var cur=state.list[state.pos];
+  state.list=CARDS.map(function(c,i){return i;}).filter(function(i){
+    var c=CARDS[i];
+    if(state.filter!=="All"&&c.suit!==state.filter)return false;
+    if(state.query&&(c.name+" "+c.suit+" "+c.up+" "+c.rev+(c.bonus?" bonus keepsake encouragement happily ever after":"")).toLowerCase().indexOf(state.query)===-1)return false;
+    return true;
+  });
+  if(!state.list.length){state.list=[cur];$("empty").hidden=false;}
+  else $("empty").hidden=true;
+  var p=state.list.indexOf(cur);
+  state.pos=p>=0?p:0;
+  renderGrid();renderStage(false);
+}
+function renderGrid(){
+  var grid=$("grid");grid.innerHTML="";
+  state.list.forEach(function(idx,pos){
+    var card=CARDS[idx];
+    var b=document.createElement("button");
+    b.type="button";b.className="mini";b.dataset.idx=idx;
+    b.setAttribute("aria-label","Show "+displayName(card));
+    b.innerHTML='<span class="art"><img src="'+card.img+'" alt="" loading="lazy"></span>'
+      +'<span class="mband">'+displayName(card)+'</span>';
+    b.addEventListener("click",function(){
+      state.pos=pos;renderStage(false);
+      $("stage").scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    grid.appendChild(b);
+  });
+}
+
+/* Golden firefly starfield over the midnight forest. */
+(function(){
+  var cv=$("sparkles"),ctx=cv.getContext("2d"),stars=[],W,H;
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+    stars=[];for(var i=0;i<170;i++)stars.push({x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*1.9+.5,p:Math.random()*Math.PI*2,s:.4+Math.random()*1.3,
+      c:["#ffffff","#f6d98a","#e8b84b","#f59e0b","#a7e8c8"][i%5]});}
+  size();addEventListener("resize",size);
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    stars.forEach(function(st){
+      var a=reduced?.85:.3+.7*Math.abs(Math.sin(t*.001*st.s+st.p));
+      ctx.globalAlpha=a;ctx.fillStyle=st.c;
+      ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,7);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    if(!reduced)requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+renderGrid();
+renderStage(false);
+</script>
+</body>
+</html>

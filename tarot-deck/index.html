@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Cosmic Kelly Tarot Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:#f4efff;font-family:Outfit,system-ui,sans-serif;
+    background:
+      radial-gradient(900px 600px at 85% -5%,rgba(255,106,0,.28),transparent 60%),
+      radial-gradient(1000px 700px at -10% 20%,rgba(124,58,237,.45),transparent 60%),
+      radial-gradient(800px 600px at 110% 55%,rgba(255,46,136,.22),transparent 60%),
+      radial-gradient(900px 800px at 50% 115%,rgba(34,211,238,.16),transparent 60%),
+      linear-gradient(180deg,#0b0430 0%,#12064a 45%,#07021f 100%);
+    min-height:100vh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
+  .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:18px 16px 64px}
+  header{text-align:center;padding:8px 4px 2px}
+  .brand{
+    display:inline-block;margin:2px 0 12px;text-decoration:none;
+    font-family:Cinzel,serif;font-weight:900;letter-spacing:.3em;text-transform:uppercase;
+    font-size:clamp(15px,3.8vw,21px);line-height:1.2;padding-left:.3em;
+    background:linear-gradient(92deg,#ffe9a8,#f5c451 30%,#ff8a3d 55%,#ff2e88 80%,#c084fc);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 12px rgba(255,106,0,.4));
+  }
+  .brand:hover,.brand:focus-visible{filter:drop-shadow(0 2px 16px rgba(255,46,136,.65))}
+  h1{
+    font-family:Cinzel,serif;font-weight:900;letter-spacing:.06em;margin:0;
+    font-size:clamp(26px,6vw,44px);line-height:1.08;
+    background:linear-gradient(92deg,#ffe9a8,#f5c451 30%,#ff8a3d 55%,#ff2e88 80%,#c084fc);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 14px rgba(255,106,0,.35));
+  }
+  .topnav{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;
+    margin-top:16px;padding:12px 8px 4px;
+    border-top:1px solid rgba(167,139,250,.28);
+  }
+  .topnav a{
+    color:#e9e2ff;text-decoration:none;font-weight:700;font-size:14.5px;
+    letter-spacing:.04em;padding:6px 2px;border-bottom:2px solid transparent;
+  }
+  .topnav a:hover,.topnav a:focus-visible{color:#ffd76a;border-bottom-color:#ff2e88}
+  .decknote{
+    max-width:680px;margin:20px auto 2px;text-align:center;
+    background:rgba(16,6,56,.62);border:1.5px solid rgba(255,215,106,.45);
+    border-radius:18px;padding:14px 18px;font-size:15px;line-height:1.55;color:#f1ebff;
+  }
+  .decknote strong{color:#ffd76a}
+  /* ---------- dedication ---------- */
+  .dedication{
+    max-width:760px;margin:28px auto 8px;text-align:center;position:relative;
+    padding:34px 30px 30px;border-radius:24px;
+    background:
+      radial-gradient(420px 220px at 12% 0%,rgba(255,106,0,.32),transparent 62%),
+      radial-gradient(420px 240px at 88% 100%,rgba(34,211,238,.20),transparent 62%),
+      radial-gradient(520px 300px at 50% 115%,rgba(255,46,136,.26),transparent 65%),
+      linear-gradient(165deg,rgba(38,12,96,.88),rgba(14,4,52,.92));
+    border:1.5px solid rgba(255,215,106,.6);
+    box-shadow:0 22px 54px rgba(0,0,0,.55),0 0 38px rgba(255,46,136,.28),inset 0 0 0 1px rgba(255,233,168,.14);
+  }
+  .dedication::before,.dedication::after{
+    content:"✦";position:absolute;color:#ffd76a;font-size:15px;
+    text-shadow:0 0 12px rgba(255,215,106,.9);
+  }
+  .dedication::before{top:14px;left:18px}
+  .dedication::after{bottom:14px;right:18px}
+  .dedication .glyphs{
+    font-size:24px;letter-spacing:.35em;color:#ffd76a;margin:0 0 8px;
+    text-shadow:0 0 16px rgba(255,106,0,.75);
+  }
+  .dedication h2{
+    font-family:Cinzel,serif;font-weight:900;letter-spacing:.14em;margin:0 0 16px;
+    font-size:clamp(22px,5vw,30px);text-transform:uppercase;
+    background:linear-gradient(92deg,#ffe9a8,#f5c451 35%,#ff8a3d 60%,#ff2e88);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .dedication p{
+    margin:0 auto;max-width:640px;font-size:17px;line-height:1.8;color:#f4efff;
+    text-align:left;
+  }
+  .dedication p + p{margin-top:16px}
+  .dedication .glyphs{text-align:center}
+  .dedication .sign{
+    margin-top:24px;font-family:Cinzel,serif;font-weight:700;letter-spacing:.08em;
+    font-size:16px;color:#ffd76a;text-align:center;
+  }
+  @media (max-width:560px){
+    .dedication{padding:28px 20px 26px}
+    .dedication p{font-size:16px;line-height:1.7}
+  }
+  .label{
+    text-align:center;font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+    color:#a78bfa;margin:26px 0 10px;
+  }
+  .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:760px;margin:0 auto}
+  .chip{
+    appearance:none;border:1.5px solid rgba(167,139,250,.45);background:rgba(24,10,74,.66);
+    color:#e9e2ff;border-radius:999px;padding:9px 14px;min-height:40px;cursor:pointer;
+    font:600 14px Outfit,sans-serif;display:inline-flex;align-items:center;gap:7px;
+    transition:transform .15s,border-color .15s,background .15s,box-shadow .15s;
+  }
+  .chip .g{font-size:17px;line-height:1;color:#ffd76a}
+  .chip:hover{transform:translateY(-1px);border-color:#f5c451}
+  .chip.on{
+    background:linear-gradient(120deg,#ff6a00,#ff2e88);border-color:#ffe9a8;color:#fff;
+    box-shadow:0 6px 22px rgba(255,46,136,.45);
+  }
+  .chip.on .g{color:#fff}
+  /* ---------- stage ---------- */
+  .stage{display:flex;flex-direction:column;align-items:center;margin-top:22px}
+  .persp{perspective:1400px;padding:10px}
+  .card3d{
+    width:min(84vw,372px);aspect-ratio:5/8.35;position:relative;cursor:grab;
+    touch-action:pan-y;user-select:none;-webkit-user-select:none;outline:none;
+  }
+  .card3d:active{cursor:grabbing}
+  .card3d:focus-visible{box-shadow:0 0 0 3px #22d3ee;border-radius:24px}
+  .inner{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+  .face{
+    position:absolute;inset:0;border-radius:22px;overflow:hidden;
+    border:1.5px solid #0a0428;
+    box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 42px rgba(124,58,237,.45),inset 0 0 0 1px rgba(10,4,40,.8);
+    background:#160a45;
+  }
+  /* Every layer of a face hides its own backface — on iPhone Safari the
+     front's text band otherwise escapes the face's hiding and shows
+     mirrored over the back. JS also gates face visibility by angle. */
+  .face,.face *{
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  }
+  .face.front{transform:rotateY(0deg) translateZ(1px)}
+  .face.back{transform:rotateY(180deg) translateZ(1px)}
+  .face .art{position:absolute;inset:0}
+  .face .art img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+  .shine{
+    position:absolute;inset:0;pointer-events:none;opacity:0;
+    background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 48%,rgba(255,215,106,.35) 52%,transparent 70%);
+  }
+  .glitter{position:absolute;inset:0;pointer-events:none;opacity:.8;
+    background-image:
+      radial-gradient(2px 2px at 18% 22%,#fff 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 78% 14%,#ffe9a8 50%,transparent 51%),
+      radial-gradient(2.2px 2.2px at 64% 38%,#fff 50%,transparent 51%),
+      radial-gradient(1.5px 1.5px at 30% 52%,#a5f3fc 50%,transparent 51%),
+      radial-gradient(2px 2px at 86% 60%,#fff 50%,transparent 51%),
+      radial-gradient(1.6px 1.6px at 12% 70%,#ffd76a 50%,transparent 51%);
+  }
+  .band{
+    position:absolute;left:0;right:0;bottom:0;z-index:3;text-align:center;
+    padding:22px 14px 13px;
+    background:linear-gradient(180deg,transparent,rgba(7,2,32,.94) 28%,#07021f 54%);
+  }
+  .band .nm{
+    font-family:Cinzel,serif;font-weight:900;letter-spacing:.1em;color:#ffd76a;
+    font-size:clamp(19px,5.4vw,25px);line-height:1.12;text-shadow:0 2px 12px rgba(0,0,0,.8);
+  }
+  .band .mean{margin-top:5px;font-size:12.5px;line-height:1.42;color:#f1ebff}
+  .band .mean b{letter-spacing:.14em;font-size:11px}
+  .band .up b{color:#ffd76a}.band .rev b{color:#ff8fb8}
+  .band .enc-label{font-size:11px;font-weight:800;letter-spacing:.3em;color:#ff8fb8;margin-bottom:6px}
+  .band .quote{
+    font-family:Cinzel,serif;font-weight:900;letter-spacing:.04em;color:#ffd76a;
+    font-size:clamp(20px,5.6vw,26px);line-height:1.28;text-shadow:0 2px 14px rgba(0,0,0,.85);
+  }
+  .mini .mband.quote{font-size:10.5px;letter-spacing:.02em;line-height:1.3;padding-bottom:9px}
+  .hint{margin-top:12px;color:#b7a6ff;font-size:13.5px;font-weight:600;letter-spacing:.02em;text-align:center}
+  .hint .arr{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+  .navrow{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap;justify-content:center}
+  .btn{
+    appearance:none;cursor:pointer;border-radius:999px;min-height:46px;padding:11px 20px;
+    text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+    font:800 15px Outfit,sans-serif;color:#fff;border:1.5px solid rgba(255,233,168,.75);
+    background:linear-gradient(120deg,#7c3aed,#ff2e88);box-shadow:0 8px 26px rgba(255,46,136,.4);
+    transition:transform .15s,box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn:active{transform:scale(.97)}
+  .btn.ghost{background:rgba(24,10,74,.7);box-shadow:none;color:#e9e2ff}
+  .btn.fire{background:linear-gradient(120deg,#ff6a00,#ff2e88)}
+  .count{font-weight:800;color:#ffe9a8;min-width:118px;text-align:center;font-size:15px}
+  .count small{display:block;color:#a78bfa;font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;margin-top:1px;white-space:nowrap}
+  /* ---------- detail ---------- */
+  .detail{
+    max-width:760px;margin:26px auto 0;background:rgba(16,6,56,.62);
+    border:1.5px solid rgba(167,139,250,.35);border-radius:20px;padding:18px 18px 16px;
+    backdrop-filter:blur(6px);
+  }
+  .detail h2{font-family:Cinzel,serif;margin:0;font-size:24px;letter-spacing:.05em;color:#ffe9a8;text-align:center}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:10px 0 4px}
+  .tag{font-size:12px;font-weight:700;letter-spacing:.06em;padding:5px 11px;border-radius:999px;
+    border:1px solid rgba(255,215,106,.5);color:#ffd76a;background:rgba(255,106,0,.12)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+  .col{border-radius:14px;padding:12px 14px;background:rgba(9,3,38,.55);border:1px solid rgba(167,139,250,.25)}
+  .col h3{margin:0 0 5px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase}
+  .col.up h3{color:#ffd76a}.col.rev h3{color:#ff8fb8}
+  .col p{margin:0;font-size:15px;line-height:1.45}
+  .sym{margin:13px 2px 0;text-align:center;color:#cfc4ff;font-size:14.5px;line-height:1.55;font-style:italic}
+  /* ---------- filters + grid ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+  .searchrow{display:flex;justify-content:center;margin-top:14px}
+  .search{
+    width:min(92vw,420px);min-height:46px;border-radius:999px;padding:11px 18px;
+    border:1.5px solid rgba(167,139,250,.5);background:rgba(16,6,56,.7);color:#fff;
+    font:600 15px Outfit,sans-serif;outline:none;text-align:center;
+  }
+  .search::placeholder{color:#8f7fd6}
+  .search:focus{border-color:#f5c451}
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:14px;
+    margin-top:22px;
+  }
+  .mini{
+    position:relative;aspect-ratio:5/8.35;border-radius:14px;overflow:hidden;cursor:pointer;
+    border:1.5px solid #0a0428;background:#160a45;padding:0;text-align:center;
+    box-shadow:0 10px 26px rgba(0,0,0,.5);transition:transform .16s,border-color .16s,box-shadow .16s;
+    font-family:Outfit,sans-serif;
+  }
+  .mini:hover{transform:translateY(-4px) rotate(-.6deg);border-color:#0a0428;box-shadow:0 16px 34px rgba(255,46,136,.35)}
+  .mini.on{border-color:#0a0428;box-shadow:0 0 0 2.5px #ff2e88,0 14px 34px rgba(255,106,0,.5)}
+  .mini .art{position:absolute;inset:0}
+  .mini .art img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
+  .mini .mband{
+    position:absolute;left:0;right:0;bottom:0;padding:16px 5px 7px;z-index:2;
+    background:linear-gradient(180deg,transparent,rgba(7,2,32,.92) 45%);
+    color:#ffd76a;font-family:Cinzel,serif;font-weight:700;font-size:11px;letter-spacing:.05em;line-height:1.2;
+  }
+  .empty{text-align:center;color:#b7a6ff;padding:34px 10px;font-size:15px}
+  footer{
+    text-align:center;color:#a99ae0;font-size:13.5px;line-height:1.6;
+    margin-top:52px;padding:28px 12px 6px;
+    border-top:1px solid rgba(167,139,250,.28);
+  }
+  footer .fbrand{
+    font-family:Cinzel,serif;font-weight:900;letter-spacing:.12em;
+    color:#ffd76a;font-size:16px;margin:0 0 12px;
+  }
+  footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin-bottom:14px}
+  footer nav a{color:#e9e2ff;text-decoration:none;font-weight:700;font-size:14px;padding:4px 2px}
+  footer nav a:hover,footer nav a:focus-visible{color:#ffd76a;text-decoration:underline;text-underline-offset:4px}
+  footer p{margin:4px 0}
+  footer .fbrandname{
+    font-family:Cinzel,serif;font-weight:900;letter-spacing:.28em;text-transform:uppercase;
+    font-size:15px;margin:16px 0 4px;padding-left:.28em;
+    background:linear-gradient(92deg,#ffe9a8,#f5c451 30%,#ff8a3d 55%,#ff2e88 80%,#c084fc);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 10px rgba(255,106,0,.35));
+  }
+  .burst{position:absolute;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:5}
+  @media (max-width:560px){
+    .cols{grid-template-columns:1fr}
+    .grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:11px}
+    .count{min-width:114px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hint .arr{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="wrap" id="top">
+  <header>
+    <a class="brand" href="../tiara-k-mcdaniel-tarot-decks-home/" aria-label="Yenoh Tarot — home">✦ Yenoh Tarot ✦</a>
+    <h1>Cosmic Kelly Tarot Deck</h1>
+    <nav class="topnav" aria-label="Main">
+      <a href="../tiara-k-mcdaniel-tarot-decks-home/">Home</a>
+      <a href="#stage">Flip a Card</a>
+      <a href="#detail">Card Meanings</a>
+      <a href="#browse">Browse the Deck</a>
+    </nav>
+  </header>
+
+  <p class="decknote"><strong>Shuffle and read with 78 cards.</strong> Tucked in the box with them are two bonus keepsakes — <strong>Opposites Attract</strong> and the encouragement card <strong>“Your light is louder than your doubts”</strong> — for <strong>80 cards total</strong>. They’re here for the love of it, not the layout: admire them, keep them close, and only bring them into a reading if you feel like it.</p>
+
+  <section class="dedication" aria-labelledby="dedication-heading">
+    <p class="glyphs" aria-hidden="true">♈︎ ✦ ♎︎</p>
+    <h2 id="dedication-heading">Dedication</h2>
+    <p>For my husband, Kelly — my Libra, my balance, my number one fan.</p>
+    <p>We did not meet when life was easy, and we did not find each other at our strongest. We met in a very vulnerable, dark place in life, when so much felt uncertain and neither of us had all the answers. But somehow, in the middle of all that darkness, we found something real in each other. We chose each other, we held on to each other, and little by little, we learned how to find our way back to the light together.</p>
+    <p>We have learned plenty from each other along the way — about love, about patience, about trust, and about what it truly means to stand beside someone through every season of life. You have taught me that I do not have to carry everything alone. I hope I have shown you that your heart, your dreams, and your voice matter just as much. We have grown together, healed together, and become stronger because we never stopped believing in what we were building.</p>
+    <p>You have stood beside me through everything, believing in me even when I doubted myself. When my confidence shook, you reminded me who I was. When I wanted to give up, you encouraged me to keep going. Your love has been steady, your support has never wavered, and your faith in me has carried me through moments when I could not yet see my own strength.</p>
+    <p>I will always remember that I gave you your first tarot deck ever. I did not know then just how special that moment would become, or that one day I would create a deck of my own with your name written across its heart. Looking back now, it feels like the cards were already telling our story — two people from a dark place, learning, growing, and finding magic in each other.</p>
+    <p>I am Aries, fire and courage. You are Libra, calm and grace. I bring the spark, and you bring the balance. We are opposites in every way, and yet we fit perfectly. Where I rush in with my whole heart, you help me breathe. Where you need a little fire, I will always be there to light the way. That is us: completely different, completely connected, and stronger together than we could ever be apart.</p>
+    <p>Kelly, thank you for loving me through the hard chapters and celebrating me through the beautiful ones. Thank you for being my safe place, my best friend, my balance, and my home. This deck is for you — because you were always there for me, because you believed in me before the world ever saw what I could create, and because every card in it carries a piece of the love that helped me become the woman I am today.</p>
+    <p class="sign">— Tiara K McDaniel</p>
+  </section>
+
+  <section class="stage" id="stage">
+    <div class="persp">
+      <div class="card3d" id="card3d" tabindex="0" role="button"
+           aria-label="Tarot card. Swipe or drag sideways, tap, or press F to flip it over.">
+        <div class="inner" id="inner">
+          <div class="face front" id="faceFront"></div>
+          <div class="face back" id="faceBack"></div>
+        </div>
+      </div>
+    </div>
+    <p class="hint"><span class="arr">←</span> Swipe to flip <span class="arr">→</span> &nbsp;·&nbsp; A tap works, too!</p>
+    <div class="navrow">
+      <a class="btn ghost" id="prevBtn" href="#stage">← Previous</a>
+      <div class="count"><span id="countNum">1 of 80</span><small id="countSuit">Major Arcana</small></div>
+      <a class="btn ghost" id="nextBtn" href="#stage">Next →</a>
+    </div>
+    <div class="navrow" style="margin-top:10px">
+      <a class="btn" id="flipBtn" href="#stage">✦ Flip Card</a>
+      <button class="btn fire" id="drawBtn" type="button">🔥 Shuffle &amp; Draw</button>
+    </div>
+  </section>
+
+  <section class="detail" id="detail" aria-live="polite"></section>
+
+  <p class="label" id="browse">Browse the Whole Deck</p>
+  <div class="filters" id="filters" role="group" aria-label="Filter cards"></div>
+  <div class="searchrow">
+    <input class="search" id="search" type="search" placeholder="Search for a card… try “Tower” or “Cups”" aria-label="Search cards">
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No cards match that search — try another name, love.</p>
+
+  <footer>
+    <p class="fbrand">Cosmic Kelly Tarot Deck</p>
+    <nav aria-label="Footer">
+      <a href="../tiara-k-mcdaniel-tarot-decks-home/">Home</a>
+      <a href="#stage">Flip a Card</a>
+      <a href="#detail">Card Meanings</a>
+      <a href="#browse">Browse the Deck</a>
+      <a href="#top">Back to Top ↑</a>
+    </nav>
+    <p>Shuffle and read with 78 cards, each with its upright and reversed meanings written right on it — no guesswork. <em>Opposites Attract</em> and “Your light is louder than your doubts” live in the deck, too: 80 cards total in the box. Those two are bonus keepsakes, just for show, so you never have to shuffle them in or add them to a reading. Made for beginners, with love and a little fire.</p>
+    <p class="fbrandname">✦ Yenoh Tarot ✦</p>
+    <p>© 2026 Tiara K McDaniel. All Rights Reserved.</p>
+  </footer>
+</div>
+<script>
+"use strict";
+/* ================= DATA ================= */
+/* THE one card back for all 80 cards (78 tarot + Opposites Attract bonus
+   + encouragement card): all 12 zodiac signs
+   around a cosmic galaxy spiral. No words, no labels, no per-sign backs,
+   no picker — flip any card and this clean image is exactly what you get. */
+var CARD_BACK_IMG="../assets/d418b465b323.webp";
+
+/* Major Arcana: [num, name, upright, reversed, astro, element, symbolism, img?] */
+var MAJORS=[
+ ["0","The Fool","Beginnings, innocence, spontaneity","Recklessness, risk-taking, holding back","Uranus ♅","Air","A traveler steps right off the cliff’s edge, white rose in hand and her little dog at her heels — a pure leap of faith.","../assets/d87fe8b49055.webp"],
+ ["I","The Magician","Manifestation, power, new beginnings","Manipulation, poor planning, untapped talent","Mercury ☿","Air","One hand reaches to the sky, the other points to the earth, infinity overhead — wand, cup, sword, and pentacle ready on his table.","../assets/d25d0376095b.webp"],
+ ["II","The High Priestess","Intuition, mystery, inner voice","Secrets, silence, ignoring intuition","Moon ☽","Water","Between the black and white pillars, she holds the scroll of hidden knowledge, a crescent moon at her feet.","../assets/295222098671.webp"],
+ ["III","The Empress","Abundance, nurture, creativity","Dependence, creative block, smothering","Venus ♀","Earth","Star-crowned in her garden, scepter and Venus shield in hand — nature herself: generous, lush, and glowing.","../assets/da1d8b17ed87.webp"],
+ ["IV","The Emperor","Authority, structure, protection","Control, rigidity, domination","Aries ♈","Fire","Armored on his ram-headed throne, orb and scepter in hand — the father figure who builds, protects, and defends.","../assets/56e8fcca8aab.webp"],
+ ["V","The Hierophant","Tradition, guidance, belonging","Rebellion, restriction, questioning rules","Taurus ♉","Earth","The teacher sits between the pillars, blessing his students — wisdom handed down through ritual and tradition.","../assets/27244f2882e5.webp"],
+ ["VI","The Lovers","Love, harmony, a heartfelt choice","Disharmony, imbalance, misaligned values","Gemini ♊","Air","Two people hold hands beneath the angel — love chosen freely, with heart and mind in agreement.","../assets/f13e1a8186a7.webp"],
+ ["VII","The Chariot","Victory, willpower, determination","Lack of direction, aggression, losing control","Cancer ♋","Water","He drives his star-canopied chariot forward by sheer willpower, two sphinxes pulling as one.","../assets/5368bcde354a.webp"],
+ ["VIII","Strength","Courage, patience, gentle power","Self-doubt, weakness, raw emotion","Leo ♌","Fire","With soft hands, she calms the lion, infinity overhead — real strength never needs to shout.","../assets/aa65e9138bd6.webp"],
+ ["IX","The Hermit","Soul-searching, solitude, inner light","Isolation, loneliness, withdrawing too far","Virgo ♍","Earth","Alone on the mountaintop, he raises his lantern — the light you find when you turn inward."],
+ ["X","Wheel of Fortune","Luck, destiny, turning point","Bad luck, resistance, setbacks","Jupiter ♃","Fire","The great wheel turns through the galaxy — what goes down always comes back up again.","../assets/c979d95c24cc.webp"],
+ ["XI","Justice","Truth, fairness, accountability","Dishonesty, unfairness, avoiding blame","Libra ♎","Air","Scales in one hand, sword in the other — every action weighed, and every truth faced head-on."],
+ ["XII","The Hanged Man","Surrender, new perspective, pause","Stalling, resistance, needless sacrifice","Neptune ♆","Water","Hanging upside down by one foot, halo glowing — he chose this pause so he could see the world anew."],
+ ["XIII","Death","Endings, transformation, rebirth","Resisting change, stagnation, fear of endings","Scorpio ♏","Water","The hooded rider carries the white-rose banner as the sun rises behind him — an ending that clears the way for something new."],
+ ["XIV","Temperance","Balance, patience, moderation","Imbalance, excess, impatience","Sagittarius ♐","Fire","The angel pours between two cups, one foot in the water and one on land — perfect, flowing balance."],
+ ["XV","The Devil","Attachment, temptation, shadow","Freedom, release, breaking chains","Capricorn ♑","Earth","The horned figure looms over two chained lovers — but look closer: those chains are loose, and they could lift them off anytime."],
+ ["XVI","The Tower","Sudden change, upheaval, revelation","Avoiding disaster, fear of change, delayed fall","Mars ♂","Fire","Lightning knocks the crown clean off the tower — whatever was built on shaky ground comes down fast."],
+ ["XVII","The Star","Hope, healing, inspiration","Despair, lost faith, disconnection","Aquarius ♒","Air","Beneath one great star and seven smaller ones, she pours water over land and lake — hope, restored."],
+ ["XVIII","The Moon","Dreams, illusion, the subconscious","Clarity, truth revealed, fears released","Pisces ♓","Water","Moonlight falls over two towers while a dog and wolf howl and a crayfish rises from the deep — nothing is quite what it seems."],
+ ["XIX","The Sun","Joy, success, vitality","Temporary gloom, low energy, delayed success","Sun ☉","Fire","A joyful woman rides a white horse beneath a blazing sun, sunflowers standing tall — pure, honest happiness."],
+ ["XX","Judgement","Awakening, rebirth, a calling","Self-doubt, ignoring the call, regret","Pluto ♇","Fire","The angel’s trumpet sounds, and figures rise with their arms wide open — it’s time to answer your calling."],
+ ["XXI","The World","Completion, wholeness, achievement","Incompleteness, delays, seeking closure","Saturn ♄","Earth","The dancer floats inside the laurel wreath, four guardians watching from the corners — the journey, complete."]
+];
+
+/* Minor Arcana meanings per suit: rank -> [upright, reversed, symbolism] */
+var RANKS=["Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"];
+var SUITS={
+ Wands:{element:"Fire",glyph:"🪄",cols:["#ff6a00","#ff2e88","#ffd76a"],astro:["Fire sign energy","Mars in Aries ♈","Sun in Aries ♈","Venus in Aries ♈","Saturn in Leo ♌","Jupiter in Leo ♌","Mars in Leo ♌","Mercury in Sagittarius ♐","Moon in Sagittarius ♐","Saturn in Sagittarius ♐","Earth of Fire","Fire of Fire","Water of Fire","Air of Fire"],
+  m:[
+   ["Inspiration, new passion, a spark","Delays, lack of direction, a false start","A hand offers a single blazing wand — the spark of a brand-new passion."],
+   ["Planning, decisions, looking ahead","Fear of change, playing it safe, indecision","He holds the world in one hand and a wand in the other, already planning his next move."],
+   ["Expansion, foresight, progress","Delays, obstacles, plans stalling","She watches her ships come in, three wands planted beside her — the plan is working."],
+   ["Celebration, home, harmony","Instability, tension at home, a delayed party","Four wands rise beneath a canopy of flowers — a homecoming worth celebrating."],
+   ["Conflict, competition, clashing egos","Avoiding conflict, inner tension, truce","Five wands clash as everyone fights to be heard — messy, loud, and competitive."],
+   ["Victory, recognition, pride","Ego, fall from grace, lack of recognition","She rides in triumph, laurel on her wand, five more raised high by the cheering crowd.","../assets/4310fb3687ef.webp"],
+   ["Defending your ground, perseverance","Giving up, overwhelmed, feeling attacked","From the high ground, he fends off six wands with his own — hold your position."],
+   ["Speed, swift action, messages flying","Delays, frustration, scattered energy","Eight wands fly through the sky like arrows — everything is moving at once."],
+   ["Resilience, persistence, last push","Exhaustion, paranoia, giving up too soon","Bandaged but still standing, he guards his eight wands — one more push."],
+   ["Burden, responsibility, hard work","Letting go, delegation, collapse","He carries all ten wands toward home — success, yes, but heavy."],
+   ["Enthusiasm, exploration, good news","Setbacks, lack of direction, bad news","The young Page gazes up at his sprouting wand, hungry for adventure."],
+   ["Energy, passion, charging ahead","Impulsiveness, haste, frustration","The Knight charges in on his rearing horse, wand raised and flames flying."],
+   ["Confidence, warmth, determination","Jealousy, insecurity, demanding","The Queen sits tall with her sunflower and black cat — magnetic, warm, and sure of herself."],
+   ["Leadership, vision, honor","Impulsiveness, domineering, high expectations","The King of Fire leads from his throne, salamanders at his feet — a natural-born leader."]
+  ]},
+ Cups:{element:"Water",glyph:"🏆",cols:["#0ea5e9","#6366f1","#f0abfc"],astro:["Water sign energy","Venus in Cancer ♋","Mercury in Cancer ♋","Moon in Cancer ♋","Mars in Scorpio ♏","Sun in Scorpio ♏","Venus in Scorpio ♏","Saturn in Pisces ♓","Jupiter in Pisces ♓","Mars in Pisces ♓","Earth of Water","Fire of Water","Water of Water","Air of Water"],
+  m:[
+   ["New love, emotion, intuition overflowing","Blocked feelings, emptiness, repressed emotion","A hand offers one overflowing cup — and the heart opens."],
+   ["Partnership, attraction, mutual respect","Breakup, imbalance, disharmony","Two people exchange cups beneath the caduceus — a true meeting of hearts."],
+   ["Friendship, celebration, community","Gossip, isolation, a third wheel","Three friends raise their cups in a joyful dance — joy shared is joy doubled."],
+   ["Apathy, boredom, missed opportunity","New awareness, accepting an offer, motivation","Arms crossed beneath the tree, she ignores the cup being offered — not impressed."],
+   ["Loss, regret, focusing on the negative","Acceptance, moving on, forgiveness","Cloaked in grief before three spilled cups — while two still stand behind him."],
+   ["Nostalgia, childhood, sweet memories","Living in the past, naivety, clinging on","Two adults exchange a cup full of flowers — kindness, and sweet old memories."],
+   ["Choices, fantasy, wishful thinking","Clarity, making a decision, temptation resisted","Seven cups float in the clouds, each holding a different dream — choose wisely."],
+   ["Walking away, seeking deeper meaning","Fear of change, staying too long, drifting","He leaves eight neatly stacked cups behind and walks away toward the mountains."],
+   ["Contentment, wishes granted, satisfaction","Smugness, materialism, a wish unfulfilled","Arms folded, nine cups arched behind him — the wish card, and he’s well pleased."],
+   ["Happiness, family harmony, fulfilment","Broken home, disharmony, misaligned values","A happy family dances beneath a rainbow of ten cups — happily ever after."],
+   ["Creative spark, intuition, a sweet message","Creative block, immaturity, bad news","The Page peers into her cup — and a fish pops out with a message."],
+   ["Romance, charm, following the heart","Moodiness, jealousy, unrealistic dreams","The Knight rides in slowly, his cup held out like an offering of love."],
+   ["Compassion, intuition, emotional security","Insecurity, dependence, martyrdom","The Queen gazes into her ornate cup beside the water — she feels everything."],
+   ["Emotional balance, diplomacy, calm","Moodiness, manipulation, emotional volatility","The King sits calmly on his throne amid the waves, cup and scepter steady."]
+  ]},
+ Swords:{element:"Air",glyph:"⚔️",cols:["#818cf8","#22d3ee","#e0e7ff"],astro:["Air sign energy","Moon in Libra ♎","Saturn in Libra ♎","Jupiter in Libra ♎","Venus in Aquarius ♒","Mercury in Aquarius ♒","Moon in Aquarius ♒","Jupiter in Gemini ♊","Mars in Gemini ♊","Sun in Gemini ♊","Earth of Air","Fire of Air","Water of Air","Air of Air"],
+  m:[
+   ["Breakthrough, clarity, truth","Confusion, chaos, a truth withheld","A hand raises one crowned sword — a clear, sharp, brand-new idea."],
+   ["Stalemate, tough choice, blocked emotions","Indecision, information overload, stalemate ends","Blindfolded, she balances two crossed swords — a decision she can’t quite see yet."],
+   ["Heartbreak, sorrow, painful truth","Healing, forgiveness, releasing pain","Three swords pierce the heart beneath storm clouds — it hurts because it matters."],
+   ["Rest, recovery, contemplation","Restlessness, burnout, needing a break","She rests in quiet prayer, three swords above her and one beneath — heal first."],
+   ["Conflict, defeat, winning at a cost","Reconciliation, making amends, moving on","He gathers up the swords while the others walk away — a hollow victory."],
+   ["Transition, moving on, calmer waters","Stuck, resisting change, unfinished business","A ferryman poles his passengers toward calmer shores, six swords standing in the boat."],
+   ["Deception, strategy, sneaking away","Coming clean, conscience, getting caught","He tiptoes out of camp carrying five swords, two left behind — strategy, or sneakiness?"],
+   ["Restriction, trapped, victim mindset","Freedom, new perspective, release","Bound and blindfolded among eight swords — but those ropes are looser than she thinks."],
+   ["Anxiety, worry, sleepless nights","Hope, recovery, fears easing","She sits up in bed, head in her hands, nine swords on the wall — the classic 3 a.m. worries."],
+   ["Rock bottom, painful ending, betrayal","Recovery, regeneration, the worst is over","Ten swords in the back at dawn — it’s over, and the sun is already rising."],
+   ["Curiosity, new ideas, mental energy","Gossip, haste, scattered thoughts","The Page grips her sword with both hands, wind in her hair, ready to learn."],
+   ["Ambition, action, charging ahead","Impulsiveness, aggression, burnout","The Knight charges at full speed, sword held high, storm clouds racing behind him."],
+   ["Independence, clear boundaries, honesty","Coldness, bitterness, being over-critical","The Queen sits in profile, sword upright and one hand raised — she sees through everything."],
+   ["Authority, intellect, truth","Manipulation, tyranny, abuse of power","The King of Air rules by logic, sword raised, butterflies of thought fluttering around him."]
+  ]},
+ Pentacles:{element:"Earth",glyph:"🪙",cols:["#10b981","#f5c451","#f0abfc"],astro:["Earth sign energy","Jupiter in Capricorn ♑","Mars in Capricorn ♑","Sun in Capricorn ♑","Mercury in Taurus ♉","Moon in Taurus ♉","Saturn in Taurus ♉","Sun in Virgo ♍","Venus in Virgo ♍","Mercury in Virgo ♍","Earth of Earth","Fire of Earth","Water of Earth","Air of Earth"],
+  m:[
+   ["New opportunity, prosperity, a seed planted","Missed opportunity, scarcity, poor planning","A hand offers one golden pentacle above a garden path — a real-world gift."],
+   ["Balance, adaptability, juggling priorities","Overwhelm, disorganization, dropping a ball","He juggles two pentacles in an infinity loop while ships ride the waves behind him."],
+   ["Teamwork, craftsmanship, building together","Lack of teamwork, poor quality, delays","The craftsman shows his work to two others in the cathedral — skill, recognized."],
+   ["Security, saving, holding on tight","Greed, materialism, letting go","He clutches one pentacle, balances one on his crown, and pins two under his feet — mine, all mine."],
+   ["Hardship, loss, feeling left out","Recovery, improvement, help arrives","Two figures trudge through the snow past a lit church window — help is closer than it feels."],
+   ["Generosity, giving and receiving, charity","Debt, strings attached, one-sided giving","The merchant weighs his coins and shares them out — giving and receiving in balance."],
+   ["Patience, investment, long-term growth","Impatience, poor returns, wasted effort","She leans on her hoe, studying the seven pentacles on the vine — is it growing?"],
+   ["Skill, diligence, mastering a craft","Perfectionism, lack of focus, shortcuts","The apprentice carves pentacle after pentacle — practice makes mastery."],
+   ["Luxury, independence, self-made success","Overwork, financial setbacks, dependence","In her vineyard garden, a falcon on her wrist and nine pentacles around her — she earned this."],
+   ["Wealth, legacy, family security","Financial failure, family disputes, instability","Three generations gather beneath ten golden pentacles — wealth that lasts."],
+   ["Ambition, study, a practical new start","Lack of progress, procrastination, bad news","The Page holds his pentacle up to the light, studying every last detail."],
+   ["Hard work, reliability, steady progress","Laziness, boredom, feeling stuck","The Knight sits still on his heavy horse, pentacle in hand — slow, steady, and sure."],
+   ["Nurture, practicality, a comfortable home","Self-neglect, work-life imbalance, smothering","The Queen cradles her pentacle in a lush garden — comfort, care, and security."],
+   ["Wealth, business, security","Greed, materialism, poor business sense","The King sits among vines and coins, pentacle in hand — the self-made provider."]
+  ]}
+};
+
+var CARDS=[];
+MAJORS.forEach(function(m,i){
+  CARDS.push({id:"major-"+i,name:m[1],num:m[0],suit:"Major Arcana",rank:i,up:m[2],rev:m[3],
+    astro:m[4],element:m[5],sym:m[6],img:m[7]||null,major:true});
+});
+Object.keys(SUITS).forEach(function(suit){
+  var S=SUITS[suit];
+  RANKS.forEach(function(rank,r){
+    var d=S.m[r];
+    CARDS.push({id:suit.toLowerCase()+"-"+r,name:rank+" of "+suit,
+      num:r<10?String(r+1):rank,suit:suit,rank:r,up:d[0],rev:d[1],
+      astro:S.astro[r],element:S.element,sym:d[2],img:d[3]||null,major:false});
+  });
+});
+
+/* Painted comic-galaxy art for the whole deck — every front matches the
+   Emperor / Hierophant / Lovers / Chariot / Wheel / Strength benchmark.
+   No flat vector cards anywhere. */
+var PAINTED={
+ "major-9":"../assets/afab9afd7b7c.webp","major-11":"../assets/34250a0ca641.webp","major-12":"../assets/cb9c53f2e6a1.webp","major-13":"../assets/f8d6fbb7961b.webp",
+ "major-14":"../assets/e7df8e2da228.webp","major-15":"../assets/5f647dae562d.webp","major-16":"../assets/15aed603ec9a.webp","major-17":"../assets/79e888eebe07.webp",
+ "major-18":"../assets/c8cd07998191.webp","major-19":"../assets/a993bce24037.webp","major-20":"../assets/6830dc97f20e.webp","major-21":"../assets/283bc2efbe94.webp",
+ "wands-0":"../assets/e93b90001f11.webp","wands-1":"../assets/7a8e60b28290.webp","wands-2":"../assets/ae9b63e70a74.jpg","wands-3":"../assets/2b71a6d467c9.webp",
+ "wands-4":"../assets/a68f27214177.webp","wands-6":"../assets/2df588907223.webp","wands-7":"../assets/09558c7a40a4.webp","wands-8":"../assets/e44d7fcc9085.webp",
+ "wands-9":"../assets/cceedd14ce83.webp","wands-10":"../assets/7a8c48f1f7b3.webp","wands-11":"../assets/b9e1c5926ef7.webp","wands-12":"../assets/02523b7e964c.webp",
+ "wands-13":"../assets/a3465d33f680.webp","cups-0":"../assets/cae0cb698b1d.webp","cups-1":"../assets/f6b8311de672.webp","cups-2":"../assets/72eae194e9f0.webp",
+ "cups-3":"../assets/00df02f2ad99.webp","cups-4":"../assets/a4e558381266.webp","cups-5":"../assets/6e471532ca71.webp","cups-6":"../assets/d7d641a3580e.jpg",
+ "cups-7":"../assets/40f0f747ab29.webp","cups-8":"../assets/ea47cbe42995.webp","cups-9":"../assets/2de5d7daa7f3.webp","cups-10":"../assets/9d6abd45ae01.webp",
+ "cups-11":"../assets/90979d5222c7.webp","cups-12":"../assets/8130da6cbd9e.webp","cups-13":"../assets/945febd4a842.webp","swords-0":"../assets/7d929407ca69.webp",
+ "swords-1":"../assets/8ef0a5cd44f7.webp","swords-2":"../assets/6405d08f28e1.webp","swords-3":"../assets/baf3e8d020db.webp","swords-4":"../assets/20ca9feed2f3.webp",
+ "swords-5":"../assets/4e633479dc33.webp","swords-6":"../assets/a6799c216c80.webp","swords-7":"../assets/9395d07bf58f.webp","swords-8":"../assets/355d523501e7.webp",
+ "swords-9":"../assets/4e0df76cf847.webp","swords-10":"../assets/416f3de7689b.webp","swords-11":"../assets/df1a8cd1ba0a.webp","swords-12":"../assets/a517f73a0e98.webp",
+ "swords-13":"../assets/299b53eeffb5.webp","pentacles-0":"../assets/db5353e9f31c.webp","pentacles-1":"../assets/fda435c7f3d3.webp","pentacles-2":"../assets/89d7d77b6cb5.webp",
+ "pentacles-3":"../assets/d5e352d8d5fc.webp","pentacles-4":"../assets/ac729219c053.webp","pentacles-5":"../assets/e36d65ad02da.webp","pentacles-6":"../assets/2b10a8c24a39.webp",
+ "pentacles-7":"../assets/3a8c6b321d50.webp","pentacles-8":"../assets/d563a88c2263.webp","pentacles-9":"../assets/32f66ab00723.webp","pentacles-10":"../assets/9cd380b2654e.webp",
+ "pentacles-11":"../assets/a2fd901988f9.webp","pentacles-12":"../assets/f99cabf86de4.webp","pentacles-13":"../assets/ab92e5556b47.webp"
+};
+CARDS.forEach(function(c){if(PAINTED[c.id])c.img=PAINTED[c.id];});
+/* Corrected full card fronts (exact saved print files): title and
+   upright/reversed footer are already on the artwork, so these two
+   show full-frame with no overlay band doubling the text. */
+var FULLFRONT={"wands-2":true,"cups-6":true};
+CARDS.forEach(function(c){if(FULLFRONT[c.id])c.fullfront=true;});
+
+CARDS.push({id:"bonus-aries-libra",name:"Opposites Attract",num:"✦ BONUS",suit:"Bonus",rank:99,
+  up:"Opposites attract, magnetic bond, fire meets balance",
+  rev:"Clashing wills, imbalance, pulling apart",
+  astro:"Aries ♈ × Libra ♎",element:"Fire × Air",
+  sym:"Aries and Libra — the two most opposite signs in the zodiac — stand back to back: completely different, and completely inseparable. Tiara is Aries in fiery red, ram horns up; Kelly is Libra in blue and white, golden scales in hand. Fire meets balance, spark meets grace. Opposites attract — and these two wouldn’t have it any other way.",
+  img:"../assets/75b6f27a95a9.webp",major:false});
+
+/* Card 80 of 80 — the closing encouragement card, after the bonus card.
+   No upright/reversed meanings: the words on the card are the message.
+   Same all-12-zodiac-signs back as every other card in the deck. */
+CARDS.push({id:"encouragement",name:"Your light is louder than your doubts",
+  num:"✦ 80",suit:"Bonus",rank:100,encouragement:true,
+  keywords:"encouragement bonus shine light doubts closing blessing",
+  up:"",rev:"",astro:"✦ Encouragement",element:"For every sign",
+  sym:"A bonus keepsake that lives right in the deck — 80 cards total in the box — just for show. It isn’t one of the 78 cards you shuffle and read with, and you never have to add it to a reading. When doubt gets loud, let it be your reminder: shine anyway. Your light was never the problem, and it doesn’t need anyone’s permission to be bright.",
+  img:"../assets/ab9a77689da1.webp",major:false});
+
+/* Every front is a painted comic-galaxy illustration in the one deck
+   style: thick ink outlines, hard shadows, deep violet nebula, hot
+   magenta, fire orange, cyan and gold, sparkling. */
+function frontArt(card){
+  var fit=card.fullfront?' style="object-fit:contain;background:#07021f"':"";
+  return '<img src="'+card.img+'" alt="'+card.name+' — galaxy comic illustration" loading="lazy"'+fit+'>';
+}
+
+/* ---- the card back: one clean image, identical on every card ---- */
+function backArt(){
+  return '<img src="'+CARD_BACK_IMG+'" alt="" loading="eager">';
+}
+
+/* ================= APP ================= */
+function txt(s){return String(s).replace(/([♈-♓☿♀♂♃♄♅♆♇☉☽])/g,"$1\uFE0E");}
+var state={filter:"All",query:"",list:CARDS.map(function(_,i){return i;}),pos:1,flipped:false};
+var $=function(id){return document.getElementById(id);};
+var inner=$("inner"),card3d=$("card3d");
+var rot=0,dragging=false;
+
+/* Card number lives in the footer band with the name — nothing sits
+   on the card border: no pills, labels or white bars up top. */
+function numPrefix(card){
+  return /^[0-9IVX]+$/.test(card.num)?card.num+" · ":"";
+}
+function frontHTML(card){
+  if(card.fullfront){
+    return '<div class="art">'+frontArt(card)+'</div><div class="shine"></div>';
+  }
+  if(card.encouragement){
+    return '<div class="art">'+frontArt(card)+'</div><div class="shine"></div>'
+     +'<div class="band"><div class="enc-label">✦ ENCOURAGEMENT ✦</div>'
+     +'<div class="quote">Your light is louder than your doubts</div></div>';
+  }
+  return '<div class="art">'+frontArt(card)+'</div><div class="shine"></div>'
+   +'<div class="band"><div class="nm">'+numPrefix(card)+card.name.toUpperCase()+'</div>'
+   +'<div class="mean up"><b>UPRIGHT:</b> '+card.up+'</div>'
+   +'<div class="mean rev"><b>REVERSED:</b> '+card.rev+'</div>'
+   +'<div class="mean" style="color:#b7a6ff;font-size:11.5px;margin-top:3px">'+txt(card.astro)+' · '+card.element+'</div></div>';
+}
+function backHTML(){
+  return '<div class="art">'+backArt()+'</div><div class="shine"></div>';
+}
+function currentCard(){return CARDS[state.list[state.pos]];}
+function renderStage(keepFlip){
+  var card=currentCard();
+  $("faceFront").innerHTML=frontHTML(card);
+  $("faceBack").innerHTML=backHTML();
+  if(!keepFlip){state.flipped=false;rot=0;applyRot(false);}
+  $("countNum").textContent=(state.pos+1)+" of "+state.list.length;
+  $("countSuit").textContent=card.encouragement?"Encouragement":card.suit;
+  if(card.encouragement){
+    $("detail").innerHTML=
+      '<h2>'+card.name+'</h2>'
+      +'<div class="tags"><span class="tag">Bonus</span><span class="tag">Encouragement</span>'
+      +'<span class="tag">Card 80 of 80</span></div>'
+      +'<p class="sym">'+card.sym+'</p>';
+  }else{
+    $("detail").innerHTML=
+      '<h2>'+card.name+'</h2>'
+      +'<div class="tags"><span class="tag">'+card.suit+'</span><span class="tag">'+card.astro+'</span>'
+      +'<span class="tag">'+card.element+'</span></div>'
+      +'<div class="cols"><div class="col up"><h3>✦ Upright</h3><p>'+card.up+'</p></div>'
+      +'<div class="col rev"><h3>✦ Reversed</h3><p>'+card.rev+'</p></div></div>'
+      +'<p class="sym">'+card.sym+'</p>';
+  }
+  document.querySelectorAll(".mini").forEach(function(el){
+    el.classList.toggle("on",+el.dataset.idx===state.list[state.pos]);
+  });
+}
+/* Only the face actually pointing at the viewer is ever painted. The
+   facing is read from the live rotation (drag value, CSS transition, or
+   WAAPI animation), so the front's title/meanings can never appear —
+   mirrored or otherwise — on the back, in any frame of the flip. */
+var faceFrontEl=$("faceFront"),faceBackEl=$("faceBack"),syncUntil=0,syncRunning=false;
+function setFacing(frontFacing){
+  faceFrontEl.style.visibility=frontFacing?"visible":"hidden";
+  faceBackEl.style.visibility=frontFacing?"hidden":"visible";
+  faceFrontEl.setAttribute("aria-hidden",frontFacing?"false":"true");
+  faceBackEl.setAttribute("aria-hidden",frontFacing?"true":"false");
+}
+function syncFaces(){
+  var t=getComputedStyle(inner).transform,m11=null;
+  if(t&&t!=="none"){
+    var parts=t.slice(t.indexOf("(")+1,-1).split(",");
+    m11=parseFloat(parts[0]);
+  }
+  if(m11===null||isNaN(m11))m11=Math.cos(rot*Math.PI/180);
+  setFacing(m11>=0);
+}
+function syncFacesFor(ms){
+  syncUntil=Math.max(syncUntil,performance.now()+ms);
+  if(syncRunning)return;
+  syncRunning=true;
+  (function frame(){
+    syncFaces();
+    if(performance.now()<syncUntil){requestAnimationFrame(frame);}
+    else{syncRunning=false;syncFaces();}
+  })();
+}
+function applyRot(animate){
+  inner.style.transition=animate?"transform .68s cubic-bezier(.2,1.35,.32,1)":"none";
+  var lift=dragging?1.03:1;
+  inner.style.transform="rotateY("+rot+"deg) scale("+lift+")";
+  var sh=Math.abs(Math.sin(rot*Math.PI/180));
+  document.querySelectorAll(".shine").forEach(function(el){el.style.opacity=(sh*.85).toFixed(2);});
+  if(animate){syncFacesFor(780);}
+  else{setFacing(Math.cos(rot*Math.PI/180)>=0);}
+}
+function burst(){
+  var host=card3d.getBoundingClientRect(),wrap=card3d;
+  var cols=["#ffd76a","#ff2e88","#67e8f9","#ffffff","#ff8a3d"];
+  for(var i=0;i<22;i++){
+    var d=document.createElement("div");d.className="burst";
+    d.style.background=cols[i%cols.length];
+    d.style.left="50%";d.style.top="42%";
+    d.style.boxShadow="0 0 10px "+cols[i%cols.length];
+    wrap.appendChild(d);
+    var a=Math.random()*Math.PI*2,dist=90+Math.random()*150;
+    d.animate([
+      {transform:"translate(-50%,-50%) scale(1)",opacity:1},
+      {transform:"translate(calc(-50% + "+(Math.cos(a)*dist)+"px),calc(-50% + "+(Math.sin(a)*dist-40)+"px)) scale(0)",opacity:0}
+    ],{duration:750+Math.random()*450,easing:"cubic-bezier(.17,.84,.44,1)"}).onfinish=(function(el){return function(){el.remove();};})(d);
+  }
+}
+function flipTo(target){
+  state.flipped=target;
+  rot=target?180:0;
+  applyRot(true);
+  setTimeout(burst,240);
+  if(navigator.vibrate)navigator.vibrate(12);
+}
+function toggleFlip(){flipTo(!state.flipped);}
+
+/* --- drag-to-flip: the card follows your finger --- */
+var drag=null;
+card3d.addEventListener("pointerdown",function(e){
+  drag={x0:e.clientX,y0:e.clientY,t0:performance.now(),base:rot,lastX:e.clientX,lastT:performance.now(),vel:0,moved:0};
+  dragging=true;
+  card3d.setPointerCapture(e.pointerId);
+  inner.style.transition="none";
+});
+card3d.addEventListener("pointermove",function(e){
+  if(!drag)return;
+  var dx=e.clientX-drag.x0;
+  drag.moved=Math.max(drag.moved,Math.abs(dx));
+  var now=performance.now();
+  if(now>drag.lastT)drag.vel=(e.clientX-drag.lastX)/(now-drag.lastT);
+  drag.lastX=e.clientX;drag.lastT=now;
+  rot=drag.base+dx*0.55;
+  applyRot(false);
+});
+function endDrag(e){
+  if(!drag)return;
+  var dx=e.clientX-drag.x0,dt=performance.now()-drag.t0;
+  var wasDrag=drag.moved>10,vel=drag.vel;
+  drag=null;dragging=false;
+  if(!wasDrag&&dt<400){toggleFlip();return;}       /* tap flips */
+  var delta=rot-(state.flipped?180:0);
+  if(Math.abs(delta)>52||Math.abs(vel)>0.55){
+    /* complete the flip in the direction of the swipe */
+    var target=!state.flipped;
+    state.flipped=target;
+    rot=target?(delta<0?-180:180):(delta<0?-360:360);
+    applyRot(true);setTimeout(burst,240);
+    if(navigator.vibrate)navigator.vibrate(12);
+    setTimeout(function(){rot=target?180:0;inner.style.transition="none";applyRot(false);},700);
+  }else{
+    rot=state.flipped?180:0;applyRot(true);        /* spring back */
+  }
+}
+card3d.addEventListener("pointerup",endDrag);
+card3d.addEventListener("pointercancel",endDrag);
+card3d.addEventListener("keydown",function(e){
+  if(e.key==="f"||e.key==="F"||e.key===" "){e.preventDefault();toggleFlip();}
+  if(e.key==="ArrowRight")step(1);
+  if(e.key==="ArrowLeft")step(-1);
+});
+function step(d){
+  state.pos=(state.pos+d+state.list.length)%state.list.length;
+  renderStage(false);
+  inner.animate([{transform:"rotateY(0) translateX("+(d*36)+"px) scale(.96)",opacity:.4},
+                 {transform:"rotateY(0) translateX(0) scale(1)",opacity:1}],
+                {duration:340,easing:"cubic-bezier(.2,.9,.3,1)"});
+  syncFacesFor(420);
+}
+$("prevBtn").addEventListener("click",function(e){e.preventDefault();step(-1);});
+$("nextBtn").addEventListener("click",function(e){e.preventDefault();step(1);});
+$("flipBtn").addEventListener("click",function(e){e.preventDefault();toggleFlip();});
+$("drawBtn").addEventListener("click",function(){
+  /* You shuffle with the 78 reading cards only — the 2 bonus cards are
+     for show / keepsake, so they are never drawn (unless you are
+     browsing the Bonus filter itself). */
+  var pool=state.list.filter(function(i){return i<78;});
+  if(!pool.length)pool=state.list;
+  state.pos=state.list.indexOf(pool[Math.floor(Math.random()*pool.length)]);
+  renderStage(true);
+  state.flipped=true;rot=180;applyRot(false);
+  inner.animate([{transform:"rotateY(180deg) rotate(-4deg) scale(.9)",opacity:.3},
+                 {transform:"rotateY(180deg) rotate(0) scale(1)",opacity:1}],
+                {duration:520,easing:"cubic-bezier(.2,1.2,.3,1)"});
+  syncFacesFor(620);
+  $("stage").scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+/* --- filters, search, grid --- */
+var FILTERS=["All","Major Arcana","Wands","Cups","Swords","Pentacles","Bonus"];
+var filtersEl=$("filters");
+FILTERS.forEach(function(f){
+  var b=document.createElement("button");
+  b.type="button";b.className="chip"+(f==="All"?" on":"");
+  b.textContent=f==="All"?"All 80 Cards":f;
+  b.addEventListener("click",function(){
+    state.filter=f;
+    filtersEl.querySelectorAll(".chip").forEach(function(c){c.classList.remove("on");});
+    b.classList.add("on");applyFilter();
+  });
+  filtersEl.appendChild(b);
+});
+$("search").addEventListener("input",function(e){state.query=e.target.value.trim().toLowerCase();applyFilter();});
+function applyFilter(){
+  var cur=state.list[state.pos];
+  state.list=CARDS.map(function(c,i){return i;}).filter(function(i){
+    var c=CARDS[i];
+    if(state.filter!=="All"&&c.suit!==state.filter)return false;
+    if(state.query&&(c.name+" "+c.suit+" "+(c.keywords||"")).toLowerCase().indexOf(state.query)===-1)return false;
+    return true;
+  });
+  if(!state.list.length){state.list=[cur];$("empty").hidden=false;}
+  else $("empty").hidden=true;
+  var p=state.list.indexOf(cur);
+  state.pos=p>=0?p:0;
+  renderGrid();renderStage(false);
+}
+function renderGrid(){
+  var grid=$("grid");grid.innerHTML="";
+  state.list.forEach(function(idx,pos){
+    var card=CARDS[idx];
+    var b=document.createElement("button");
+    b.type="button";b.className="mini";b.dataset.idx=idx;
+    b.setAttribute("aria-label","Show "+card.name);
+    b.innerHTML='<span class="art">'+frontArt(card)+'</span><span class="glitter"></span>'
+      +(card.fullfront?""
+        :card.encouragement
+        ?'<span class="mband quote">Your light is louder than your doubts</span>'
+        :'<span class="mband">'+numPrefix(card)+card.name.toUpperCase()+'</span>');
+    b.addEventListener("click",function(){
+      state.pos=pos;renderStage(false);
+      $("stage").scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    grid.appendChild(b);
+  });
+}
+
+/* --- sparkly starfield --- */
+(function(){
+  var cv=$("stars"),ctx=cv.getContext("2d"),stars=[],W,H;
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+    stars=[];for(var i=0;i<150;i++)stars.push({x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*1.7+.4,p:Math.random()*Math.PI*2,s:.4+Math.random()*1.2,
+      c:["#ffffff","#ffe9a8","#a5f3fc","#fbcfe8"][i%4]});}
+  size();addEventListener("resize",size);
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    stars.forEach(function(st){
+      var a=reduced?.8:.35+.65*Math.abs(Math.sin(t*.001*st.s+st.p));
+      ctx.globalAlpha=a;ctx.fillStyle=st.c;
+      ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,7);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    if(!reduced)requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+renderGrid();
+renderStage(false);
+</script>
+</body>
+</html>

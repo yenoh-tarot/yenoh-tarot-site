@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Jungle Juju Tarot</title>
+<meta name="description" content="Jungle Juju Tarot — an enchanted rainforest tarot deck. 80 cards: two bonus keepsakes first, then 78 reading cards with beginner-friendly upright and reversed meanings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06170f; --bg2:#0a2417; --panel:#0d2b1b; --panel2:#123620;
+  --ink:#f3ecd7; --muted:#c9d8bd; --dim:#93ad8a;
+  --gold:#e8c15a; --gold2:#ffd98a; --glow:#7ef0c1; --teal:#2dd4bf;
+  --leaf:#4ade80; --line:rgba(232,193,90,.28); --line2:rgba(126,240,193,.22);
+  --wands:#ffb35c; --cups:#5eead4; --swords:#c4b5fd; --pentacles:#a3e635; --major:#ffd98a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:#04140c; color:var(--ink);
+  font-family:"Nunito Sans",system-ui,sans-serif; font-size:17px; line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:var(--gold2)}
+button,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:6px}
+/* the whole page sits on this deck's own card back — the wordless
+   fern-and-firefly jungle back, deep emerald under a darkening veil */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(3,20,12,.74) 0%,rgba(3,20,12,.84) 52%,rgba(2,14,8,.92) 100%),
+    url("../assets/273185a0bc7b.webp") center 42%/cover no-repeat;
+}
+main,footer{position:relative;z-index:1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,5vw,46px);font-weight:700;color:#fff7dd;text-shadow:0 2px 18px rgba(0,0,0,.75)}
+.lede{color:var(--muted);max-width:68ch;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+
+/* ---------- top navigation ---------- */
+.topnav{
+  position:sticky;top:0;z-index:50;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 18px;
+  padding:8px clamp(14px,3vw,28px);
+  background:rgba(5,22,13,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topnav .brand{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;
+  font-size:27px;line-height:1;letter-spacing:.01em;color:#fff7dd;
+  padding:8px 4px;text-shadow:0 0 18px rgba(126,240,193,.35);
+}
+.topnav .brand svg{width:30px;height:30px;flex:none;color:var(--gold)}
+.topnav .brand em{font-style:italic;color:var(--gold2)}
+.topnav .navlinks{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px}
+.topnav a{
+  color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;
+  padding:10px 14px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+}
+.topnav a:hover,.topnav a:focus-visible{color:var(--gold2);background:rgba(232,193,90,.12)}
+.topnav a.home{color:var(--glow)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden}
+.hero .hero-img{width:100%;height:min(82vh,760px);min-height:520px;object-fit:cover;object-position:center 46%}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(6,23,15,.42) 0%,rgba(6,23,15,0) 34%,rgba(6,23,15,.08) 55%,rgba(6,23,15,.94) 100%);
+}
+#fireflies{position:absolute;inset:0;z-index:2;pointer-events:none}
+.hero-copy{
+  position:absolute;z-index:3;left:0;right:0;bottom:0;
+  text-align:center;padding:0 20px 44px;
+}
+.hero-copy .byline{
+  font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:13px;color:var(--glow);
+  text-shadow:0 2px 14px rgba(0,0,0,.8);margin:0 0 8px;
+}
+.hero-copy h1{
+  font-size:clamp(52px,11vw,118px);font-weight:700;color:#fffbe9;
+  text-shadow:0 4px 34px rgba(0,0,0,.75),0 0 70px rgba(126,240,193,.35);
+}
+.hero-copy .tagline{
+  font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;
+  font-size:clamp(21px,3.6vw,30px);color:var(--gold2);margin:10px auto 0;max-width:34ch;
+  text-shadow:0 2px 16px rgba(0,0,0,.85);
+}
+.vine{display:block;margin:14px auto 0;width:min(340px,72vw);color:var(--gold);opacity:.95}
+
+/* ---------- sections ---------- */
+section{padding:56px 0 8px}
+section[id],article[id]{scroll-margin-top:118px}
+.intro{
+  background:linear-gradient(160deg,rgba(18,54,32,.84),rgba(9,34,20,.9));
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:22px;padding:30px clamp(22px,4vw,42px);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.intro p{margin:0 0 14px;color:var(--muted)}
+.intro p:last-child{margin-bottom:0}
+.intro strong{color:#fff7dd}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stat{
+  flex:1 1 150px;text-align:center;padding:16px 10px;border-radius:16px;
+  background:rgba(6,23,15,.55);border:1px solid var(--line2);
+}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold2);line-height:1}
+.stat span{font-size:13.5px;font-weight:700;color:var(--dim)}
+
+/* dedication */
+.dedication{display:grid;grid-template-columns:300px 1fr;gap:34px;align-items:center}
+.dedication figure{margin:0}
+.dedication img{
+  width:100%;aspect-ratio:4/7;object-fit:cover;border-radius:18px;
+  border:1px solid var(--line);box-shadow:0 24px 55px rgba(0,0,0,.55);
+}
+.dedication figcaption{font-size:13.5px;color:var(--dim);text-align:center;margin-top:10px;font-weight:700}
+.dedication .words p{color:var(--muted);margin:0 0 14px}
+.dedication .words p:first-of-type{
+  font-family:"Cormorant Garamond",serif;font-style:italic;font-size:clamp(23px,3.4vw,30px);
+  color:#fff7dd;line-height:1.35;
+}
+.sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:var(--gold2)}
+
+/* ---------- flip stage ---------- */
+.stage-head{text-align:center;margin-bottom:8px}
+.stage-head .lede{margin:10px auto 0}
+.stage{
+  display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:clamp(24px,5vw,56px);
+  align-items:start;margin-top:30px;
+}
+.card-zone{text-align:center}
+.card3d{perspective:1400px;width:min(340px,86vw);margin:0 auto}
+.card-inner{
+  position:relative;width:100%;aspect-ratio:4/7;transform-style:preserve-3d;
+  transition:transform .75s cubic-bezier(.3,.7,.3,1);cursor:pointer;touch-action:pan-y;
+  -webkit-tap-highlight-color:transparent;
+}
+.card-face{
+  position:absolute;inset:0;border-radius:20px;overflow:hidden;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  border:2px solid rgba(232,193,90,.55);
+  box-shadow:0 30px 70px rgba(0,0,0,.65),0 0 46px rgba(126,240,193,.14);
+  background:var(--panel);
+}
+.card-back{transform:rotateY(180deg)}
+.card-back img{width:100%;height:100%;object-fit:cover}
+/* real card front: full artwork, name only in its slim leafy band */
+.card-front img{width:100%;height:100%;object-fit:cover}
+.hint{color:var(--dim);font-size:14.5px;font-weight:700;margin:16px 0 0}
+.navrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;padding:10px 20px;border-radius:999px;border:1px solid var(--line);
+  background:linear-gradient(180deg,#175c36,#0e4025);color:#fffbe9;
+  font-weight:800;font-size:15.5px;text-decoration:none;
+  box-shadow:0 10px 26px rgba(0,0,0,.4);
+}
+.btn:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.ghost{background:rgba(13,43,27,.7);color:var(--muted)}
+.btn.gold{background:linear-gradient(180deg,#f0cd72,#c99a35);color:#2a1e05;border-color:#ffe9a8}
+.btn.gold:hover{color:#2a1e05;filter:brightness(1.06)}
+
+/* meanings panel */
+.meanings{
+  background:linear-gradient(165deg,rgba(18,54,32,.86),rgba(9,34,20,.92));
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  border:1px solid var(--line);border-radius:22px;padding:28px clamp(22px,4vw,38px);
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+.meanings .group{font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:12.5px;color:var(--glow);margin:0}
+.meanings h3{font-size:clamp(34px,5vw,48px);color:#fff7dd;margin:6px 0 4px}
+.meanings .resonates{color:var(--dim);font-weight:700;font-size:15px;margin:0 0 18px}
+.meaning{border-top:1px solid var(--line2);padding:16px 0 4px}
+.meaning h4{margin:0 0 6px;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+.meaning.up h4{color:var(--glow)}
+.meaning.rev h4{color:var(--gold2)}
+.meaning p{margin:0 0 12px;color:var(--muted)}
+.meaning .keys{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:600;font-size:21px;color:#fff7dd}
+.jungle-note{
+  margin-top:18px;padding:16px 18px;border-radius:16px;
+  background:rgba(6,23,15,.6);border:1px solid var(--line2);color:var(--muted);
+}
+.jungle-note b{color:var(--gold2)}
+.counter{color:var(--dim);font-weight:800;font-size:14px;margin-top:16px}
+
+/* suits guide */
+.suits{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.suit{
+  border:1px solid var(--line2);border-radius:18px;padding:20px 18px;
+  background:linear-gradient(170deg,rgba(18,54,32,.85),rgba(10,36,23,.9));
+}
+.suit svg{width:38px;height:38px;margin-bottom:8px}
+.suit h3{font-size:25px;color:#fff7dd}
+.suit .el{font-weight:800;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;margin:2px 0 8px}
+.suit p{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.suit.wands svg,.suit.wands .el{color:var(--wands)}
+.suit.cups svg,.suit.cups .el{color:var(--cups)}
+.suit.swords svg,.suit.swords .el{color:var(--swords)}
+.suit.pentacles svg,.suit.pentacles .el{color:var(--pentacles)}
+
+/* ---------- browse ---------- */
+.browse-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0 8px}
+.search{flex:1 1 260px;position:relative}
+.search input{
+  width:100%;min-height:50px;border-radius:999px;border:1px solid var(--line);
+  background:rgba(10,36,23,.9);color:var(--ink);padding:12px 20px 12px 46px;font-size:16px;
+}
+.search input::placeholder{color:var(--dim)}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--dim)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  border-radius:999px;border:1px solid var(--line2);background:rgba(13,43,27,.75);
+  color:var(--muted);font-weight:800;font-size:14.5px;padding:9px 17px;min-height:42px;
+}
+.chip[aria-pressed="true"]{background:linear-gradient(180deg,#f0cd72,#c99a35);color:#2a1e05;border-color:#ffe9a8}
+.count-line{color:var(--dim);font-weight:700;font-size:14.5px;margin:12px 2px 0}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;margin:18px 0 10px;
+}
+.tile{
+  text-align:left;border:1px solid var(--line2);border-radius:18px;padding:10px 10px 14px;
+  background:linear-gradient(175deg,rgba(18,54,32,.9),rgba(8,31,19,.95));color:var(--ink);
+  display:flex;flex-direction:column;gap:5px;width:100%;
+  transition:border-color .18s ease,transform .18s ease;
+}
+.tile:hover{border-color:var(--gold);transform:translateY(-3px)}
+.tile.active{border-color:var(--glow);box-shadow:0 0 0 2px rgba(126,240,193,.35),0 16px 36px rgba(0,0,0,.45)}
+.tile .timg{
+  width:100%;aspect-ratio:4/7;object-fit:cover;border-radius:11px;
+  border:1px solid rgba(232,193,90,.35);background:#0a2e1c;margin-bottom:6px;
+}
+.tile .tname,.tile .tgroup,.tile .tkeys{padding:0 6px}
+.tile .tname{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:21px;line-height:1.15;color:#fff7dd}
+.tile .tgroup{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.tile .tkeys{font-size:13.5px;line-height:1.45;color:var(--dim)}
+.tile[data-group="Bonus"] .tgroup{color:var(--glow)}
+.tile[data-group="Major Arcana"] .tgroup{color:var(--major)}
+.tile[data-group="Wands"] .tgroup{color:var(--wands)}
+.tile[data-group="Cups"] .tgroup{color:var(--cups)}
+.tile[data-group="Swords"] .tgroup{color:var(--swords)}
+.tile[data-group="Pentacles"] .tgroup{color:var(--pentacles)}
+.empty{
+  text-align:center;padding:44px 20px;color:var(--muted);
+  border:1px dashed var(--line);border-radius:18px;margin:18px 0;
+}
+.empty b{color:#fff7dd;font-family:"Cormorant Garamond",serif;font-size:26px;display:block;margin-bottom:6px}
+
+/* ---------- footer ---------- */
+footer{
+  margin-top:72px;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(10,36,23,.5),rgba(4,18,10,.92));
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  padding:44px 20px 52px;text-align:center;
+}
+footer .fbrand{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:32px;color:#fff7dd;margin:0 0 4px}
+footer .fsub{color:var(--dim);font-weight:700;font-size:14.5px;margin:0 0 20px}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin-bottom:22px}
+footer nav a{
+  color:var(--muted);text-decoration:none;font-weight:800;font-size:15px;
+  padding:10px 12px;border-radius:999px;min-height:42px;display:inline-flex;align-items:center;
+}
+footer nav a:hover,footer nav a:focus-visible{color:var(--gold2);background:rgba(232,193,90,.1)}
+footer p{color:var(--dim);max-width:72ch;margin:0 auto 10px;font-size:15px}
+footer .copy{color:var(--muted);font-weight:800;margin-top:10px}
+footer .fyenoh{
+  font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:26px;
+  color:var(--gold2);margin:22px auto 0;text-shadow:0 0 18px rgba(126,240,193,.3);
+}
+footer .fyenoh em{font-style:italic;color:#fff7dd}
+@media (max-width:640px){
+  .topnav{justify-content:center}
+  .topnav .brand{font-size:25px}
+}
+
+@media (max-width:860px){
+  .stage{grid-template-columns:1fr}
+  .dedication{grid-template-columns:1fr}
+  .dedication figure{max-width:320px;margin:0 auto;width:100%}
+  .suits{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:520px){
+  body{font-size:16px}
+  .hero .hero-img{min-height:470px;height:72vh}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(142px,1fr))}
+  .suits{grid-template-columns:1fr}
+  section{padding-top:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card-inner{transition:none}
+  .tile{transition:none}
+  .tile:hover{transform:none}
+}
+</style>
+</head>
+<body id="top">
+
+<nav class="topnav" aria-label="Main">
+  <a class="brand" href="../tiara-k-mcdaniel-tarot-decks-home/" aria-label="Yenoh Tarot — home">
+    <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <path d="M16 28 C16 19 16 10 16 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M16 15 C10 15 6.5 11.5 6 5.5 C12 6 15.5 9.5 16 15Z" fill="rgba(126,240,193,.28)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M16 11 C21.5 11 24.8 8 25.4 2.8 C20 3.2 16.7 6.2 16 11Z" fill="rgba(232,193,90,.3)" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      <circle cx="8" cy="22" r="1.7" fill="#7ef0c1"/>
+      <circle cx="24.5" cy="19" r="1.3" fill="#ffd98a"/>
+      <circle cx="21" cy="26" r="1.1" fill="#7ef0c1"/>
+    </svg>
+    <span>Yenoh <em>Tarot</em></span>
+  </a>
+  <span class="navlinks">
+    <a class="home" href="../tiara-k-mcdaniel-tarot-decks-home/">Home</a>
+    <a href="#stage">Flip a Card</a>
+    <a href="#detail">Card Meanings</a>
+    <a href="#browse">Browse the Deck</a>
+  </span>
+</nav>
+
+<header class="hero">
+  <img class="hero-img" src="../assets/273185a0bc7b.webp" alt="The Jungle Juju card back filling the page — a golden sun and moon inside a wreath of ferns, monstera leaves, vines, glowing teal flowers and mushrooms, and golden fireflies on deep emerald green, with no words">
+  <canvas id="fireflies" aria-hidden="true"></canvas>
+  <div class="hero-copy">
+    <p class="byline">An Enchanted Rainforest Tarot Deck</p>
+    <h1>Jungle Juju Tarot</h1>
+    <p class="tagline">Step off the path, the rainforest is already whispering your answer. Fairies, fireflies glowing.</p>
+    <svg class="vine" viewBox="0 0 340 26" fill="none" aria-hidden="true">
+      <path d="M4 13 C 60 4, 110 22, 166 13 S 280 4, 336 13" stroke="currentColor" stroke-width="1.6"/>
+      <path d="M70 10 q6-9 14-8 q-3 9-14 8Z M128 16 q7 8 15 6 q-4-9-15-6Z M212 16 q7 8 15 6 q-4-9-15-6Z M262 10 q6-9 14-8 q-3 9-14 8Z" fill="currentColor" opacity=".85"/>
+      <circle cx="170" cy="13" r="3.4" fill="currentColor"/>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section aria-label="About this deck" style="padding-top:40px">
+    <div class="intro">
+      <h2>Welcome in</h2>
+      <p style="margin-top:14px"><strong>Jungle Juju Tarot</strong> is an 80-card rainforest deck made for beginners: two bonus keepsake cards at the front, then 78 cards to shuffle and read with. Each reading card carries just its name; the <strong>upright</strong> and <strong>reversed</strong> meanings are in the glossary on this page, in plain, everyday language.</p>
+      <p>Flip a card, pull one at random, or browse the full deck below.</p>
+      <div class="stats">
+        <div class="stat"><b>78</b><span>cards to shuffle &amp; read with</span></div>
+        <div class="stat"><b>22</b><span>Major Arcana — the big life lessons</span></div>
+        <div class="stat"><b>4</b><span>suits — fire, water, air &amp; earth</span></div>
+        <div class="stat"><b>2</b><span>bonus keepsakes, first in the deck</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Dedication">
+    <div class="dedication">
+      <figure>
+        <img src="../assets/d85ec9ddf1bb.webp" alt="The Magician of Jungle Juju — a Black man in leaf-green robes, one hand on his chest holding a crystal and the other holding a tall staff, beside a stone altar with a leaf, crystal, feather and cup, a toucan watching nearby">
+        <figcaption>The Magician</figcaption>
+      </figure>
+      <div class="words">
+        <h2>Dedication</h2>
+        <p style="margin-top:14px">For every beginner who ever stood at the edge of the trees, a little lost and a little curious — this deck is for you.</p>
+        <p>Tarot does not have to be scary, and it does not have to sound like a riddle. Sometimes the answer is not up in the stars. Sometimes it is right here in the dirt under your feet, in the water running past your ankles, in the tiny lights blinking on one by one in the dark.</p>
+        <p>May these cards help you trust your own magic, grow through whatever season you're in, and remember that even in the thickest jungle, something beautiful is always glowing just ahead.</p>
+        <p class="sig">— Tiara K McDaniel</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="stage" aria-label="Flip a card">
+    <div class="stage-head">
+      <h2>Flip a Card</h2>
+      <p class="lede">Tap or swipe the card to flip it. Upright and reversed meanings are in the glossary panel beside it.</p>
+    </div>
+
+    <div class="stage">
+      <div class="card-zone">
+        <div class="card3d">
+          <div class="card-inner" id="cardInner" role="button" tabindex="0"
+               aria-label="Tarot card. Tap, swipe sideways, or press F to flip it over.">
+            <div class="card-face card-front" id="cardFront"></div>
+            <div class="card-face card-back">
+              <img src="../assets/273185a0bc7b.webp" alt="The Jungle Juju card back — a golden sun and moon inside a wreath of ferns, monstera leaves, vines and glowing mushrooms, with no words">
+            </div>
+          </div>
+        </div>
+        <p class="hint">← Swipe or tap to flip →</p>
+        <div class="navrow">
+          <button class="btn ghost" id="prevBtn" type="button">← Previous</button>
+          <button class="btn" id="flipBtn" type="button">✦ Flip Card</button>
+          <button class="btn ghost" id="nextBtn" type="button">Next →</button>
+        </div>
+        <div class="navrow">
+          <button class="btn gold" id="pullBtn" type="button">Pull a Card for Me</button>
+        </div>
+        <p class="counter" id="counter" aria-live="polite"></p>
+      </div>
+
+      <article class="meanings" id="detail" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <section aria-label="The four suits">
+    <h2>The four suits</h2>
+    <p class="lede" style="margin-top:10px">Each suit covers one area of life. A suit that keeps appearing is the area asking for attention.</p>
+    <div class="suits" id="suits"></div>
+  </section>
+
+  <section id="browse" aria-label="Browse the deck">
+    <h2>Browse the Deck</h2>
+    <p class="lede" style="margin-top:10px">All 80 cards — the two bonus keepsakes first, then the 78 reading cards. Search by name or meaning, filter by suit, and tap a card to view it above.</p>
+
+    <div class="browse-tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16 L21.5 21.5"/></svg>
+        <input id="search" type="search" placeholder="Search cards or meanings…" aria-label="Search cards or meanings">
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Filter by suit"></div>
+    </div>
+    <p class="count-line" id="countLine" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <b>No matches</b>
+      No cards match that search. Try a card name, a suit, or a simple word like “love” or “change”.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p class="fbrand">Jungle Juju Tarot</p>
+  <p class="fsub">An enchanted rainforest tarot deck</p>
+  <nav aria-label="Footer">
+    <a href="../tiara-k-mcdaniel-tarot-decks-home/">Home</a>
+    <a href="#stage">Flip a Card</a>
+    <a href="#detail">Card Meanings</a>
+    <a href="#browse">Browse the Deck</a>
+    <a href="#top">Back to Top ↑</a>
+  </nav>
+  <p>80 cards: two bonus keepsakes first, then 78 reading cards, each carrying just its name, with upright and reversed meanings in the glossary. You shuffle and read with the 78. Made for beginners.</p>
+  <p class="fyenoh">Yenoh <em>Tarot</em></p>
+  <p class="copy">© 2026 Tiara K McDaniel. All Rights Reserved.</p>
+</footer>
+
+<script>
+/* ================= suit icons ================= */
+function suitIcon(suit){
+  var p = {
+    Wands:'<path d="M12 21 V7"/><path d="M12 7 C12 4 14 2.4 17 2 C17 5 15.4 7 12 7Z"/><path d="M12 12 C12 9.6 10.2 8 7.4 7.8 C7.6 10.6 9.2 12.2 12 12Z"/>',
+    Cups:'<path d="M5 3.5 H19 C19 9 16.4 12 12 12 C7.6 12 5 9 5 3.5Z"/><path d="M12 12 V18"/><path d="M7.5 20.5 H16.5"/><path d="M5 6.5 H19"/>',
+    Swords:'<path d="M12 2.5 L14 6 V14.5 H10 V6 Z"/><path d="M6.5 14.5 H17.5"/><path d="M12 14.5 V19"/><circle cx="12" cy="20.6" r="1.3"/>',
+    Pentacles:'<circle cx="12" cy="12" r="9"/><path d="M12 6.2 L13.9 10.4 L18.4 10.7 L14.9 13.5 L16 17.9 L12 15.3 L8 17.9 L9.1 13.5 L5.6 10.7 L10.1 10.4 Z"/>'
+  }[suit] || '';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+}
+
+/* ================= the deck =================
+   Major: [name, roman, glyph, resonates, upright keys, upright plain, reversed keys, reversed plain, jungle note] */
+var MAJORS = [
+["The Fool","0","✦","Air · Uranus — fresh starts for everybody",
+ "New beginnings, a leap of faith, innocence","A brand-new adventure is calling. You don't have the whole map yet, and that's fine — take the first step and trust the path to show itself.",
+ "Recklessness, fear of starting, poor judgement","Slow down before you leap. Either you're rushing in without looking, or fear is keeping your feet glued to the ground. Check the ground, then go.",
+ "Our Fool leaps off the mossy cliff edge, messy goddess locs flying with leaves and jewels woven through, her little tree frog riding on her shoulder. The jungle loves a brave beginner."],
+["The Magician","I","☿","Mercury — quick minds and clever hands",
+ "Manifestation, power, new beginnings","You already have everything you need — the skills, the tools, the spark. Stop waiting for permission and make the thing happen.",
+ "Untapped talent, trickery, scattered energy","Your magic is there but it's leaking. Focus it, and watch out for anyone using smoke and mirrors — including you, on yourself.",
+ "He stands at his stone altar — leaf, crystal, feather and cup, one for every element — crystal to his heart, staff in hand, a toucan keeping watch. That's you, pulling all your scattered energy into a single bright intention."],
+["The High Priestess","II","☽","The Moon — intuition and dreams",
+ "Intuition, mystery, inner knowing","Your gut already knows. Get quiet, listen to your dreams, and don't spill every secret just yet — some things grow best in the dark.",
+ "Ignoring your intuition, secrets, surface answers","You're looking everywhere except inside. The answer you want is not in somebody else's mouth — sit still and hear your own.",
+ "She listens where the waterfall meets the deep pool. Not everything in the jungle needs to be said out loud."],
+["The Empress","III","♀","Venus — love, beauty and abundance",
+ "Abundance, nurturing, creativity","Growth season. Love, money, creativity or a baby of an idea is blooming — feed it, enjoy it, and let yourself receive.",
+ "Creative block, smothering, neglecting yourself","You've been pouring into everybody else and your own garden is dry. Water yourself first; you can't bloom on empty.",
+ "The rainforest mother herself — everything she touches grows. Abundance is not luck here, it's nature doing its thing."],
+["The Emperor","IV","♈","Aries — the boss, the builder",
+ "Structure, authority, stability","Time to take charge and build something solid. Rules, routines and boundaries will carry you further than vibes right now.",
+ "Control issues, rigidity, power struggles","Somebody's gripping too tight — maybe you. Loosen up before the structure you built turns into a cage.",
+ "The great old tree at the heart of the jungle. Strong roots, clear boundaries, and shade for everybody who respects them."],
+["The Hierophant","V","♉","Taurus — tradition and teaching",
+ "Tradition, guidance, shared beliefs","Learn from somebody who has walked this path before. A teacher, a tradition or a trusted system can show you the way through.",
+ "Rebellion, questioning the rules, doing it your way","The old way doesn't fit you anymore. It's okay to question it — just make sure you're breaking rules on purpose, not by accident.",
+ "The elder at the clearing's edge, keeper of the old stories. Some jungle wisdom only gets passed mouth to ear."],
+["The Lovers","VI","♊","Gemini — connection and choice",
+ "Love, harmony, an important choice","A real connection — or a choice that has to come from the heart, not just the head. Choose what lines up with who you actually are.",
+ "Disharmony, imbalance, a choice avoided","Something's out of tune between two people, or inside you. Avoiding the choice is still making one.",
+ "Two hearts under one canopy, hands held, fireflies rising. In this jungle, love is a choice you keep making."],
+["The Chariot","VII","♋","Cancer — drive with a soft heart",
+ "Victory, willpower, moving forward","Grab the reins and go. Determination wins this one — stay focused, steer both horses the same direction, and don't stop halfway.",
+ "No direction, loss of control, stalled plans","You're being pulled in two directions and going nowhere fast. Pick a direction before the wheels come off.",
+ "No horses here — she rides the river itself, steering by willpower alone. Momentum is your magic today."],
+["Strength","VIII","♌","Leo — brave heart, gentle hands",
+ "Courage, patience, gentle power","Real strength is calm, not loud. Be patient with the wild thing — a person, a problem, your own temper — and kindness will tame it.",
+ "Self-doubt, raw emotion, feeling powerless","Your confidence took a knock, or your feelings are running the show. Breathe. You're stronger than this moment feels.",
+ "She doesn't wrestle the jaguar — she sits with it until it purrs. That's the whole lesson, right there."],
+["The Hermit","IX","♍","Virgo — the seeker, the detail-lover",
+ "Soul-searching, solitude, inner guidance","Pull back from the noise and go within. The answer needs quiet, honesty and a little time alone with your own lantern.",
+ "Isolation, loneliness, refusing help","Alone time has tipped into hiding. Come back to the clearing — people who love you can't reach you in the deep dark.",
+ "One lantern, one winding path, no audience. The jungle gives its best answers to those willing to walk slowly."],
+["Wheel of Fortune","X","♃","Jupiter — luck and big expansion",
+ "Turning point, luck, fate in motion","The wheel is turning in your favour. A lucky break, a sudden change, a door swinging open — ride it, don't fight it.",
+ "Bad luck, resistance to change, a rough patch","Things feel stuck or upside down, but wheels turn — that's literally their whole job. This season will not last forever.",
+ "The great vine-wheel of the rainforest, turning with the seasons. What goes down in the mud comes back up in bloom."],
+["Justice","XI","♎","Libra — balance, fairness, truth",
+ "Fairness, truth, cause and effect","The truth comes out and the scales balance. Be honest, keep your paperwork straight, and expect to get exactly what you gave.",
+ "Unfairness, dishonesty, dodging accountability","Something's not adding up. Check the facts, own your part, and don't sign anything you haven't read twice.",
+ "Golden scales hanging from a branch, perfectly level. The jungle keeps receipts, even when people don't."],
+["The Hanged Man","XII","♆","Water · Neptune — surrender and dreams",
+ "Pause, surrender, a new perspective","Stop pushing. Hang still a while and look at it from upside down — the answer looks completely different from over here.",
+ "Stalling, martyrdom, refusing to let go","You're not pausing, you're stuck, and maybe enjoying the sympathy a little too much. Let go and drop into the next chapter.",
+ "Suspended in the vines by choice, smiling. Sometimes the bravest move in the jungle is doing absolutely nothing."],
+["Death","XIII","♏","Scorpio — endings and rebirth",
+ "Endings, transformation, letting go","A chapter is closing so a better one can open. It might sting, but this ending is making room. Let the old leaves fall.",
+ "Resisting change, clinging, a slow ending","You're holding onto something that's already over, and it's draining you. The longer you grip, the harder the goodbye.",
+ "In the rainforest nothing truly dies — it feeds the next thing. This card is compost, not a coffin."],
+["Temperance","XIV","♐","Sagittarius — the free-spirited mixer",
+ "Balance, patience, blending it right","Mix slowly and taste as you go. A little of this, a little of that — moderation and patience get you exactly where you're going.",
+ "Imbalance, excess, impatience","Too much of something — spending, working, worrying, partying. Find your middle before you tip the whole cup over.",
+ "She pours the river from cup to cup without spilling a drop. Alchemy, but make it peaceful."],
+["The Devil","XV","♑","Capricorn — ambition and its shadows",
+ "Attachment, temptation, unhealthy patterns","Something has a hold on you — a habit, a person, a craving. The chains are looser than they look, but you have to choose to slip them.",
+ "Breaking free, facing the shadow, reclaiming power","You're waking up to the pattern and loosening the grip. Keep going — freedom looks good on you.",
+ "The vines only hold you if you stop pulling. This card asks what you're feeding, and whether it's feeding you back."],
+["The Tower","XVI","♂","Mars — sudden fire and truth",
+ "Sudden change, upheaval, truth strikes","Something built on shaky ground is coming down fast. It's shocking, but it clears the way for something honest. Let it fall.",
+ "Avoiding disaster, fear of change, a delayed shake-up","You can feel the cracks and you're pretending not to. A smaller, chosen change now beats a big forced one later.",
+ "Lightning splits the old hollow tree. The jungle doesn't mourn it — new light reaches the forest floor."],
+["The Star","XVII","♒","Aquarius — hope and the future",
+ "Hope, healing, inspiration","After the storm, calm. Healing is happening, hope is back, and the future looks bright again. Pour a little of that light on others.",
+ "Discouragement, dimmed hope, feeling disconnected","Your spark feels low and the sky looks empty. Rest, refill, and remember the stars didn't leave — you just need a clearer night.",
+ "She kneels by the glowing pool under a canopy of stars, refilling everything the hard season drained."],
+["The Moon","XVIII","♓","Pisces — dreams, tides and feelings",
+ "Dreams, intuition, things unseen","Not everything is what it seems right now. Trust your dreams and your gut, move slowly, and wait for the full picture before you decide.",
+ "Confusion lifting, fears faced, clarity coming","The fog is starting to clear. A fear you carried turns out smaller than its shadow — keep walking toward the light.",
+ "Moonlight on the river, shapes moving under the surface. Beautiful, mysterious, and not to be rushed."],
+["The Sun","XIX","☉","The Sun — joy, vitality, being seen",
+ "Joy, success, pure happiness","Yes. Just yes. Success, warmth, good news and feeling like yourself again. Soak it up and let people see you shine.",
+ "Dimmed joy, delays, forced positivity","The happiness is there but something's clouding it — or you're faking a smile. Clear the small thing and the sun comes back.",
+ "Sunbeams through the canopy, everything gold. The jungle's happiest card, and it is not subtle about it."],
+["Judgement","XX","♇","Fire · Pluto — rebirth and the call",
+ "Awakening, a calling, rising up","You're being called to rise — forgive, release the past, and step into the version of you that's been waiting. Answer the call.",
+ "Self-doubt, ignoring the call, stuck in the past","You hear the call but keep hitting snooze, usually because of an old mistake. Forgive yourself and get up anyway.",
+ "The whole rainforest wakes at once, wings and petals opening. This is your resurrection moment — take it."],
+["The World","XXI","♄","Saturn — completion and mastery",
+ "Completion, wholeness, celebration","You did it. A full cycle complete, a goal reached, a journey finished well. Celebrate properly — then dream the next one bigger.",
+ "Unfinished business, delays, almost there","You're so close, but something small is left undone. Tie the last knot before you try to start the next chapter.",
+ "The dancer in the wreath of vines, every element in harmony. The whole jungle, in one card, saying: complete."]
+];
+
+/* Minor: suit -> rank -> [upright keys, upright plain, reversed keys, reversed plain] */
+var SUITS = {
+Wands:{element:"Fire",theme:"passion, ambition, energy and getting things moving",
+  blurb:"The spark corner of the jungle — desire, drive, work you love and the fire in your belly. Wands ask: what do you want, and are you moving toward it?",
+  cards:[
+  ["A bright spark, a new passion","A fresh burst of energy and inspiration. A new idea, crush, project or adventure wants to catch fire — say yes and strike the match.","Delays, a false start, low energy","The spark fizzled or the timing's off. Don't force it; check what's blocking your fire before you strike again."],
+  ["Planning, a decision, looking ahead","You've got a first win under your belt and now you're choosing what's next. Look at the whole map before you pick your road.","Fear of the unknown, playing it too safe","You're staying in the safe little clearing because the wide world scares you. A little courage would go a long way."],
+  ["Expansion, progress, ships coming in","Your plans are moving and growing beyond your little corner. Keep your eyes on the horizon — good things are on their way to you.","Delays, obstacles, plans stalling","Something you launched is taking longer than promised. Check the route, not the dream."],
+  ["Celebration, home, harmony","Party time — a homecoming, a milestone, a happy home base. Gather your people and celebrate how far you've come.","Tension at home, a delayed celebration","Home feels wobbly or the celebration got postponed. Fix the foundation before you hang the decorations."],
+  ["Competition, clashing egos, healthy rivalry","Everybody wants the same spotlight. A little friendly competition can sharpen you — just don't let it turn petty.","Avoiding conflict, inner tension","You're dodging a needed showdown, or the fight has burned itself out. Either way, clear the air."],
+  ["Victory, recognition, public success","You won, and people noticed. Take the applause, wear the wreath — you earned this one fair and square.","A fall from grace, delayed recognition","The win is taking longer to be seen, or pride is getting in the way. Stay humble and keep working."],
+  ["Standing your ground, defending your position","You're on top and others want your spot. Hold your ground — you have the advantage, even if it doesn't feel like it.","Overwhelmed, giving up too soon","You're tired of defending everything. Pick your battles, or ask for backup before you fold."],
+  ["Speed, news, things moving fast","Whoosh — messages, travel, momentum. Everything speeds up at once. Keep your hands on the wheel and enjoy the ride.","Delays, frustration, mixed messages","Things are moving slower than you want, or the messages are getting tangled. Double-check before you react."],
+  ["Resilience, last push, battle-worn but standing","You've been through it and you're still standing. One more push — guard your energy, you're closer than you think.","Exhaustion, paranoia, refusing help","You're running on fumes and expecting the worst. Rest is not quitting; let somebody help carry this."],
+  ["Burden, responsibility, carrying too much","Success, but heavy. You're carrying ten wands when five would do. Delegate, drop something, or ask for help before you buckle.","Letting go, sharing the load, collapse avoided","You're finally putting some of it down — good. Or the load drops you. Choose the first one."],
+  ["Curiosity, enthusiasm, a spark of news","A playful, fiery messenger energy — good news, a new interest, a young-at-heart spark. Follow the excitement.","Scattered energy, bad news, immaturity","All spark, no follow-through — or news that dampens your mood. Focus before you chase the next shiny thing."],
+  ["Adventure, passion, charging ahead","Full speed toward what you want. Bold, charming, a little reckless — this energy gets things started fast.","Impulsiveness, delays, hot temper","Charging in without a plan, or your fire keeps stalling. Slow down enough to aim."],
+  ["Confidence, warmth, magnetic energy","A bold, warm, self-assured presence — possibly you. Own your shine and let people be drawn to your fire.","Jealousy, insecurity, dimming yourself","You're shrinking so others feel comfortable, or comparing your fire to theirs. Stop that. Shine."],
+  ["Leadership, vision, the big picture","A natural leader with a vision. Think long-term, inspire others, and don't sweat the small stuff — that's not your job anymore.","Impulsive leadership, unrealistic plans","Big talk, shaky follow-through — or a boss who leads with ego. Ground the vision in a real plan."]
+  ]},
+Cups:{element:"Water",theme:"feelings, love, family and the heart",
+  blurb:"The river corner of the jungle — love, friendship, family, dreams and everything you feel but can't always say. Cups ask: what does your heart actually need?",
+  cards:[
+  ["New love, emotional opening, overflowing heart","Your cup runneth over — new love, a deep friendship, a creative or spiritual opening. Let it pour; don't dam it up.","Emotional block, emptiness, holding back","Your heart feels dry or guarded. Something needs to be felt, not fixed. Start by admitting what you need."],
+  ["Partnership, mutual attraction, a meeting of hearts","Two people meeting as equals — romance, friendship or a partnership that just clicks. The feeling is mutual.","Imbalance, a breakup, miscommunication","One person is pouring more than the other. Talk honestly before the cup tips over."],
+  ["Friendship, celebration, community","Your people! A celebration, a reunion, a circle that lifts you up. Say yes to the gathering.","Gossip, overindulgence, a third wheel","Too much party, or drama in the friend group. Know when to leave the clearing."],
+  ["Boredom, apathy, missing what's offered","You're staring at three cups, bored, while a fourth is being handed to you. Wake up — something good is being offered.","New motivation, accepting the offer, re-engagement","The fog lifts and you finally notice the opportunity. Grab it with both hands."],
+  ["Loss, regret, crying over spilled cups","Yes, some cups spilled and it hurts. Grieve it — then turn around. Two cups are still standing, and so are you.","Acceptance, moving on, forgiveness","You're picking yourself up and looking forward again. The healing is real; keep going."],
+  ["Nostalgia, childhood, sweet memories","A blast from the past — an old friend, a childhood memory, simple kindness. Sweet, but don't live back there.","Stuck in the past, outgrowing old patterns","Nostalgia is holding you hostage. Thank the memory, then come back to your present life."],
+  ["Choices, daydreams, too many options","So many shiny options, half of them illusions. Daydream a little, then pick one real thing and commit.","Clarity, making the choice, temptation resisted","The fog clears and you can finally tell the real cup from the glitter. Choose and move."],
+  ["Walking away, seeking deeper meaning","You're leaving something that looks fine on paper because it doesn't feed your soul. Brave. Keep walking toward deeper water.","Fear of leaving, staying stuck, settling","You know it's not enough, but leaving feels scary. Staying small will cost more in the long run."],
+  ["Contentment, wishes granted, satisfaction","The wish card. Emotional satisfaction, a goal reached, a moment to sit back and enjoy what you've built.","Dissatisfaction, a wish that wasn't worth it","You got what you wanted and it still feels hollow — or greed is spoiling the good thing. Check what you truly want."],
+  ["Happily ever after, family harmony, fulfilment","Rainbow over the river — family harmony, lasting love, a home full of heart. This is the good stuff; protect it.","Broken harmony, family tension, misaligned values","Home or family feels out of tune. The picture looks fine, but something underneath needs a real conversation."],
+  ["Sweet messages, creativity, a gentle heart","A tender, creative, slightly dreamy energy — sweet news, an apology, an artistic spark. Let your heart lead.","Emotional immaturity, creative block, bad news","Feelings are running the show without a driver, or the sweet message doesn't land. Ground yourself."],
+  ["Romance, charm, following your heart","The romantic knight rides in — an offer of love, an invitation, a heart-led proposal. Swoon responsibly.","Moodiness, unrealistic romance, a charmer","All charm, no substance — or your feelings keep changing with the tide. Watch actions, not poetry."],
+  ["Compassion, intuition, emotional depth","A deeply caring, intuitive presence — possibly you. Lead with empathy, trust your dreams, and hold space for others.","Emotional overwhelm, smothering, neglecting yourself","You're absorbing everybody's feelings like a sponge. Dry out, set a boundary, care for yourself too."],
+  ["Emotional balance, diplomacy, calm leadership","Steady heart, clear head. Handle feelings — yours and others' — with maturity and kindness. A trusted advisor energy.","Emotional manipulation, mood swings, coldness","Feelings are being used as weapons, or shut down entirely. Honesty is the only way back to calm."]
+  ]},
+Swords:{element:"Air",theme:"thoughts, truth, words and the mind",
+  blurb:"The canopy corner of the jungle — your mind, your words, the truth and the decisions you make with your head. Swords ask: what is actually true here?",
+  cards:[
+  ["Clarity, a breakthrough, the truth","A mental lightning bolt — a clear idea, a truth revealed, a decision finally made. Cut through the fog and go.","Confusion, miscommunication, a clouded mind","Your thoughts are tangled and the words aren't landing. Get the facts straight before you swing."],
+  ["Stalemate, a tough choice, blocked feelings","You're blindfolded between two options, arms crossed. You can't avoid this decision forever — take the blindfold off.","Information revealed, the choice gets easier","New facts break the stalemate. Decide with what you know now, not what you feared then."],
+  ["Heartbreak, sorrow, a painful truth","Ouch. Heartbreak, disappointment or words that cut. Feel it fully — pain this honest is also the beginning of healing.","Healing, forgiveness, releasing pain","The swords are coming out of the heart, one by one. You're mending. Keep being gentle with yourself."],
+  ["Rest, recovery, retreat","Lay your swords down and rest. Your mind and body need a real pause — recovery is productive.","Burnout, restlessness, refusing to rest","You're exhausted but won't stop, or rest has turned into hiding. Either get up gently or truly rest."],
+  ["Conflict, winning at a cost, ego battles","Somebody won the argument and lost the relationship. Ask yourself: is being right worth what it's costing?","Reconciliation, letting the fight go","The battle is ending or you're choosing peace over pride. Smart. Walk away with your dignity."],
+  ["Moving on, transition, calmer waters","You're being ferried away from rough water toward calmer shores. It may feel sad, but you're headed somewhere better.","Stuck, resisting the move, unfinished business","You keep looking back at the shore you left. The boat can't move until you let it."],
+  ["Sneakiness, strategy, getting away with something","Somebody's tiptoeing — maybe you, maybe them. Strategy is fine; dishonesty will catch up. Watch your back and your conscience.","Confession, getting caught, coming clean","The secret comes out or the conscience wins. Honesty now saves a bigger mess later."],
+  ["Feeling trapped, self-imposed limits","You feel tied up and blindfolded, but look closer — the ropes are loose. The trap is mostly in your mind. Step out.","Freedom, new perspective, breaking loose","You're wriggling free of the old story. Keep going; the way out is clearer than you thought."],
+  ["Anxiety, sleepless nights, worry","3 a.m. brain. Worries feel enormous in the dark — most of them shrink in daylight. Talk it out, write it down, breathe.","Hope returning, anxiety easing, facing fears","The night is ending. A fear faced is a fear halved — you're coming back to yourself."],
+  ["Rock bottom, a painful ending, betrayal","It doesn't get lower than this — which means the only way left is up. An ending, however brutal, frees you to rebuild.","Recovery, rising again, the worst is over","Dawn after the worst night. You're getting up off the ground. Slowly counts."],
+  ["Curiosity, truth-seeking, sharp eyes","A quick, curious mind asking all the questions. Gather facts, watch closely, and don't gossip what you don't know.","Gossip, spying, all talk no action","Words are being used carelessly — rumours, snooping, empty chatter. Verify before you repeat."],
+  ["Charging ahead, direct truth, ambition","Full speed, sword first. Direct, ambitious, unstoppable — just make sure you're charging at the right thing.","Impulsiveness, scattered force, harsh words","All charge, no aim — or words landing like weapons. Slow down and choose your target."],
+  ["Clear-eyed truth, independence, sharp boundaries","A clear-headed, honest presence who has seen some things and learned. Tell the truth kindly and keep your boundaries.","Coldness, bitterness, harsh judgement","Truth without kindness is just cruelty. Soften the delivery, not the message."],
+  ["Authority, intellect, fair judgement","Lead with your head — logic, fairness and clear standards. A sharp, respected authority figure, possibly you.","Manipulation, cold logic, abuse of power","Intelligence used to control rather than clarify. Check the motive behind the rules."]
+  ]},
+Pentacles:{element:"Earth",theme:"money, work, home, health and the body",
+  blurb:"The roots corner of the jungle — money, work, home, health and everything you can touch. Pentacles ask: is your real, everyday life actually working?",
+  cards:[
+  ["New money, opportunity, a seed planted","A golden seed — a new job, income, home or health opportunity. Plant it well and it can grow into real security.","Missed opportunity, poor planning, money worries","A chance slipped by or the plan has holes. Shore up the basics before you plant again."],
+  ["Juggling, balance, adapting","You're juggling money, time or responsibilities like a circus act. It's working — just keep your rhythm and don't add a third ball yet.","Overwhelmed, dropped balls, disorganisation","Too much is in the air and something's about to drop. Prioritise ruthlessly and set something down."],
+  ["Teamwork, skill, building together","Good work gets noticed. Collaborate, use your skills, and build something with people who respect your craft.","Lack of teamwork, sloppy work, feeling unappreciated","The team isn't teaming, or your work is being overlooked. Speak up or find better builders."],
+  ["Holding tight, security, saving","You're gripping your coins — saving, protecting, playing it safe. Security is good; don't let it turn into a cage.","Letting go, generosity, loosening control","You're learning to spend, share or release a little. Money is a tool, not a teddy bear."],
+  ["Hard times, feeling left out, money stress","A cold patch — money stress, health worries or feeling shut out in the snow. Help is closer than it looks; ask for it.","Recovery, help arriving, hard times ending","The cold is thawing. Support, work or warmth is coming back — let people in this time."],
+  ["Generosity, giving and receiving, fair exchange","Money and kindness are flowing — giving help, receiving help, or both. Keep the exchange fair and the gratitude loud.","Strings attached, unfair giving, debt","Somebody's generosity comes with hooks, or the giving is lopsided. Check the fine print of the favour."],
+  ["Patience, investment, waiting for growth","You've planted and watered; now you wait and assess. Growth takes a season. Check your progress, then trust the process.","Impatience, poor returns, wasted effort","You're digging up the seed every five minutes to check it. Either the investment needs changing or you need patience."],
+  ["Craftsmanship, practice, mastering a skill","Head down, hands busy, getting really good at something. Repetition is turning into mastery — keep going.","Perfectionism, shortcuts, boring work","You're cutting corners or polishing forever. Done and good beats perfect and never."],
+  ["Independence, luxury, enjoying your success","You built this garden yourself and it shows. Financial independence, comfort, and enjoying the fruits — guilt-free.","Overwork, financial setbacks, dependence","The luxury costs more than it gives, or independence slipped. Rebuild the base, then enjoy it again."],
+  ["Legacy, family wealth, long-term security","The full harvest — family, legacy, a home and security that lasts generations. Think long-term and share the shade.","Family money drama, instability, short-term thinking","Money or inheritance is causing friction, or the foundation needs attention. Protect the roots."],
+  ["Study, ambition, a practical dream","A studious, ambitious spark — learning a skill, starting a business, planting a practical dream. Small steps, real results.","Procrastination, unrealistic plans, scattered focus","Big dreams, no homework. Break it into one small, doable step and actually do it."],
+  ["Hard work, routine, steady progress","Slow and steady wins this race. Reliable effort, a solid routine, showing up every day — boring, and it works.","Stuck in a rut, laziness, work without progress","The routine has become a rut, or effort stopped entirely. Change one small thing to get moving."],
+  ["Nurture, practicality, a comfortable home","A warm, capable presence who makes a house a home and a budget behave. Care for your people — and yourself.","Self-neglect, work-life imbalance, smothering","Everybody's fed except you. Put your own name back on the care list."],
+  ["Abundance, security, the provider","The provider in full bloom — business success, generosity, security built to last. Enjoy it and share it wisely.","Greed, stubbornness, money over people","Success is hardening into control, or money matters more than the people. Loosen the grip before it costs you."]
+  ]}
+};
+
+var RANKS = ["Ace","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Page","Knight","Queen","King"];
+var RANK_THEME = ["a seed of pure potential","a choice or a balance to strike","the first real growth","a foundation taking shape",
+ "a rough patch that teaches","harmony coming back around","a test of patience and strategy","movement and momentum",
+ "almost there — one more stretch","the full harvest of the suit","a curious young messenger","a charge into action",
+ "the suit mastered with heart","the suit mastered with authority"];
+
+/* Real card fronts, in deck order (01 Fool … 78 King of Pentacles).
+   Each front carries only its name in a slim leafy band — no meanings printed on the card. */
+var ART_FILES = [
+"01-the-fool","02-the-magician","03-the-high-priestess","04-the-empress","05-the-emperor",
+"06-the-hierophant","07-the-lovers","08-the-chariot","09-strength","10-the-hermit",
+"11-wheel-of-fortune","12-justice","13-the-hanged-man","14-death","15-temperance",
+"16-the-devil","17-the-tower","18-the-star","19-the-moon","20-the-sun",
+"21-judgement","22-the-world",
+"23-ace-of-wands","24-two-of-wands","25-three-of-wands","26-four-of-wands","27-five-of-wands",
+"28-six-of-wands","29-seven-of-wands","30-eight-of-wands","31-nine-of-wands","32-ten-of-wands",
+"33-page-of-wands","34-knight-of-wands","35-queen-of-wands","36-king-of-wands",
+"37-ace-of-cups","38-two-of-cups","39-three-of-cups","40-four-of-cups","41-five-of-cups",
+"42-six-of-cups","43-seven-of-cups","44-eight-of-cups","45-nine-of-cups","46-ten-of-cups",
+"47-page-of-cups","48-knight-of-cups","49-queen-of-cups","50-king-of-cups",
+"51-ace-of-swords","52-two-of-swords","53-three-of-swords","54-four-of-swords","55-five-of-swords",
+"56-six-of-swords","57-seven-of-swords","58-eight-of-swords","59-nine-of-swords","60-ten-of-swords",
+"61-page-of-swords","62-knight-of-swords","63-queen-of-swords","64-king-of-swords",
+"65-ace-of-pentacles","66-two-of-pentacles","67-three-of-pentacles","68-four-of-pentacles","69-five-of-pentacles",
+"70-six-of-pentacles","71-seven-of-pentacles","72-eight-of-pentacles","73-nine-of-pentacles","74-ten-of-pentacles",
+"75-page-of-pentacles","76-knight-of-pentacles","77-queen-of-pentacles","78-king-of-pentacles"
+];
+
+/* Build the 78 reading cards */
+var CARDS = [];
+MAJORS.forEach(function(m,i){
+  CARDS.push({name:m[0],group:"Major Arcana",roman:m[1],glyph:m[2],resonates:m[3],
+    upKeys:m[4],up:m[5],revKeys:m[6],rev:m[7],note:m[8]});
+});
+Object.keys(SUITS).forEach(function(suit){
+  SUITS[suit].cards.forEach(function(c,i){
+    CARDS.push({name:RANKS[i]+" of "+suit,group:suit,rank:i+1,
+      resonates:SUITS[suit].element+" · "+SUITS[suit].theme,
+      upKeys:c[0],up:c[1],revKeys:c[2],rev:c[3],
+      note:"In Jungle Juju, the "+suit+" grow in the "+SUITS[suit].element.toLowerCase()+" corner of the rainforest — "+SUITS[suit].theme+". The "+RANKS[i]+" is "+RANK_THEME[i]+"."});
+  });
+});
+var ART_VERSIONS = {
+  "31-nine-of-wands":"nine9wands",
+  "09-strength":"fix6","11-wheel-of-fortune":"fix6","14-death":"fix6",
+  "16-the-devil":"fix6","59-nine-of-swords":"fix6","60-ten-of-swords":"fix6"
+};
+CARDS.forEach(function(card,i){
+  var v = ART_VERSIONS[ART_FILES[i]] || "light1";
+  card.art = "assets/cards/"+ART_FILES[i]+".webp?v="+v;
+  card.thumb = "assets/cards/thumbs/"+ART_FILES[i]+".webp?v="+v;
+});
+
+/* The two bonus keepsakes sit FIRST in the deck — Bonus Card 1, Bonus Card 2,
+   then The Fool and the rest of the 78. 80 cards total. They flip to the same
+   shared fern-and-firefly back as every other card, and they are never drawn:
+   you shuffle and read with the 78 only. */
+var BONUS = [
+ {name:"The Guardian of the Grove", group:"Bonus", bonus:true, label:"Bonus Card 1",
+  art:"../assets/3e3a4c9ccbf1.webp", thumb:"../assets/4c5874ec9d01.webp",
+  upKeys:"Bonus Card 1 · keepsake — guardian of the grove",
+  resonates:"The spirit of the rainforest itself",
+  head:"The Guardian", keys:"Protection, welcome, wild grace",
+  blurb:"She stands where the waterfall meets the ferns, her little frog watching from a frond, keeping an eye on every beginner who steps off the path. A reminder that the grove is on your side — you are welcome here, and you are looked after while you learn."},
+ {name:"Grow Wild, Bloom Bright", group:"Bonus", bonus:true, label:"Bonus Card 2",
+  art:"../assets/9c5b512d6698.webp", thumb:"../assets/efa56e390f06.webp",
+  upKeys:"Bonus Card 2 · encouragement keepsake",
+  resonates:"A keepsake encouragement, in large gold letters over the rainforest",
+  head:"The encouragement", keys:"\u201CGrow wild, bloom bright.\u201D",
+  blurb:"No person, no reading, no reversed side to worry about — just the rainforest, the fireflies, and the words. Keep it at the front of the deck, or prop it up where you will see it on the days you need it."}
+];
+CARDS.unshift(BONUS[0], BONUS[1]);
+
+/* ================= state & elements ================= */
+var state = {index:0, flipped:false, filter:"All", query:""};
+var $ = function(id){return document.getElementById(id);};
+var cardInner=$("cardInner"), cardFront=$("cardFront"), detail=$("detail"),
+    counter=$("counter"), grid=$("grid"), emptyEl=$("empty"), countLine=$("countLine");
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+var FRONT_ALT = {
+  "The Fool":"The Fool card from Jungle Juju Tarot — a Black woman with long messy goddess locs woven with leaves and gold jewels, leaping from a mossy cliff with a tree frog on her shoulder; the card says only The Fool",
+  "The Guardian of the Grove":"The Guardian of the Grove bonus card from Jungle Juju Tarot — a Black fairy guardian in a leaf-green gown standing among ferns by a waterfall, a tree frog on a frond beside her; the card says only The Guardian of the Grove",
+  "Grow Wild, Bloom Bright":"The encouragement bonus card from Jungle Juju Tarot — large gold letters reading Grow wild, bloom bright over an enchanted rainforest with fireflies, and no person on it",
+  "The Magician":"The Magician card from Jungle Juju Tarot — a Black man in leaf-green robes, one hand on his chest holding a crystal and the other holding a tall staff, beside a stone altar with a leaf, crystal, feather and cup, a toucan watching nearby; the card says only The Magician"
+};
+function frontHTML(card){
+  /* Real artwork, full-bleed. Jungle Juju cards carry just their name in a slim
+     leafy band — upright/reversed meanings live in the glossary panel beside it. */
+  var alt = FRONT_ALT[card.name] || ("The "+card.name+" card from Jungle Juju Tarot, its name in a slim leafy band at the bottom");
+  return '<img src="'+card.art+'" alt="'+esc(alt)+'" draggable="false">';
+}
+
+function detailHTML(card){
+  if(card.bonus){
+    return '<p class="group">'+esc(card.label)+' · Keepsake</p>'
+      + '<h3>'+esc(card.name)+'</h3>'
+      + '<p class="resonates">Resonates with: '+esc(card.resonates)+'</p>'
+      + '<div class="meaning up"><h4>'+esc(card.head)+'</h4>'
+      +   '<p class="keys">'+esc(card.keys)+'</p><p>'+esc(card.blurb)+'</p></div>'
+      + '<div class="jungle-note"><b>How it works:</b> the two bonus cards sit at the front of the deck as keepsakes, just for show. You shuffle and read with the 78 reading cards — and like every card in the deck, this one flips to the same wordless fern-and-firefly back.</div>';
+  }
+  return '<p class="group">'+esc(card.group)+' · Glossary</p>'
+    + '<h3>'+esc(card.name)+'</h3>'
+    + '<p class="resonates">Resonates with: '+esc(card.resonates)+'</p>'
+    + '<div class="meaning up"><h4>Upright — when it lands right side up</h4>'
+    +   '<p class="keys">'+esc(card.upKeys)+'</p><p>'+esc(card.up)+'</p></div>'
+    + '<div class="meaning rev"><h4>Reversed — when it lands upside down</h4>'
+    +   '<p class="keys">'+esc(card.revKeys)+'</p><p>'+esc(card.rev)+'</p></div>'
+    + '<div class="jungle-note"><b>In the jungle:</b> '+esc(card.note)+'</div>';
+}
+
+var rot = 0;
+function applyRot(animate){
+  cardInner.style.transition = animate ? "" : "none";
+  cardInner.style.transform = "rotateY("+rot+"deg)";
+  if(!animate){ void cardInner.offsetWidth; cardInner.style.transition=""; }
+}
+function setFlipped(f){
+  state.flipped = f;
+  var base = Math.round(rot/360)*360;
+  rot = base + (f ? 180 : 0);
+  applyRot(true);
+  $("flipBtn").textContent = f ? "✦ Flip Back" : "✦ Flip Card";
+}
+function toggleFlip(){ setFlipped(!state.flipped); }
+
+function show(index, keepFlip){
+  state.index = ((index % CARDS.length) + CARDS.length) % CARDS.length;
+  var card = CARDS[state.index];
+  cardFront.innerHTML = frontHTML(card);
+  detail.innerHTML = detailHTML(card);
+  /* warm the neighbours so Previous/Next flips land instantly */
+  [state.index-1, state.index+1].forEach(function(n){
+    var pre = new Image();
+    pre.src = CARDS[((n % CARDS.length) + CARDS.length) % CARDS.length].art;
+  });
+  counter.textContent = "Card "+(state.index+1)+" of 80 · "+card.name+(card.bonus ? " · "+card.label : "");
+  if(!keepFlip){ state.flipped=false; rot=0; applyRot(false); $("flipBtn").textContent="✦ Flip Card"; }
+  var tiles = grid.children;
+  for(var i=0;i<tiles.length;i++){
+    tiles[i].classList.toggle("active", +tiles[i].dataset.index === state.index);
+  }
+}
+
+/* ================= browse ================= */
+var FILTERS = ["All","Bonus","Major Arcana","Wands","Cups","Swords","Pentacles"];
+var chipsEl = $("chips");
+FILTERS.forEach(function(f){
+  var b=document.createElement("button");
+  b.type="button"; b.className="chip"; b.textContent=f;
+  b.setAttribute("aria-pressed", f==="All" ? "true" : "false");
+  b.addEventListener("click",function(){
+    state.filter=f;
+    Array.prototype.forEach.call(chipsEl.children,function(c){
+      c.setAttribute("aria-pressed", c.textContent===f ? "true" : "false");
+    });
+    renderGrid();
+  });
+  chipsEl.appendChild(b);
+});
+
+function matches(card){
+  if(state.filter!=="All" && card.group!==state.filter) return false;
+  if(!state.query) return true;
+  var hay=(card.name+" "+card.group+" "+(card.label||"")+" "+(card.upKeys||"")+" "+(card.revKeys||"")+" "+(card.up||"")+" "+(card.rev||"")+" "+(card.keys||"")+" "+(card.blurb||"")).toLowerCase();
+  return state.query.toLowerCase().split(/\s+/).every(function(w){return hay.indexOf(w)>-1;});
+}
+function renderGrid(){
+  grid.innerHTML="";
+  var shown=0;
+  CARDS.forEach(function(card,i){
+    if(!matches(card)) return;
+    shown++;
+    var t=document.createElement("button");
+    t.type="button"; t.className="tile"+(i===state.index?" active":"");
+    t.dataset.index=i; t.dataset.group=card.group;
+    t.setAttribute("aria-label","Show "+card.name+" in the flip viewer");
+    t.innerHTML='<img class="timg" src="'+card.thumb+'" alt="" loading="lazy" decoding="async" draggable="false">'
+      +'<span class="tname">'+esc(card.name)+'</span>'
+      +'<span class="tgroup">'+esc(card.group)+'</span>'
+      +'<span class="tkeys">'+esc(card.upKeys)+'</span>';
+    t.addEventListener("click",function(){
+      show(i,false);
+      document.getElementById("stage").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    grid.appendChild(t);
+  });
+  emptyEl.hidden = shown>0;
+  countLine.textContent = shown===80
+    ? "Showing all 80 cards — bonus keepsakes first."
+    : "Showing "+shown+" of 80 cards"+(state.filter!=="All" ? " in "+state.filter : "")+(state.query ? " matching “"+state.query+"”" : "")+".";
+}
+$("search").addEventListener("input",function(e){ state.query=e.target.value.trim(); renderGrid(); });
+
+/* suits guide */
+$("suits").innerHTML = Object.keys(SUITS).map(function(s){
+  return '<div class="suit '+s.toLowerCase()+'">'+suitIcon(s)
+    +'<h3>'+s+'</h3><p class="el">'+SUITS[s].element+'</p><p>'+esc(SUITS[s].blurb)+'</p></div>';
+}).join("");
+
+/* ================= controls ================= */
+$("flipBtn").addEventListener("click",toggleFlip);
+$("prevBtn").addEventListener("click",function(){ show(state.index-1,false); });
+$("nextBtn").addEventListener("click",function(){ show(state.index+1,false); });
+$("pullBtn").addEventListener("click",function(){
+  var next;
+  /* draw only from the 78 reading cards (indices 2–79) — never the bonus keepsakes */
+  do{ next = 2 + Math.floor(Math.random()*78); }while(next===state.index);
+  show(next,false);
+  /* start face-down on the jungle back, then reveal the pulled card */
+  state.flipped=true; rot=180; applyRot(false);
+  $("flipBtn").textContent="✦ Flip Back";
+  setTimeout(function(){ setFlipped(false); }, 520);
+  if(navigator.vibrate) navigator.vibrate(12);
+});
+cardInner.addEventListener("keydown",function(e){
+  if(e.key==="f"||e.key==="F"||e.key===" "||e.key==="Enter"){ e.preventDefault(); toggleFlip(); }
+});
+document.addEventListener("keydown",function(e){
+  if(e.target && (e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA")) return;
+  if(e.key==="ArrowLeft") show(state.index-1,false);
+  if(e.key==="ArrowRight") show(state.index+1,false);
+});
+
+/* drag / swipe to flip — the card follows your finger */
+var drag=null;
+cardInner.addEventListener("pointerdown",function(e){
+  drag={x:e.clientX,t:Date.now(),moved:false};
+  cardInner.setPointerCapture(e.pointerId);
+});
+cardInner.addEventListener("pointermove",function(e){
+  if(!drag) return;
+  var dx=e.clientX-drag.x;
+  if(Math.abs(dx)>6) drag.moved=true;
+  if(drag.moved){
+    cardInner.style.transition="none";
+    cardInner.style.transform="rotateY("+(rot+dx*0.45)+"deg)";
+  }
+});
+function endDrag(e){
+  if(!drag) return;
+  var dx=e.clientX-drag.x, dt=Date.now()-drag.t, wasDrag=drag.moved;
+  drag=null;
+  cardInner.style.transition="";
+  if(!wasDrag && dt<450){ toggleFlip(); return; }
+  if(Math.abs(dx)>55){ setFlipped(!state.flipped); if(navigator.vibrate) navigator.vibrate(12); }
+  else applyRot(true);
+}
+cardInner.addEventListener("pointerup",endDrag);
+cardInner.addEventListener("pointercancel",function(){ drag=null; applyRot(true); });
+
+/* ================= fireflies ================= */
+(function(){
+  var canvas=$("fireflies"), ctx=canvas.getContext("2d");
+  var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var flies=[], W=0, H=0;
+  function size(){
+    var r=canvas.parentElement.getBoundingClientRect();
+    W=canvas.width=r.width; H=canvas.height=r.height;
+  }
+  function seed(){
+    flies=[];
+    var n=Math.min(70,Math.floor(W/16));
+    for(var i=0;i<n;i++) flies.push({
+      x:Math.random()*W, y:Math.random()*H, r:1+Math.random()*2.2,
+      a:Math.random()*Math.PI*2, s:.12+Math.random()*.35, p:Math.random()*Math.PI*2
+    });
+  }
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    flies.forEach(function(f){
+      var tw=.35+.65*Math.abs(Math.sin(t/900+f.p));
+      var g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*3.4);
+      g.addColorStop(0,"rgba(255,224,138,"+(.75*tw)+")");
+      g.addColorStop(1,"rgba(255,224,138,0)");
+      ctx.fillStyle=g;
+      ctx.beginPath(); ctx.arc(f.x,f.y,f.r*3.4,0,Math.PI*2); ctx.fill();
+    });
+  }
+  function tick(t){
+    flies.forEach(function(f){
+      f.a += (Math.random()-.5)*.05;
+      f.x += Math.cos(f.a)*f.s; f.y += Math.sin(f.a)*f.s - .05;
+      if(f.x<-10)f.x=W+10; if(f.x>W+10)f.x=-10;
+      if(f.y<-10)f.y=H+10; if(f.y>H+10)f.y=-10;
+    });
+    draw(t);
+    requestAnimationFrame(tick);
+  }
+  size(); seed();
+  if(reduced){ draw(600); }
+  else requestAnimationFrame(tick);
+  window.addEventListener("resize",function(){ size(); seed(); if(reduced) draw(600); });
+})();
+
+/* go */
+renderGrid();
+show(0,false);
+</script>
+</body>
+</html>
