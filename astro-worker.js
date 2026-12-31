@@ -29690,19 +29690,24 @@ async function loadHoroscopes(ctx, date) {
   const db = ctx.db();
   const rows = await db.select().from(horoscopes).where(import_drizzle_orm2.eq(horoscopes.date, date));
   const bySign = new Map(rows.map((r) => [r.sign, r]));
+  const [y = 2026, m = 1, d = 1] = date.split("-").map(Number);
+  const moon = moonInfo(dayNumber(y, m, d, 17));
   return SIGNS.flatMap((sign) => {
     const r = bySign.get(sign);
     if (!r)
       return [];
+    const validMatch = SIGNS.includes(r.matchSign);
+    const validEnergy = Number.isFinite(r.energy) && r.energy >= 1 && r.energy <= 5;
+    const filled = validMatch && validEnergy ? null : fallbackHoroscope(date, sign, moon.sign, moon.phaseName);
     return [{
       sign: r.sign,
       reading: r.reading,
       love: r.love,
       money: r.money,
-      energy: r.energy,
+      energy: validEnergy ? Math.round(r.energy) : filled?.energy ?? 3,
       luckyNumber: r.luckyNumber,
       powerColor: r.powerColor,
-      matchSign: r.matchSign,
+      matchSign: validMatch ? r.matchSign : filled?.matchSign ?? "Leo",
       focus: r.focus
     }];
   });
