@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Rainbow Daze Tarot — Yenoh Tarot</title>
+<meta name="description" content="Rainbow Daze Tarot by Tiara K McDaniel. A bright, beginner-friendly 90s neon rainbow sticker-book tarot deck — 78 reading cards plus 2 bonus keepsakes, with upright and reversed meanings printed right on every card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0d0b06; --panel:rgba(24,20,10,.88); --panel2:rgba(26,11,46,.92);
+  --gold:#f0b90b; --gold2:#ffd23f; --green:#1fa84f; --green2:#35d06f;
+  --cream:#fff6dd; --muted:#d8e4c3; --red:#d7261e; --red2:#ff6b5e; --line:rgba(240,185,11,.42);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:"Nunito Sans",system-ui,sans-serif;line-height:1.6;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(assets/back-rainbow.webp) center 18%/cover no-repeat;filter:brightness(.34) saturate(1.15)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(48,8,6,.74),rgba(18,22,8,.88) 45%,rgba(4,24,12,.96))}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.08;margin:0}
+a{color:var(--gold2)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:40;background:rgba(14,12,6,.94);backdrop-filter:blur(10px);border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--red) 0 33.3%,var(--gold) 33.3% 66.6%,var(--green) 66.6% 100%) 1}
+.nav{display:flex;align-items:center;gap:8px;min-height:60px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.brand{font-family:"Cormorant Garamond",serif;font-size:1.45rem;font-weight:700;letter-spacing:.04em;color:var(--gold2);margin-right:auto}
+.brand span{color:var(--green2)}
+.nav a{color:var(--cream);text-decoration:none;font-weight:700;font-size:.95rem;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:rgba(215,38,30,.18);color:var(--gold2)}
+.nav a.home{border:1px solid rgba(53,208,111,.55);color:var(--gold2)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:56px 0 44px}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;font-size:.78rem;font-weight:800;color:var(--red2)}
+.hero h1{font-size:clamp(3.2rem,8vw,5.6rem);color:var(--gold2);text-shadow:0 4px 30px rgba(0,0,0,.7);margin:10px 0 4px}
+.hero h1 .apos{color:var(--red2)}
+.byline{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.35rem;color:var(--muted)}
+.hero p{font-size:1.08rem;color:#eef3df;max-width:34rem}
+.flagbar{display:flex;height:8px;border-radius:99px;overflow:hidden;margin:22px 0;max-width:340px;border:1px solid rgba(0,0,0,.5);background:linear-gradient(90deg,#ff2e9a,#ff7a00 20%,#ffd60a 40%,#7ee82e 60%,#00c2ff 80%,#8b2eff)}
+.flagbar i{flex:1}.flagbar .r{background:transparent}.flagbar .y{background:transparent}.flagbar .g{background:transparent}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:13px 24px;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2a1c00;box-shadow:0 8px 24px rgba(240,185,11,.35)}
+.btn-ghost{background:rgba(30,10,8,.82);color:var(--gold2);border:1px solid rgba(255,107,94,.55)}
+.fan{position:relative;min-height:480px}
+.fan img{position:absolute;width:min(46%,250px);border-radius:14px;border:2px solid rgba(240,185,11,.7);box-shadow:0 24px 50px rgba(0,0,0,.65)}
+.fan .c1{left:2%;top:56px;transform:rotate(-9deg);border-color:rgba(215,38,30,.75)}
+.fan .c2{left:27%;top:0;z-index:2;width:min(52%,285px)}
+.fan .c3{right:0;top:56px;transform:rotate(9deg);border-color:rgba(53,208,111,.75)}
+section{padding:44px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,40px);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+h2{font-size:clamp(2rem,5vw,2.9rem);color:var(--gold2);margin-bottom:12px}
+h2::after{content:"";display:block;width:132px;height:6px;border-radius:99px;margin-top:12px;background:linear-gradient(90deg,var(--red) 0 33.3%,var(--gold) 33.3% 66.6%,var(--green) 66.6% 100%)}
+.lede{font-size:1.07rem;color:#edf3de;max-width:46rem}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.stat{background:var(--panel2);border:1px solid rgba(53,208,111,.4);border-radius:16px;padding:18px;text-align:center}
+.stat:nth-child(1){border-color:rgba(255,107,94,.6)}.stat:nth-child(2){border-color:rgba(240,185,11,.6)}.stat:nth-child(4){border-color:rgba(255,107,94,.6)}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-size:2.1rem;color:var(--gold2);line-height:1}
+.stat span{font-size:.9rem;color:var(--muted);font-weight:700}
+.flipgrid{display:grid;grid-template-columns:minmax(240px,340px) 1fr;gap:36px;align-items:center;margin-top:10px}
+.stage{perspective:1200px;width:min(320px,80vw);margin:0 auto}
+.flipcard{position:relative;width:100%;aspect-ratio:1152/2016;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.3,1);cursor:pointer}
+.flipcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;overflow:hidden;border:2px solid rgba(240,185,11,.75);box-shadow:0 26px 55px rgba(0,0,0,.65);background:#14240f}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face.front{transform:rotateY(180deg)}
+.face.front img.rev{transform:rotate(180deg)}
+.drawmsg{text-align:center;color:var(--muted);font-weight:700;margin-top:14px;min-height:1.6em}
+.meaning h3{font-size:2.2rem;color:var(--gold2)}
+.orient{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#04170b;background:var(--green2);border-radius:999px;padding:4px 12px;margin:8px 0}
+.orient.rev{background:var(--red);color:#fff3e0;box-shadow:0 4px 16px rgba(215,38,30,.45)}
+.meaning p{font-size:1.06rem;color:#eef3df}
+.meaning .alt{color:var(--muted);font-size:.98rem}
+.meaning .alt b{color:var(--gold2)}
+.suits{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.suit{background:var(--panel2);border:1px solid rgba(53,208,111,.4);border-radius:16px;padding:20px}
+.suit:nth-child(1){border-color:rgba(255,107,94,.55)}.suit:nth-child(1) .glyph{color:var(--red2)}
+.suit:nth-child(2) .glyph{color:var(--gold2)}.suit:nth-child(3){border-color:rgba(240,185,11,.55)}.suit:nth-child(4) .glyph{color:var(--green2)}
+.suit .glyph{font-size:1.7rem;color:var(--gold)}
+.suit h3{font-size:1.5rem;color:var(--gold2);margin:4px 0}
+.suit p{margin:0;color:var(--muted);font-size:.96rem}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 24px}
+.chip{appearance:none;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:10px 18px;min-height:44px;background:rgba(20,18,8,.88);color:var(--cream);border:1px solid rgba(53,208,111,.5)}
+.chip[aria-pressed="true"]{background:var(--gold);color:#2a1c00;border-color:var(--gold)}
+.search{flex:1 1 200px;min-height:44px;border-radius:999px;border:1px solid rgba(255,107,94,.5);background:rgba(16,12,6,.92);color:var(--cream);font:inherit;padding:10px 18px}
+.search::placeholder{color:#9db8a2}
+.count{color:var(--muted);font-weight:700;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:16px}
+.cardbtn{appearance:none;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center;min-height:44px}
+.cardbtn img{width:100%;aspect-ratio:1152/2016;object-fit:cover;border-radius:10px;border:1.5px solid rgba(240,185,11,.5);display:block;transition:transform .25s,border-color .25s;background:#14240f}
+.cardbtn:hover img,.cardbtn:focus-visible img{transform:translateY(-5px);border-color:var(--red2)}
+.cardbtn span{display:block;font-weight:700;font-size:.86rem;margin-top:7px;color:#e8efdb;line-height:1.3}
+.keeps{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.keep{background:var(--panel2);border:1px solid rgba(240,185,11,.55);border-radius:18px;padding:26px;display:grid;grid-template-columns:minmax(130px,190px) 1fr;gap:22px;align-items:start}
+.keep:first-child{border-color:rgba(53,208,111,.55)}
+.keep .cardbtn img{border-radius:12px}
+.keep h3{font-size:1.7rem;color:var(--gold2);margin:2px 0 8px}
+.keep .tag{font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--red2)}
+.keep p{margin:0 0 10px;color:#eef3df;font-size:.99rem}
+.keep p:last-child{margin-bottom:0}
+.keep blockquote{margin:0 0 10px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:1.28rem;line-height:1.35;color:var(--gold2)}
+.keep blockquote cite{display:block;font-style:normal;font-family:"Nunito Sans",sans-serif;font-size:.85rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.price{background:var(--panel2);border:1px solid rgba(53,208,111,.5);border-radius:18px;padding:26px}
+.price.featured{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 18px 40px rgba(215,38,30,.28)}
+.price h3{font-size:1.6rem;color:var(--gold2)}
+.amount{font-family:"Cormorant Garamond",serif;font-size:3rem;font-weight:700;color:var(--cream);line-height:1.1}
+.price ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.price li{margin:6px 0}
+.cart-row{text-align:center;margin-top:26px}
+.btn-cart{background:linear-gradient(180deg,#22b855,#0d7a38);color:#fff8e1;border:1px solid var(--gold);box-shadow:0 8px 24px rgba(31,168,79,.4);font-size:1.05rem;padding:15px 34px;gap:10px}
+.btn-cart:hover{background:linear-gradient(180deg,#2bd465,#109544)}
+.btn-cart svg{width:20px;height:20px;flex:none}
+.launch-sheet{background:#171207;border:1px solid var(--gold);border-radius:22px;max-width:480px;width:100%;padding:38px 34px 32px;position:relative;text-align:center;box-shadow:0 26px 60px rgba(0,0,0,.65)}
+.launch-sheet .flagbar{margin:0 auto 20px;max-width:200px}
+.launch-sheet h3{font-size:2.3rem;color:var(--gold2);margin-bottom:10px}
+.launch-sheet p{color:#eef3df;font-size:1.08rem;margin:0 0 24px}
+footer{border-top:3px solid transparent;border-image:linear-gradient(90deg,var(--red) 0 33.3%,var(--gold) 33.3% 66.6%,var(--green) 66.6% 100%) 1;background:rgba(10,10,5,.96);padding:34px 0;margin-top:30px;text-align:center}
+footer .brand{margin:0}
+footer nav{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+footer nav a{padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font-weight:700}
+.copy{color:var(--muted);font-size:.95rem}
+.modal{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(12,5,4,.88)}
+.modal.open{display:flex}
+.sheet{background:#171207;border:1px solid var(--gold);border-radius:22px;max-width:760px;width:100%;max-height:92vh;overflow:auto;padding:24px;display:grid;grid-template-columns:minmax(180px,260px) 1fr;gap:24px;position:relative}
+.sheet img{width:100%;border-radius:12px;border:2px solid rgba(240,185,11,.65);display:block}
+.sheet h3{font-size:2.1rem;color:var(--gold2)}
+.sheet p{color:#eef3df}
+.sheet p b{color:var(--gold2)}
+.close{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#2a0d0a;color:var(--gold2);font-size:1.2rem;cursor:pointer}
+.sheetnav{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  .fan{min-height:400px;max-width:440px;margin:0 auto;width:100%}
+  .flipgrid{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .suits{grid-template-columns:repeat(2,1fr)}
+  .prices{grid-template-columns:1fr}
+  .keeps{grid-template-columns:1fr}
+  .keep{grid-template-columns:minmax(120px,170px) 1fr}
+  .sheet{grid-template-columns:1fr}
+  .sheet img{max-width:240px;margin:0 auto}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+}
+@media(max-width:460px){.suits{grid-template-columns:1fr}.fan{min-height:340px}.keep{grid-template-columns:1fr}.keep .cardbtn{max-width:200px;margin:0 auto;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.flipcard{transition:none}.cardbtn img{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">Yenoh <span>Tarot</span></div>
+    <a href="#flip">Flip a Card</a>
+    <a href="#browse">Browse the Deck</a>
+    <a href="#pricing">Pricing</a>
+    <a class="home" href="https://yenohtarot.com/">&#8962; Home</a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Yenoh Tarot presents</div>
+      <h1>Rainbow Daze Tarot</h1>
+      <div class="byline">by Tiara K McDaniel</div>
+      <div class="flagbar" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+      <p>All the colour, all the sparkle — a bright, beginner-friendly tarot deck in a 90s neon rainbow sticker-book style: hot pink, electric blue and lime, finished with glittering stars, hearts and rainbows throughout, and a rainbow waterfall on every card back.</p>
+      <p>Every reading card prints its name with its upright and reversed meanings right on the card, so beginners can read with confidence from the very first shuffle — no memorizing, no guesswork, just shuffle and read.</p>
+      <div class="cta">
+        <a class="btn btn-gold" href="#flip">Flip a card</a>
+        <a class="btn btn-ghost" href="#browse">Browse all 80 cards</a>
+      </div>
+    </div>
+    <div class="fan" aria-label="Rainbow Daze Tarot card artwork">
+      <img class="c1" src="assets/01-the-fool.webp" alt="The Fool from Rainbow Daze Tarot, a joyful woman with rainbow-streaked hair and a rainbow backpack, arms wide on the clouds with a little white dog and a rainbow kite">
+      <img class="c2" src="assets/back-rainbow.webp" alt="The Rainbow Daze Tarot card back: a rainbow waterfall between rainbow mountains, with butterflies, stars and hearts">
+      <img class="c3" src="assets/20-the-sun.webp" alt="The Sun from Rainbow Daze Tarot">
+    </div>
+  </div>
+
+  <section aria-labelledby="welcome-h">
+    <div class="panel">
+      <h2 id="welcome-h">Welcome in</h2>
+      <p class="lede">New to tarot? You are exactly who this deck was made for. Each reading card prints its name with its upright and reversed meanings at the bottom, so you can give your first reading with confidence from day one. Shuffle and read with the 78 reading cards; the two bonus cards are keepsakes, just for show, and sit at the front of the box.</p>
+      <div class="stats">
+        <div class="stat"><b>78</b><span>Reading cards</span></div>
+        <div class="stat"><b>2</b><span>Bonus keepsakes</span></div>
+        <div class="stat"><b>80</b><span>Cards in the box</span></div>
+        <div class="stat"><b>128</b><span>Guidebook pages</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="flip" aria-labelledby="flip-h">
+    <div class="panel">
+      <h2 id="flip-h">Flip a Card</h2>
+      <p class="lede">Take a breath, think of your question, and draw. Your card may land upright or reversed — both have something true to say.</p>
+      <div class="flipgrid">
+        <div>
+          <div class="stage">
+            <div class="flipcard" id="flipCard" role="button" tabindex="0" aria-label="Draw a tarot card">
+              <div class="face back"><img src="assets/back-rainbow.webp" alt="Rainbow Daze Tarot card back"></div>
+              <div class="face front"><img id="drawnImg" src="assets/01-the-fool.webp" alt=""></div>
+            </div>
+          </div>
+          <p class="drawmsg" id="drawMsg">Tap the card, or press the button, to draw.</p>
+          <div style="text-align:center"><button class="btn btn-gold" id="drawBtn" type="button">Shuffle &amp; draw a card</button></div>
+        </div>
+        <div class="meaning" id="meaningBox" aria-live="polite">
+          <h3>Your card is waiting</h3>
+          <p>Every draw is a fresh shuffle of the full 78-card deck. When your card appears, its upright and reversed meanings will be explained here in plain language — the same meanings printed right on the card.</p>
+          <p class="alt">Reading tip: upright is the energy flowing freely; reversed is that same energy blocked, delayed, or turned inward. Neither one is &ldquo;bad&rdquo; — both are information.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="suits-h">
+    <div class="panel">
+      <h2 id="suits-h">The four suits</h2>
+      <p class="lede">Four suits, four kinds of weather in a life. Knowing which suit is talking tells you what part of your world the reading is about.</p>
+      <div class="suits">
+        <div class="suit"><div class="glyph">&#9827;</div><h3>Wands</h3><p>Fire and drive — passion, work you love, ambition, and the spark that gets you moving.</p></div>
+        <div class="suit"><div class="glyph">&#9829;</div><h3>Cups</h3><p>Water and feeling — love, friendship, intuition, and everything the heart is carrying.</p></div>
+        <div class="suit"><div class="glyph">&#9824;</div><h3>Swords</h3><p>Air and mind — truth, decisions, hard conversations, and cutting through confusion.</p></div>
+        <div class="suit"><div class="glyph">&#9830;</div><h3>Pentacles</h3><p>Earth and body — money, home, health, and the practical work of building a life.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="browse" aria-labelledby="browse-h">
+    <div class="panel">
+      <h2 id="browse-h">Browse the Deck</h2>
+      <p class="lede">All 80 cards in box order — the two bonus keepsakes first, then The Fool through the King of Pentacles. Tap any card to see it up close with its upright and reversed meanings.</p>
+      <div class="tools">
+        <button class="chip" type="button" data-filter="All" aria-pressed="true">All 80</button>
+        <button class="chip" type="button" data-filter="Major Arcana" aria-pressed="false">Major Arcana</button>
+        <button class="chip" type="button" data-filter="Wands" aria-pressed="false">Wands</button>
+        <button class="chip" type="button" data-filter="Cups" aria-pressed="false">Cups</button>
+        <button class="chip" type="button" data-filter="Swords" aria-pressed="false">Swords</button>
+        <button class="chip" type="button" data-filter="Pentacles" aria-pressed="false">Pentacles</button>
+        <input class="search" id="search" type="search" placeholder="Search a card name…" aria-label="Search a card name">
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="keepsakes" aria-labelledby="keepsakes-h">
+    <div class="panel">
+      <h2 id="keepsakes-h">The bonus keepsakes</h2>
+      <p class="lede">Two extra cards ride at the front of every box — keepsakes just for show, not part of the shuffle. Shuffle and read with the 78; keep these two close.</p>
+      <div class="keeps">
+        <article class="keep">
+          <button class="cardbtn" type="button" data-bonus="0" aria-label="View Rainbow Daze, bonus keepsake">
+            <img loading="lazy" src="assets/bonus-1-rainbow-daze.webp" alt="The Rainbow Daze bonus keepsake card: a joyful woman with curly rainbow-streaked hair in a rainbow crop top and jeans, standing on pink clouds beneath a rainbow with butterflies and a waterfall, the words RAINBOW DAZE in big rainbow bubble letters">
+          </button>
+          <div>
+            <div class="tag">Bonus keepsake</div>
+            <h3>Rainbow Daze</h3>
+            <p>Meet Rainbow Daze — the deck itself, in one card. A joyful woman in rainbow colours, standing on the clouds with rainbows, butterflies and a waterfall all around her, shining like she knows exactly who she is.</p>
+            <p>She is the deck&rsquo;s reminder to bring the joy &mdash; colour, freedom, celebration, all of it. Upright she says joy, colour, freedom, celebration; reversed she says you are feeling dull, holding back, losing your spark. A keepsake just for show &mdash; she sits at the front of the box and stays out of the shuffle.</p>
+          </div>
+        </article>
+        <article class="keep">
+          <button class="cardbtn" type="button" data-bonus="1" aria-label="View The Quote Card, bonus keepsake">
+            <img loading="lazy" src="assets/bonus-2-shine-louder.webp" alt="The Quote Card bonus keepsake: the words Shine louder than your doubts in big rainbow bubble letters over a rainbow waterfall, sun, clouds, stars and hearts">
+          </button>
+          <div>
+            <div class="tag">Bonus keepsake</div>
+            <h3>The Quote Card</h3>
+            <blockquote>&ldquo;Shine louder than your doubts.&rdquo;</blockquote>
+            <p>Set in big rainbow bubble letters over the sun, the clouds and the rainbow waterfall.</p>
+            <p>Keep it where you will see it. A keepsake just for show — it sits at the front of the box and stays out of the shuffle.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" aria-labelledby="pricing-h">
+    <div class="panel">
+      <h2 id="pricing-h">Bring the rainbow home</h2>
+      <p class="lede">Choose the deck on its own, or pair it with the full guidebook — every one of the 78 cards explained in depth, upright and reversed, in layman&rsquo;s terms, with the zodiac signs that resonate with each card.</p>
+      <div class="prices">
+        <div class="price">
+          <h3>Rainbow Daze Tarot Deck</h3>
+          <div class="amount">$65</div>
+          <ul>
+            <li>78 reading cards + 2 bonus keepsake cards</li>
+            <li>Bold 90s neon rainbow sticker-book artwork — hot pink, electric blue and lime</li>
+            <li>Upright and reversed meanings printed right on every card, beginner friendly</li>
+          </ul>
+        </div>
+        <div class="price featured">
+          <h3>Deck + Guidebook</h3>
+          <div class="amount">$95</div>
+          <ul>
+            <li>Everything in the deck, plus the 128-page guidebook</li>
+            <li>Every card in depth — upright, reversed, plain language</li>
+            <li>Zodiac signs, planets and elements explained simply</li>
+          </ul>
+        </div>
+      </div>
+      <div class="cart-row">
+        <button class="btn btn-cart" id="addToCartBtn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="brand">Yenoh <span>Tarot</span></div>
+    <nav>
+      <a href="https://yenohtarot.com/">Home</a>
+      <a href="#flip">Flip a Card</a>
+      <a href="#browse">Browse the Deck</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <p class="copy">Rainbow Daze Tarot by Tiara K McDaniel<br>&copy; 2026 Tiara K McDaniel. All Rights Reserved.</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="sheet">
+    <button class="close" id="mClose" type="button" aria-label="Close">&times;</button>
+    <img id="mImg" src="assets/back-rainbow.webp" alt="">
+    <div>
+      <div class="eyebrow" id="mGroup"></div>
+      <h3 id="mName"></h3>
+      <div id="mStory"></div>
+      <p id="mUpRow"><b>Upright:</b> <span id="mUp"></span></p>
+      <p id="mRevRow"><b>Reversed:</b> <span id="mRev"></span></p>
+      <div class="sheetnav">
+        <button class="btn btn-ghost" id="mPrev" type="button">&larr; Previous</button>
+        <button class="btn btn-ghost" id="mNext" type="button">Next &rarr;</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="launchModal" role="dialog" aria-modal="true" aria-labelledby="launchTitle" aria-describedby="launchMsg">
+  <div class="launch-sheet">
+    <button class="close" id="launchClose" type="button" aria-label="Close">&times;</button>
+    <div class="flagbar" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="g"></i></div>
+    <h3 id="launchTitle">Available February 2027</h3>
+    <p id="launchMsg">Yenoh Tarot fully launches in February 2027.</p>
+    <button class="btn btn-gold" id="launchOk" type="button">Got it</button>
+  </div>
+</div>
+<script>
+var CARDS=[
+["01-the-fool","The Fool","Major Arcana","New beginnings, adventure, free spirit","Recklessness, fear, holding back"],
+["02-the-magician","The Magician","Major Arcana","Manifestation, power, new beginnings","Manipulation, untapped talent"],
+["03-the-high-priestess","The High Priestess","Major Arcana","Intuition, mystery, inner wisdom","Ignoring intuition, secrets"],
+["04-the-empress","The Empress","Major Arcana","Abundance, nurturing, creativity","Neglect, creative block"],
+["05-the-emperor","The Emperor","Major Arcana","Authority, structure, stability","Control, rigidity"],
+["06-the-hierophant","The Hierophant","Major Arcana","Tradition, guidance, learning","Breaking rules, new ideas"],
+["07-the-lovers","The Lovers","Major Arcana","Love, harmony, choices","Disharmony, bad choices"],
+["08-the-chariot","The Chariot","Major Arcana","Determination, victory, willpower","Lack of direction, loss of control"],
+["09-strength","Strength","Major Arcana","Courage, patience, inner strength","Self-doubt, weakness"],
+["10-the-hermit","The Hermit","Major Arcana","Solitude, reflection, wisdom","Isolation, loneliness"],
+["11-wheel-of-fortune","Wheel of Fortune","Major Arcana","Luck, cycles, turning point","Bad luck, resistance to change"],
+["12-justice","Justice","Major Arcana","Fairness, truth, balance","Unfairness, dishonesty"],
+["13-the-hanged-man","The Hanged Man","Major Arcana","Pause, new perspective, surrender","Stalling, resistance"],
+["14-death","Death","Major Arcana","Endings, transformation, new chapter","Resisting change, stuck"],
+["15-temperance","Temperance","Major Arcana","Balance, patience, moderation","Imbalance, excess"],
+["16-the-devil","The Devil","Major Arcana","Temptation, attachment, materialism","Breaking free, release"],
+["17-the-tower","The Tower","Major Arcana","Sudden change, upheaval, truth","Avoiding disaster, fear of change"],
+["18-the-star","The Star","Major Arcana","Hope, inspiration, renewal","Hopelessness, lack of faith"],
+["19-the-moon","The Moon","Major Arcana","Illusion, intuition, dreams","Clarity, confusion lifting"],
+["20-the-sun","The Sun","Major Arcana","Joy, success, vitality","Temporary clouds, delayed joy"],
+["21-judgement","Judgement","Major Arcana","Awakening, rebirth, calling","Self-doubt, ignoring the call"],
+["22-the-world","The World","Major Arcana","Completion, wholeness, achievement","Incomplete, seeking closure"],
+["23-ace-of-wands","Ace of Wands","Wands","New spark, inspiration, opportunity","Delays, lack of energy"],
+["24-two-of-wands","Two of Wands","Wands","Planning, future, decisions","Fear of change, playing small"],
+["25-three-of-wands","Three of Wands","Wands","Expansion, progress, looking ahead","Delays, obstacles"],
+["26-four-of-wands","Four of Wands","Wands","Celebration, home, harmony","Tension at home, transition"],
+["27-five-of-wands","Five of Wands","Wands","Conflict, competition, disagreement","Avoiding conflict, compromise"],
+["28-six-of-wands","Six of Wands","Wands","Victory, recognition, success","Setback, lack of recognition"],
+["29-seven-of-wands","Seven of Wands","Wands","Standing your ground, courage","Overwhelmed, giving up"],
+["30-eight-of-wands","Eight of Wands","Wands","Speed, swift action, news","Delays, frustration"],
+["31-nine-of-wands","Nine of Wands","Wands","Resilience, persistence, last stand","Exhaustion, burnout"],
+["32-ten-of-wands","Ten of Wands","Wands","Burden, responsibility, overload","Letting go, delegating"],
+["33-page-of-wands","Page of Wands","Wands","Curiosity, exploration, fresh ideas","Restlessness, scattered energy"],
+["34-knight-of-wands","Knight of Wands","Wands","Adventure, passion, action","Recklessness, impatience"],
+["35-queen-of-wands","Queen of Wands","Wands","Confidence, warmth, independence","Jealousy, insecurity"],
+["36-king-of-wands","King of Wands","Wands","Leadership, vision, boldness","Impulsiveness, arrogance"],
+["37-ace-of-cups","Ace of Cups","Cups","New love, emotional beginning, joy","Blocked feelings, emptiness"],
+["38-two-of-cups","Two of Cups","Cups","Partnership, love, connection","Breakup, imbalance"],
+["39-three-of-cups","Three of Cups","Cups","Friendship, celebration, community","Overindulgence, gossip"],
+["40-four-of-cups","Four of Cups","Cups","Boredom, missed opportunity, reflection","New interest, seizing chances"],
+["41-five-of-cups","Five of Cups","Cups","Loss, grief, regret","Healing, moving on"],
+["42-six-of-cups","Six of Cups","Cups","Nostalgia, kindness","Stuck in the past, moving on"],
+["43-seven-of-cups","Seven of Cups","Cups","Choices, dreams, imagination","Confusion, clarity"],
+["44-eight-of-cups","Eight of Cups","Cups","Walking away, seeking more, letting go","Fear of leaving, settling"],
+["45-nine-of-cups","Nine of Cups","Cups","Wishes fulfilled, contentment, gratitude","Greed, dissatisfaction"],
+["46-ten-of-cups","Ten of Cups","Cups","Happiness, family, harmony","Broken harmony, family tension"],
+["47-page-of-cups","Page of Cups","Cups","Creative messages, imagination, surprise","Immaturity, blocked creativity"],
+["48-knight-of-cups","Knight of Cups","Cups","Romance, charm, following your heart","Moodiness, unrealistic dreams"],
+["49-queen-of-cups","Queen of Cups","Cups","Compassion, intuition, emotional depth","Overwhelmed, codependency"],
+["50-king-of-cups","King of Cups","Cups","Emotional balance, calm leadership","Emotional manipulation, volatility"],
+["51-ace-of-swords","Ace of Swords","Swords","Clarity, truth, new idea","Confusion, harsh words"],
+["52-two-of-swords","Two of Swords","Swords","Difficult choice, stalemate, balance","Decision made, clarity"],
+["53-three-of-swords","Three of Swords","Swords","Heartbreak, sorrow, pain","Healing, forgiveness"],
+["54-four-of-swords","Four of Swords","Swords","Rest, recovery, quiet","Restlessness, burnout"],
+["55-five-of-swords","Five of Swords","Swords","Conflict, hollow victory, tension","Reconciliation, moving on"],
+["56-six-of-swords","Six of Swords","Swords","Moving on, transition, calmer waters","Stuck, resisting change"],
+["57-seven-of-swords","Seven of Swords","Swords","Deception, strategy, sneaking","Coming clean, honesty"],
+["58-eight-of-swords","Eight of Swords","Swords","Feeling trapped, limitation, fear","Freedom, new perspective"],
+["59-nine-of-swords","Nine of Swords","Swords","Anxiety, worry, nightmares","Relief, facing fears"],
+["60-ten-of-swords","Ten of Swords","Swords","Rock bottom, painful ending","Recovery, new hope"],
+["61-page-of-swords","Page of Swords","Swords","Curiosity, new ideas, honesty","Gossip, scattered thoughts"],
+["62-knight-of-swords","Knight of Swords","Swords","Action, ambition, determination","Impulsiveness, aggression"],
+["63-queen-of-swords","Queen of Swords","Swords","Clarity, honesty, independence","Coldness, bitterness"],
+["64-king-of-swords","King of Swords","Swords","Logic, authority, truth","Manipulation, cruelty"],
+["65-ace-of-pentacles","Ace of Pentacles","Pentacles","New opportunity, prosperity, growth","Missed chance, financial worry"],
+["66-two-of-pentacles","Two of Pentacles","Pentacles","Balance, juggling, flexibility","Overwhelmed, dropping the ball"],
+["67-three-of-pentacles","Three of Pentacles","Pentacles","Teamwork, skill, collaboration","Lack of teamwork, poor work"],
+["68-four-of-pentacles","Four of Pentacles","Pentacles","Saving, security, holding on","Letting go, generosity"],
+["69-five-of-pentacles","Five of Pentacles","Pentacles","Hardship, feeling left out, struggle","Recovery, help arriving"],
+["70-six-of-pentacles","Six of Pentacles","Pentacles","Generosity, sharing, fairness","Selfishness, debt"],
+["71-seven-of-pentacles","Seven of Pentacles","Pentacles","Patience, investment, waiting","Impatience, wasted effort"],
+["72-eight-of-pentacles","Eight of Pentacles","Pentacles","Skill, dedication, mastery","Lack of focus, perfectionism"],
+["73-nine-of-pentacles","Nine of Pentacles","Pentacles","Independence, luxury, self-reliance","Dependence, overspending"],
+["74-ten-of-pentacles","Ten of Pentacles","Pentacles","Legacy, family wealth, stability","Family conflict, financial trouble"],
+["75-page-of-pentacles","Page of Pentacles","Pentacles","New skills, learning, ambition","Lack of progress, distraction"],
+["76-knight-of-pentacles","Knight of Pentacles","Pentacles","Hard work, reliability, routine","Laziness, stubbornness"],
+["77-queen-of-pentacles","Queen of Pentacles","Pentacles","Nurturing, practicality, abundance","Neglect, financial worry"],
+["78-king-of-pentacles","King of Pentacles","Pentacles","Wealth, success, stability","Greed, materialism"]
+];
+var BONUS=[
+{slug:"bonus-1-rainbow-daze",name:"Rainbow Daze",
+ alt:"The Rainbow Daze bonus keepsake card: a joyful woman with curly rainbow-streaked hair in a rainbow crop top and jeans, standing on pink clouds beneath a rainbow with butterflies and a waterfall, the words RAINBOW DAZE in big rainbow bubble letters",
+ story:["Meet Rainbow Daze — the deck itself, in one card. A joyful woman in rainbow colours, standing on the clouds with rainbows, butterflies and a waterfall all around her, shining like she knows exactly who she is.","She is the deck’s reminder to bring the joy — colour, freedom, celebration, all of it. Upright she says joy, colour, freedom, celebration; reversed she says you are feeling dull, holding back, losing your spark. A keepsake just for show — she sits at the front of the box and stays out of the shuffle."]},
+{slug:"bonus-2-shine-louder",name:"The Quote Card",
+ alt:"The Quote Card bonus keepsake: the words Shine louder than your doubts in big rainbow bubble letters over a rainbow waterfall, sun, clouds, stars and hearts",
+ story:["“Shine louder than your doubts.” Set in big rainbow bubble letters over the sun, the clouds and the rainbow waterfall.","Keep it where you will see it. A keepsake just for show — it sits at the front of the box and stays out of the shuffle."]}
+];
+function imgPath(c){return "assets/"+c[0]+".webp";}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+/* Browse grid */
+var grid=document.getElementById("grid"),countEl=document.getElementById("count"),
+    searchEl=document.getElementById("search"),filter="All";
+function bonusTile(bonus,i){
+  var b=document.createElement("button");b.type="button";b.className="cardbtn";
+  b.setAttribute("aria-label","View "+bonus.name+", bonus keepsake");
+  b.innerHTML='<img loading="lazy" src="assets/'+bonus.slug+'.webp" alt="'+esc(bonus.alt)+'"><span>'+esc(bonus.name)+"</span>";
+  b.addEventListener("click",function(){openCard(i);});
+  return b;
+}
+function render(){
+  var q=searchEl.value.trim().toLowerCase();grid.innerHTML="";var shown=0;
+  if(filter==="All"){
+    BONUS.forEach(function(bonus,i){
+      if(q&&bonus.name.toLowerCase().indexOf(q)===-1)return;
+      shown++;grid.appendChild(bonusTile(bonus,i));
+    });
+  }
+  CARDS.forEach(function(c,i){
+    if(filter!=="All"&&c[2]!==filter)return;
+    if(q&&c[1].toLowerCase().indexOf(q)===-1)return;
+    shown++;
+    var b=document.createElement("button");b.type="button";b.className="cardbtn";
+    b.setAttribute("aria-label","View "+c[1]);
+    b.innerHTML='<img loading="lazy" src="'+imgPath(c)+'" alt="'+esc(c[1])+' from Rainbow Daze Tarot"><span>'+esc(c[1])+"</span>";
+    b.addEventListener("click",function(){openCard(i+BONUS.length);});
+    grid.appendChild(b);
+  });
+  countEl.textContent=shown===0?"No cards match that search.":("Showing "+shown+(filter==="All"&&!q?" of 80 cards (78 reading + 2 bonus keepsakes)":" card"+(shown===1?"":"s")));
+}
+document.querySelectorAll(".chip").forEach(function(ch){
+  ch.addEventListener("click",function(){
+    document.querySelectorAll(".chip").forEach(function(x){x.setAttribute("aria-pressed","false");});
+    ch.setAttribute("aria-pressed","true");filter=ch.getAttribute("data-filter");render();
+  });
+});
+searchEl.addEventListener("input",render);
+render();
+
+/* Detail modal — all 80 cards in box order: the 2 bonus keepsakes, then the 78 */
+var modal=document.getElementById("modal"),cur=0,ALL=BONUS.length+CARDS.length;
+function openCard(i){
+  cur=(i%ALL+ALL)%ALL;
+  var im=document.getElementById("mImg"),
+      story=document.getElementById("mStory"),
+      upRow=document.getElementById("mUpRow"),
+      revRow=document.getElementById("mRevRow");
+  if(cur<BONUS.length){
+    var bonus=BONUS[cur];
+    im.src="assets/"+bonus.slug+".webp";im.alt=bonus.alt;
+    document.getElementById("mGroup").textContent="Bonus keepsake";
+    document.getElementById("mName").textContent=bonus.name;
+    story.innerHTML=bonus.story.map(function(p){return "<p>"+esc(p)+"</p>";}).join("");
+    upRow.style.display="none";revRow.style.display="none";
+  }else{
+    var c=CARDS[cur-BONUS.length];
+    im.src=imgPath(c);im.alt=c[1]+" from Rainbow Daze Tarot";
+    document.getElementById("mGroup").textContent=c[2];
+    document.getElementById("mName").textContent=c[1];
+    story.innerHTML="";
+    upRow.style.display="";revRow.style.display="";
+    document.getElementById("mUp").textContent=c[3];
+    document.getElementById("mRev").textContent=c[4];
+  }
+  modal.classList.add("open");
+}
+document.querySelectorAll("[data-bonus]").forEach(function(b){
+  b.addEventListener("click",function(){openCard(parseInt(b.getAttribute("data-bonus"),10));});
+});
+function closeCard(){modal.classList.remove("open");}
+document.getElementById("mClose").addEventListener("click",closeCard);
+document.getElementById("mPrev").addEventListener("click",function(){openCard(cur-1);});
+document.getElementById("mNext").addEventListener("click",function(){openCard(cur+1);});
+modal.addEventListener("click",function(e){if(e.target===modal)closeCard();});
+document.addEventListener("keydown",function(e){
+  if(!modal.classList.contains("open"))return;
+  if(e.key==="Escape")closeCard();
+  if(e.key==="ArrowLeft")openCard(cur-1);
+  if(e.key==="ArrowRight")openCard(cur+1);
+});
+
+/* Flip a card */
+var flipCard=document.getElementById("flipCard"),drawnImg=document.getElementById("drawnImg"),
+    drawMsg=document.getElementById("drawMsg"),meaningBox=document.getElementById("meaningBox"),
+    drawBtn=document.getElementById("drawBtn"),busy=false;
+function showMeaning(c,rev){
+  meaningBox.innerHTML="<h3>"+esc(c[1])+'</h3><span class="orient'+(rev?" rev":"")+'">'+(rev?"Reversed":"Upright")+" &middot; "+esc(c[2])+"</span>"+
+    "<p>"+esc(rev?c[4]:c[3])+'</p><p class="alt"><b>'+(rev?"Upright":"Reversed")+":</b> "+esc(rev?c[3]:c[4])+"</p>";
+}
+function draw(){
+  if(busy)return;busy=true;
+  var c=CARDS[Math.floor(Math.random()*CARDS.length)],rev=Math.random()<0.35;
+  function reveal(){
+    drawnImg.src=imgPath(c);drawnImg.alt=c[1]+" from Rainbow Daze Tarot"+(rev?", reversed":"");
+    drawnImg.className=rev?"rev":"";
+    flipCard.classList.add("flipped");
+    drawMsg.textContent="You drew "+c[1]+(rev?", reversed.":", upright.");
+    showMeaning(c,rev);
+    drawBtn.textContent="Shuffle & draw again";
+    setTimeout(function(){busy=false;},850);
+  }
+  if(flipCard.classList.contains("flipped")){
+    flipCard.classList.remove("flipped");drawMsg.textContent="Shuffling…";
+    setTimeout(reveal,650);
+  }else{drawMsg.textContent="Shuffling…";setTimeout(reveal,350);}
+}
+drawBtn.addEventListener("click",draw);
+flipCard.addEventListener("click",draw);
+flipCard.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();draw();}});
+
+/* Add to Cart — launch notice pop-up (no purchase or checkout) */
+var launchModal=document.getElementById("launchModal"),
+    addToCartBtn=document.getElementById("addToCartBtn"),
+    launchClose=document.getElementById("launchClose"),
+    launchOk=document.getElementById("launchOk");
+function openLaunch(){
+  launchModal.classList.add("open");
+  launchClose.focus();
+}
+function closeLaunch(){
+  launchModal.classList.remove("open");
+  addToCartBtn.focus();
+}
+addToCartBtn.addEventListener("click",openLaunch);
+launchClose.addEventListener("click",closeLaunch);
+launchOk.addEventListener("click",closeLaunch);
+launchModal.addEventListener("click",function(e){if(e.target===launchModal)closeLaunch();});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&launchModal.classList.contains("open"))closeLaunch();
+});
+</script>
+</body>
+</html>
