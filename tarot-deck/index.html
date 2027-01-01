@@ -24,6 +24,14 @@
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
     overflow-x:hidden;
   }
+  /* Page background = the Cosmic Kelly card back (all 12 zodiac signs), full-bleed,
+     like the other deck pages. The dark veil keeps text readable over the art. */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      linear-gradient(180deg,rgba(7,2,31,.42),rgba(7,2,31,.55) 55%,rgba(7,2,31,.68)),
+      url("../assets/d418b465b323.webp") center/cover no-repeat;
+  }
   #stars{position:fixed;inset:0;z-index:0;pointer-events:none}
   .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:18px 16px 64px}
   header{text-align:center;padding:8px 4px 2px}
