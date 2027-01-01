@@ -171,6 +171,7 @@ td.el{color:var(--ink);font-weight:600;white-space:nowrap}
 .price-card h3{font-size:21px;letter-spacing:.08em}
 .price{font-family:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-size:52px;color:var(--gold2);margin:14px 0 4px;line-height:1}
 .price small{font-size:15px;color:var(--faint);letter-spacing:.1em}
+.sale-tag{display:inline-block;padding:2px 14px;border:1px solid var(--gold);border-radius:999px;color:var(--gold2);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
 .price-card ul{margin:18px 0 0;padding:0;list-style:none}
 .price-card li{padding:9px 0 9px 26px;position:relative;color:var(--muted);border-top:1px solid var(--line)}
 .price-card li::before{content:"✦";position:absolute;left:2px;color:var(--gold);font-size:12px;top:13px}
@@ -277,7 +278,7 @@ body.locked{overflow:hidden}
             <a class="btn" href="#flip">Flip a card</a>
             <a class="btn ghost" href="#browse">Browse all 80 cards</a>
           </div>
-          <p class="price-line">Deck alone <b>$65</b> &nbsp;·&nbsp; Deck + guidebook <b>$95</b></p>
+          <p class="price-line">Deck alone <s>$65</s> <b>$55</b> &nbsp;·&nbsp; Deck + guidebook <s>$95</s> <b>$85</b></p>
         </div>
         <div class="fan" aria-label="Three cards from the deck">
           <figure class="left">
@@ -386,12 +387,12 @@ body.locked{overflow:hidden}
     </section>
 
     <section id="pricing" aria-labelledby="pricing-h">
-      <div class="sec-head"><span class="sec-num">05</span><h2 id="pricing-h">Pricing</h2></div>
+      <div class="sec-head"><span class="sec-num">05</span><h2 id="pricing-h">Pricing</h2><span class="sale-tag">Sale</span></div>
       <p class="sec-sub">Two ways to own the deck. Both hold the same 80 cards, in the same order, with the same backs.</p>
       <div class="price-grid">
         <div class="price-card">
           <h3>The Deck</h3>
-          <p class="price">$65</p>
+          <p class="price"><small><s>$65</s></small> $55</p>
           <ul>
             <li>78 reading cards, Major and Minor Arcana</li>
             <li>2 bonus keepsakes: The Blueprint, The Quote Card</li>
@@ -401,7 +402,7 @@ body.locked{overflow:hidden}
         </div>
         <div class="price-card featured">
           <h3>The Deck + Guidebook</h3>
-          <p class="price">$95</p>
+          <p class="price"><small><s>$95</s></small> $85</p>
           <ul>
             <li>Everything in the deck, all 80 cards</li>
             <li>The full guidebook: every card explained in plain English</li>
