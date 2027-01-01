@@ -539,7 +539,7 @@ function backArt(){
 
 /* ================= APP ================= */
 function txt(s){return String(s).replace(/([♈-♓☿♀♂♃♄♅♆♇☉☽])/g,"$1\uFE0E");}
-var state={filter:"All",query:"",list:CARDS.map(function(_,i){return i;}),pos:1,flipped:false};
+var state={filter:"All",query:"",list:CARDS.map(function(_,i){return i;}),pos:0,flipped:false};
 var $=function(id){return document.getElementById(id);};
 var inner=$("inner"),card3d=$("card3d");
 var rot=0,dragging=false;
