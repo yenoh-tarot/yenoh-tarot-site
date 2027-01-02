@@ -214,6 +214,7 @@
     <a href="#about-us">About Us</a>
     <a href="#contact-us">Contact Us</a>
     <a href="../book-a-reading/">Book a Reading</a>
+    <a href="account/" data-yenoh-signin>Sign in</a>
   </nav>
   <header class="hero">
     <div class="inner">
@@ -491,6 +492,7 @@
       <a href="#about-us">About Us</a>
       <a href="#contact-us">Contact Us</a>
       <a href="../book-a-reading/">Book a Reading</a>
+      <a href="account/" data-yenoh-signin>Sign in</a>
     </nav>
     <p class="brand-foot">✦ Yenoh Tarot ✦</p>
     <p class="copy">© 2026 Tiara K McDaniel. All Rights Reserved.</p>
@@ -571,5 +573,246 @@
   window.addEventListener('resize',function(){size();if(reduced)draw(0);});
 })();
 </script>
+<!--
+  Yenoh Tarot — homepage sign-up / sign-in pop-up.
+  Paste this whole file just before </body> in the repo homepage (index.html).
+  Nothing else on the homepage needs to change, except: add the attribute
+  data-yenoh-signin to the nav "Sign in" link (and the footer "Sign in" link
+  if there is one) so a visitor can reopen the pop-up after closing it.
+
+  Behaviour (Tiara, Jan 1, 2027):
+  - Hovers over the homepage the first time a visitor lands on it.
+  - X at the top right closes it; clicking the dimmed backdrop or pressing
+    Escape closes it too. Closing sets the seen flag, so it shows once
+    per visitor and does not nag on later visits.
+  - Reopening is always possible from any link with data-yenoh-signin.
+  - Handles both sign up and sign in (tabs), posting to the same
+    /api/auth/signup and /api/auth/login endpoints as account/index.html.
+  - Background is the homepage background picture — the woman with long
+    hair meditating (repo assets/11daeed2cbab.webp) — with a dark veil
+    over it so the words stay readable. No starfield, no plain dark
+    purple background.
+  - Headline is Tiara's locked line, word for word:
+    "Save your sign, find your friends, and keep your readings yours."
+-->
+<style>
+  .yp-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(11,4,48,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .yp-overlay[hidden]{display:none}
+  .yp-dialog{position:relative;width:100%;max-width:560px;max-height:calc(100vh - 32px);overflow-y:auto;border:1px solid rgba(245,197,81,.6);border-radius:28px;box-shadow:0 0 0 1px rgba(255,233,168,.06),0 0 20px rgba(245,197,81,.22),0 24px 52px rgba(0,0,0,.55);background:linear-gradient(rgba(11,4,48,.82),rgba(11,4,48,.68)),url(assets/11daeed2cbab.webp) 50% 30%/cover no-repeat #0b0430;color:#fdf3d8;font-family:"EB Garamond",Georgia,serif;font-size:19px;line-height:1.55;text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.55);padding:26px 26px 28px;box-sizing:border-box}
+  .yp-dialog *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  .yp-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(245,197,81,.6);background:rgba(11,4,48,.55);color:#ffd76a;font-size:26px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+  .yp-close:hover{background:rgba(255,215,106,.18)}
+  .yp-brand{text-align:center;font-family:"Great Vibes",cursive;font-size:34px;line-height:1.2;background:linear-gradient(92deg,#fffbe8,#fff3c4 22%,#ffe9a8 42%,#ffd76a 60%,#f5c451 78%,#fff0b8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(0,0,0,.9)) drop-shadow(0 0 10px rgba(255,246,214,.95))}
+  .yp-dialog h2{font-family:"Great Vibes",cursive;font-weight:400;text-align:center;margin:14px 0 4px;font-size:clamp(38px,7vw,52px);line-height:1.15;background:linear-gradient(92deg,#fffbe8,#fff3c4 22%,#ffe9a8 42%,#ffd76a 60%,#f5c451 78%,#fff0b8);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8)) drop-shadow(0 0 9px rgba(255,246,214,.95))}
+  .yp-tabs{display:flex;gap:10px;margin:20px 0}
+  .yp-tabs button{flex:1;min-height:52px;border-radius:999px;border:1px solid rgba(245,197,81,.6);cursor:pointer;font-family:"EB Garamond",Georgia,serif;font-size:19px;font-weight:600;color:#fff6da;background:transparent}
+  .yp-tabs button[aria-selected="true"]{background:linear-gradient(120deg,rgba(255,106,0,.78),rgba(255,46,136,.78));box-shadow:0 0 22px rgba(245,197,81,.3),0 10px 28px rgba(0,0,0,.4)}
+  .yp-dialog label{display:block;font-weight:600;color:#ffe9a8;margin:14px 0 6px}
+  .yp-dialog input,.yp-dialog select{width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:1px solid rgba(245,197,81,.6);background:rgba(0,0,0,.35);color:#fdf3d8;font-family:"EB Garamond",Georgia,serif;font-size:19px}
+  .yp-dialog input::placeholder{color:rgba(253,243,216,.55)}
+  .yp-dialog input[type="checkbox"]{width:22px;min-height:22px;padding:0;accent-color:#f5c451;cursor:pointer;flex:none}
+  .yp-remember{display:flex;align-items:center;gap:10px;font-weight:600;color:#ffe9a8;margin:16px 0 0;cursor:pointer}
+  .yp-hint{font-size:16px;color:rgba(253,243,216,.75);margin:6px 0 0}
+  .yp-submit{width:100%;min-height:56px;margin-top:24px;border-radius:999px;border:1px solid rgba(245,197,81,.6);cursor:pointer;font-family:"EB Garamond",Georgia,serif;font-size:20px;font-weight:600;color:#fff6da;background:linear-gradient(120deg,rgba(255,106,0,.78),rgba(255,46,136,.78));box-shadow:0 0 22px rgba(245,197,81,.3),0 10px 28px rgba(0,0,0,.4)}
+  .yp-submit:disabled{opacity:.6;cursor:wait}
+  .yp-msg{border-radius:14px;padding:12px 16px;margin-top:18px;display:none}
+  .yp-msg.error{display:block;background:rgba(255,46,90,.18);border:1px solid rgba(255,120,150,.6);color:#ffd9e2}
+  .yp-msg.ok{display:block;background:rgba(46,160,90,.18);border:1px solid rgba(120,220,150,.6);color:#d9ffe6}
+  .yp-fineprint{font-size:16px;color:rgba(253,243,216,.75);text-align:center;margin-top:18px}
+  .yp-foot{font-size:16px;color:rgba(253,243,216,.75);text-align:center;margin-top:16px}
+  .yp-signedin{text-align:center}
+  .yp-signedin .big{font-size:26px;color:#ffe9a8;font-weight:600}
+  .yp-signedin a{color:#ffd76a}
+  .yp-linklike{background:none;border:none;cursor:pointer;color:#ffd76a;text-decoration:underline;font-family:inherit;font-size:19px;padding:4px}
+  .yp-dialog a:focus-visible,.yp-dialog button:focus-visible,.yp-dialog input:focus-visible,.yp-dialog select:focus-visible{outline:2px solid #ffd76a;outline-offset:3px;border-radius:8px}
+</style>
+
+<div class="yp-overlay" id="yp-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="yp-headline">
+  <div class="yp-dialog" id="yp-dialog">
+    <button class="yp-close" id="yp-close" type="button" aria-label="Close">&times;</button>
+    <div class="yp-brand">✦ Yenoh Tarot ✦</div>
+    <h2 id="yp-headline">Save your sign, find your friends, and keep your readings yours.</h2>
+
+    <div id="yp-auth">
+      <div class="yp-tabs" role="tablist" aria-label="Sign up or sign in">
+        <button id="yp-tab-signup" role="tab" aria-selected="true" type="button">Create account</button>
+        <button id="yp-tab-signin" role="tab" aria-selected="false" type="button">Sign in</button>
+      </div>
+
+      <form id="yp-form-signup" novalidate>
+        <label for="yp-up-name">Your name</label>
+        <input id="yp-up-name" name="display_name" type="text" autocomplete="name" placeholder="What should we call you?" maxlength="50" required>
+        <label for="yp-up-email">Email</label>
+        <input id="yp-up-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="yp-up-password">Password</label>
+        <input id="yp-up-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+        <p class="yp-hint">Your password is stored scrambled — we never see it and never share your email.</p>
+        <label for="yp-up-sign">Your sign <span style="font-weight:400">(optional)</span></label>
+        <select id="yp-up-sign" name="zodiac_sign">
+          <option value="">I would rather not say</option>
+          <option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option>
+          <option>Leo</option><option>Virgo</option><option>Libra</option><option>Scorpio</option>
+          <option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+        </select>
+        <label class="yp-remember" for="yp-up-remember"><input id="yp-up-remember" name="remember_me" type="checkbox" checked> Remember me</label>
+        <button class="yp-submit" type="submit">Create my account</button>
+      </form>
+
+      <form id="yp-form-signin" novalidate hidden>
+        <label for="yp-in-email">Email</label>
+        <input id="yp-in-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="yp-in-password">Password</label>
+        <input id="yp-in-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+        <label class="yp-remember" for="yp-in-remember"><input id="yp-in-remember" name="remember_me" type="checkbox"> Remember me</label>
+        <button class="yp-submit" type="submit">Sign in</button>
+      </form>
+
+      <div class="yp-msg" id="yp-msg" role="status" aria-live="polite"></div>
+      <p class="yp-fineprint">Accounts are for grown-ups (18+). We only ever ask for your email, your name, and your sign if you want to share it.</p>
+    </div>
+
+    <div class="yp-signedin" id="yp-signedin" hidden>
+      <p class="big" id="yp-welcome">Welcome back.</p>
+      <p id="yp-who"></p>
+      <p><a href="account/">Go to your account &rarr;</a></p>
+      <button class="yp-linklike" id="yp-signout" type="button">Sign out</button>
+    </div>
+
+    <p class="yp-foot">© 2026 Tiara K McDaniel. All Rights Reserved.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var SEEN_KEY = 'yenoh-signup-popup-seen';
+  var overlay = document.getElementById('yp-overlay');
+  var authBox = document.getElementById('yp-auth');
+  var signedBox = document.getElementById('yp-signedin');
+  var welcome = document.getElementById('yp-welcome');
+  var who = document.getElementById('yp-who');
+  var msg = document.getElementById('yp-msg');
+  var tabIn = document.getElementById('yp-tab-signin');
+  var tabUp = document.getElementById('yp-tab-signup');
+  var formIn = document.getElementById('yp-form-signin');
+  var formUp = document.getElementById('yp-form-signup');
+
+  function show() { overlay.hidden = false; }
+  function hide() { overlay.hidden = true; }
+  function markSeen() { try { localStorage.setItem(SEEN_KEY, '1'); } catch (e) { /* private mode */ } }
+  function seen() { try { return localStorage.getItem(SEEN_KEY) === '1'; } catch (e) { return false; } }
+
+  function closePopup() { hide(); markSeen(); }
+  document.getElementById('yp-close').addEventListener('click', closePopup);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closePopup(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !overlay.hidden) closePopup(); });
+
+  // Any link with data-yenoh-signin (nav, footer) reopens the pop-up.
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('[data-yenoh-signin]') : null;
+    if (t) { e.preventDefault(); show(); }
+  });
+
+  function showMsg(text, kind) { msg.textContent = text; msg.className = 'yp-msg ' + (kind || 'error'); }
+  function clearMsg() { msg.textContent = ''; msg.className = 'yp-msg'; }
+
+  function showTab(which) {
+    var up = which === 'signup';
+    tabIn.setAttribute('aria-selected', String(!up));
+    tabUp.setAttribute('aria-selected', String(up));
+    formIn.hidden = up;
+    formUp.hidden = !up;
+    clearMsg();
+  }
+  tabIn.addEventListener('click', function () { showTab('signin'); });
+  tabUp.addEventListener('click', function () { showTab('signup'); });
+
+  function showSignedIn(user) {
+    authBox.hidden = true;
+    signedBox.hidden = false;
+    welcome.textContent = 'Welcome back, ' + user.display_name + '.';
+    who.textContent = user.email + (user.zodiac_sign ? ' · ' + user.zodiac_sign : '');
+    markSeen();
+  }
+  function showSignedOut() {
+    signedBox.hidden = true;
+    authBox.hidden = false;
+    showTab('signup');
+  }
+
+  async function api(path, body) {
+    var res = await fetch(path, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {}),
+    });
+    var data = {};
+    try { data = await res.json(); } catch (e) { /* empty body */ }
+    if (!res.ok) throw new Error(data.error || 'Something went wrong. Try again.');
+    return data;
+  }
+
+  formIn.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearMsg();
+    var btn = formIn.querySelector('.yp-submit');
+    btn.disabled = true;
+    try {
+      var data = await api('/api/auth/login', {
+        email: document.getElementById('yp-in-email').value,
+        password: document.getElementById('yp-in-password').value,
+        remember_me: document.getElementById('yp-in-remember').checked,
+      });
+      showSignedIn(data.user);
+      setTimeout(closePopup, 2000);
+    } catch (err) {
+      showMsg(err.message, 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  formUp.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearMsg();
+    var btn = formUp.querySelector('.yp-submit');
+    btn.disabled = true;
+    try {
+      var sign = document.getElementById('yp-up-sign').value || null;
+      var data = await api('/api/auth/signup', {
+        email: document.getElementById('yp-up-email').value,
+        password: document.getElementById('yp-up-password').value,
+        display_name: document.getElementById('yp-up-name').value,
+        zodiac_sign: sign,
+        remember_me: document.getElementById('yp-up-remember').checked,
+      });
+      showMsg('Your account is ready. Welcome to Yenoh Tarot.', 'ok');
+      showSignedIn(data.user);
+      setTimeout(closePopup, 2000);
+    } catch (err) {
+      showMsg(err.message, 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('yp-signout').addEventListener('click', async function () {
+    try { await api('/api/auth/logout', {}); } catch (e) { /* already out */ }
+    showSignedOut();
+  });
+
+  // First visit: show once, shortly after the page lands — unless the
+  // visitor is already signed in, or has already seen/closed it.
+  fetch('/api/auth/me', { credentials: 'same-origin' })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) {
+      if (data && data.user) { markSeen(); return; }
+      if (!seen()) setTimeout(show, 800);
+    })
+    .catch(function () { if (!seen()) setTimeout(show, 800); });
+})();
+</script>
+
 </body>
 </html>

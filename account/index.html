@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Your Account — Yenoh Tarot</title>
+<meta name="description" content="Sign in or make a Yenoh Tarot account — save your sign, find your friends, and keep your readings yours.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --gold-border:1px solid rgba(245,197,81,.6);
+    --panel-bg:rgba(12,5,42,.10);
+    --panel-glow:0 0 0 1px rgba(255,233,168,.06),0 0 20px rgba(245,197,81,.22),0 10px 30px rgba(0,0,0,.16);
+    --gold-text:linear-gradient(92deg,#fffbe8,#fff3c4 22%,#ffe9a8 42%,#ffd76a 60%,#f5c451 78%,#fff0b8);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;color:#fdf3d8;font-family:"EB Garamond",Georgia,serif;font-weight:400;font-size:19px;line-height:1.55;
+    text-shadow:0 1px 6px rgba(0,0,0,.9),0 0 16px rgba(0,0,0,.55);
+    background:#0b0430;min-height:100vh;overflow-x:hidden;
+  }
+  .bg-photo{position:fixed;inset:0;z-index:0;background:url(../assets/11daeed2cbab.webp) 50% 30%/cover no-repeat #0b0430}
+  .wrap{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:16px 16px 40px}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffd76a;outline-offset:3px;border-radius:8px}
+  .topnav,.panel,footer{
+    border:var(--gold-border);background:var(--panel-bg);
+    backdrop-filter:blur(2px) saturate(1.12);-webkit-backdrop-filter:blur(2px) saturate(1.12);
+    box-shadow:var(--panel-glow);
+  }
+  .brand{text-align:center;margin:2px 0 10px}
+  .brand a{display:inline-block;text-decoration:none;font-family:"Great Vibes",cursive;font-weight:400;text-shadow:none;font-size:clamp(48px,9vw,70px);line-height:1.18;padding:2px 16px;background:var(--gold-text);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 8px rgba(0,0,0,.9)) drop-shadow(0 0 10px rgba(255,246,214,.95)) drop-shadow(0 0 24px rgba(255,215,106,.85)) drop-shadow(0 0 46px rgba(245,197,81,.6))}
+  .topnav{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 8px;padding:8px;border-radius:999px}
+  .topnav a{color:#fdf3d8;text-decoration:none;font-weight:500;font-size:18px;padding:4px 16px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px}
+  .topnav a:hover{color:#ffd76a;background:rgba(255,215,106,.12)}
+  .topnav a[aria-current="page"]{color:#fff3c4;background:rgba(245,197,81,.18);box-shadow:inset 0 0 0 1px rgba(245,197,81,.55),0 0 16px rgba(245,197,81,.35)}
+  h1{font-family:"Great Vibes",cursive;font-weight:400;letter-spacing:.01em;text-shadow:none;background:var(--gold-text);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.8)) drop-shadow(0 0 9px rgba(255,246,214,.95)) drop-shadow(0 0 22px rgba(255,215,106,.85)) drop-shadow(0 0 42px rgba(245,197,81,.6));margin:26px 0 4px;font-size:clamp(52px,10vw,80px);line-height:1.12;text-align:center}
+  .lede{text-align:center;color:#fff6e0;margin:0 0 22px}
+  .panel{border-radius:28px;padding:26px 26px 28px;margin-top:18px}
+  .tabs{display:flex;gap:10px;margin-bottom:20px}
+  .tabs button{
+    flex:1;min-height:52px;border-radius:999px;border:var(--gold-border);cursor:pointer;
+    font-family:"EB Garamond",Georgia,serif;font-size:19px;font-weight:600;color:#fff6da;background:transparent;
+  }
+  .tabs button[aria-selected="true"]{background:linear-gradient(120deg,rgba(255,106,0,.78),rgba(255,46,136,.78));box-shadow:0 0 22px rgba(245,197,81,.3),0 10px 28px rgba(0,0,0,.4)}
+  label{display:block;font-weight:600;color:#ffe9a8;margin:14px 0 6px}
+  input,select{
+    width:100%;min-height:52px;padding:10px 14px;border-radius:14px;border:var(--gold-border);
+    background:rgba(0,0,0,.35);color:#fdf3d8;font-family:"EB Garamond",Georgia,serif;font-size:19px;
+  }
+  input::placeholder{color:rgba(253,243,216,.55)}
+  input[type="checkbox"]{width:22px;min-height:22px;padding:0;accent-color:#f5c451;cursor:pointer;flex:none}
+  .remember{display:flex;align-items:center;gap:10px;font-weight:600;color:#ffe9a8;margin:16px 0 0;cursor:pointer}
+  .hint{font-size:16px;color:rgba(253,243,216,.75);margin:6px 0 0}
+  .submit{
+    width:100%;min-height:56px;margin-top:24px;border-radius:999px;border:var(--gold-border);cursor:pointer;
+    font-family:"EB Garamond",Georgia,serif;font-size:20px;font-weight:600;color:#fff6da;
+    background:linear-gradient(120deg,rgba(255,106,0,.78),rgba(255,46,136,.78));
+    box-shadow:0 0 22px rgba(245,197,81,.3),0 10px 28px rgba(0,0,0,.4);
+  }
+  .submit:disabled{opacity:.6;cursor:wait}
+  .msg{border-radius:14px;padding:12px 16px;margin-top:18px;display:none}
+  .msg.error{display:block;background:rgba(255,46,90,.18);border:1px solid rgba(255,120,150,.6);color:#ffd9e2}
+  .msg.ok{display:block;background:rgba(46,160,90,.18);border:1px solid rgba(120,220,150,.6);color:#d9ffe6}
+  .fineprint{font-size:16px;color:rgba(253,243,216,.75);text-align:center;margin-top:18px}
+  .signedin{text-align:center}
+  .signedin .big{font-size:26px;color:#ffe9a8;font-weight:600}
+  .linklike{background:none;border:none;cursor:pointer;color:#ffd76a;text-decoration:underline;font-family:inherit;font-size:19px;padding:4px}
+  footer{border-radius:28px;margin-top:26px;padding:22px;text-align:center}
+  footer .brand-foot{font-family:"Great Vibes",cursive;font-size:34px;background:var(--gold-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+  footer p{margin:6px 0 0;font-size:17px}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+<div class="bg-photo" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="brand"><a href="../">✦ Yenoh Tarot ✦</a></div>
+  <nav class="topnav" aria-label="Main">
+    <a href="../">Home</a>
+    <a href="../astrology/">Astrology</a>
+    <a href="../book-a-reading/">Book a Reading</a>
+    <a href="./" aria-current="page">Sign in</a>
+  </nav>
+
+  <h1>Your Account</h1>
+  <p class="lede">Save your sign, find your friends, and keep your readings yours.</p>
+
+  <div class="panel" id="auth-panel">
+    <div class="tabs" role="tablist" aria-label="Sign in or create an account">
+      <button id="tab-signin" role="tab" aria-selected="true" type="button">Sign in</button>
+      <button id="tab-signup" role="tab" aria-selected="false" type="button">Create account</button>
+    </div>
+
+    <form id="form-signin" novalidate>
+      <label for="in-email">Email</label>
+      <input id="in-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="in-password">Password</label>
+      <input id="in-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+      <label class="remember" for="in-remember"><input id="in-remember" name="remember_me" type="checkbox"> Remember me</label>
+      <button class="submit" type="submit">Sign in</button>
+    </form>
+
+    <form id="form-signup" novalidate hidden>
+      <label for="up-name">Your name</label>
+      <input id="up-name" name="display_name" type="text" autocomplete="name" placeholder="What should we call you?" maxlength="50" required>
+      <label for="up-email">Email</label>
+      <input id="up-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="up-password">Password</label>
+      <input id="up-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+      <p class="hint">Your password is stored scrambled — we never see it and never share your email.</p>
+      <label for="up-sign">Your sign <span style="font-weight:400">(optional)</span></label>
+      <select id="up-sign" name="zodiac_sign">
+        <option value="">I would rather not say</option>
+        <option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option>
+        <option>Leo</option><option>Virgo</option><option>Libra</option><option>Scorpio</option>
+        <option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+      </select>
+      <label class="remember" for="up-remember"><input id="up-remember" name="remember_me" type="checkbox" checked> Remember me</label>
+      <button class="submit" type="submit">Create my account</button>
+    </form>
+
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <p class="fineprint">Accounts are for grown-ups (18+). We only ever ask for your email, your name, and your sign if you want to share it.</p>
+  </div>
+
+  <div class="panel signedin" id="signedin-panel" hidden>
+    <p class="big" id="welcome">Welcome back.</p>
+    <p id="who"></p>
+    <p>Your sign, your readings, your people — all in one place soon.</p>
+    <button class="linklike" id="signout" type="button">Sign out</button>
+  </div>
+
+  <footer>
+    <div class="brand-foot">Yenoh Tarot</div>
+    <p>© 2026 Tiara K McDaniel. All Rights Reserved.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var msg = document.getElementById('msg');
+  var authPanel = document.getElementById('auth-panel');
+  var signedPanel = document.getElementById('signedin-panel');
+  var welcome = document.getElementById('welcome');
+  var who = document.getElementById('who');
+  var tabIn = document.getElementById('tab-signin');
+  var tabUp = document.getElementById('tab-signup');
+  var formIn = document.getElementById('form-signin');
+  var formUp = document.getElementById('form-signup');
+
+  function showMsg(text, kind) {
+    msg.textContent = text;
+    msg.className = 'msg ' + (kind || 'error');
+  }
+  function clearMsg() { msg.textContent = ''; msg.className = 'msg'; }
+
+  function showTab(which) {
+    var up = which === 'signup';
+    tabIn.setAttribute('aria-selected', String(!up));
+    tabUp.setAttribute('aria-selected', String(up));
+    formIn.hidden = up;
+    formUp.hidden = !up;
+    clearMsg();
+  }
+  tabIn.addEventListener('click', function () { showTab('signin'); });
+  tabUp.addEventListener('click', function () { showTab('signup'); });
+
+  function showSignedIn(user) {
+    authPanel.hidden = true;
+    signedPanel.hidden = false;
+    welcome.textContent = 'Welcome back, ' + user.display_name + '.';
+    who.textContent = user.email + (user.zodiac_sign ? ' · ' + user.zodiac_sign : '');
+  }
+  function showSignedOut() {
+    signedPanel.hidden = true;
+    authPanel.hidden = false;
+  }
+
+  async function api(path, body) {
+    var res = await fetch(path, {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {}),
+    });
+    var data = {};
+    try { data = await res.json(); } catch (e) { /* empty body */ }
+    if (!res.ok) throw new Error(data.error || 'Something went wrong. Try again.');
+    return data;
+  }
+
+  formIn.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearMsg();
+    var btn = formIn.querySelector('.submit');
+    btn.disabled = true;
+    try {
+      var data = await api('/api/auth/login', {
+        email: document.getElementById('in-email').value,
+        password: document.getElementById('in-password').value,
+        remember_me: document.getElementById('in-remember').checked,
+      });
+      showSignedIn(data.user);
+    } catch (err) {
+      showMsg(err.message, 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  formUp.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearMsg();
+    var btn = formUp.querySelector('.submit');
+    btn.disabled = true;
+    try {
+      var sign = document.getElementById('up-sign').value || null;
+      var data = await api('/api/auth/signup', {
+        email: document.getElementById('up-email').value,
+        password: document.getElementById('up-password').value,
+        display_name: document.getElementById('up-name').value,
+        zodiac_sign: sign,
+        remember_me: document.getElementById('up-remember').checked,
+      });
+      showMsg('Your account is ready. Welcome to Yenoh Tarot.', 'ok');
+      showSignedIn(data.user);
+    } catch (err) {
+      showMsg(err.message, 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('signout').addEventListener('click', async function () {
+    try { await api('/api/auth/logout', {}); } catch (e) { /* already out */ }
+    showSignedOut();
+    showTab('signin');
+  });
+
+  // On load: are we already signed in?
+  fetch('/api/auth/me', { credentials: 'same-origin' })
+    .then(function (res) { return res.ok ? res.json() : null; })
+    .then(function (data) { if (data && data.user) showSignedIn(data.user); })
+    .catch(function () { /* not signed in — that is fine */ });
+})();
+</script>
+</body>
+</html>
