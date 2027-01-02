@@ -58,6 +58,7 @@ export function publicUser(row) {
     email: row.email,
     display_name: row.display_name,
     zodiac_sign: row.zodiac_sign || null,
+    role: row.role || 'user',
     email_verified: !!row.email_verified,
     created_at: row.created_at,
   };
@@ -133,6 +134,7 @@ CREATE TABLE IF NOT EXISTS users (
   email TEXT NOT NULL UNIQUE,
   display_name TEXT NOT NULL,
   zodiac_sign TEXT,
+  role TEXT NOT NULL DEFAULT 'user',
   password_hash TEXT NOT NULL,
   password_salt TEXT NOT NULL,
   password_iterations INTEGER NOT NULL DEFAULT 100000,
@@ -239,7 +241,7 @@ export async function getSessionUser(db, request) {
   const row = await db
     .prepare(
       `SELECT s.id AS sid, u.id AS uid, u.email, u.display_name, u.zodiac_sign,
-              u.email_verified, u.created_at
+              u.role, u.email_verified, u.created_at
          FROM sessions s JOIN users u ON u.id = s.user_id
         WHERE s.id = ? AND s.expires_at > ?`,
     )
@@ -253,6 +255,7 @@ export async function getSessionUser(db, request) {
       email: row.email,
       display_name: row.display_name,
       zodiac_sign: row.zodiac_sign || null,
+      role: row.role || 'user',
       email_verified: !!row.email_verified,
       created_at: row.created_at,
     },

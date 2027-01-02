@@ -68,6 +68,7 @@
   .fineprint{font-size:16px;color:rgba(253,243,216,.75);text-align:center;margin-top:18px}
   .signedin{text-align:center}
   .signedin .big{font-size:26px;color:#ffe9a8;font-weight:600}
+  .owner-badge{display:inline-block;margin:4px 0 0;padding:4px 18px;border-radius:999px;border:1px solid rgba(245,197,81,.6);background:linear-gradient(120deg,rgba(255,106,0,.78),rgba(255,46,136,.78));color:#fff6da;font-weight:600;font-size:18px;box-shadow:0 0 22px rgba(245,197,81,.3),0 10px 28px rgba(0,0,0,.4)}
   .linklike{background:none;border:none;cursor:pointer;color:#ffd76a;text-decoration:underline;font-family:inherit;font-size:19px;padding:4px}
   footer{border-radius:28px;margin-top:26px;padding:22px;text-align:center}
   footer .brand-foot{font-family:"Great Vibes",cursive;font-size:34px;background:var(--gold-text);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -129,6 +130,7 @@
 
   <div class="panel signedin" id="signedin-panel" hidden>
     <p class="big" id="welcome">Welcome back.</p>
+    <p><span class="owner-badge" id="owner-badge" hidden>✦ Owner ✦</span></p>
     <p id="who"></p>
     <p>Your sign, your readings, your people — all in one place soon.</p>
     <button class="linklike" id="signout" type="button">Sign out</button>
@@ -148,6 +150,7 @@
   var signedPanel = document.getElementById('signedin-panel');
   var welcome = document.getElementById('welcome');
   var who = document.getElementById('who');
+  var ownerBadge = document.getElementById('owner-badge');
   var tabIn = document.getElementById('tab-signin');
   var tabUp = document.getElementById('tab-signup');
   var formIn = document.getElementById('form-signin');
@@ -174,6 +177,7 @@
     authPanel.hidden = true;
     signedPanel.hidden = false;
     welcome.textContent = 'Welcome back, ' + user.display_name + '.';
+    ownerBadge.hidden = user.role !== 'owner';
     who.textContent = user.email + (user.zodiac_sign ? ' · ' + user.zodiac_sign : '');
   }
   function showSignedOut() {

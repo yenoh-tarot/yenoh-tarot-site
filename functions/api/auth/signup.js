@@ -76,6 +76,7 @@ export async function onRequestPost({ request, env }) {
       email,
       display_name: displayName,
       zodiac_sign: sign,
+      role: 'user',
       email_verified: false,
       created_at: now,
     };
