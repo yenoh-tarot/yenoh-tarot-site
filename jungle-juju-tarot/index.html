@@ -301,6 +301,16 @@ footer .fyenoh em{font-style:italic;color:#fff7dd}
   .tile{transition:none}
   .tile:hover{transform:none}
 }
+
+  /* Add to Cart - coming soon / pre-order notice (pop-up only, no purchase or checkout) */
+  .cart-row{text-align:center;margin:26px auto 6px}
+  .cart-row .btn{min-width:220px}
+  .modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(2,4,20,.84)}
+  .modal.open{display:flex}
+  .launch-sheet{position:relative;max-width:480px;width:100%;text-align:center;padding:44px 30px 32px;border-radius:22px;background:#1a0f2e;border:1px solid rgba(245,197,81,.55);box-shadow:0 26px 60px rgba(0,0,0,.65)}
+  .launch-sheet h3{margin:0 0 12px;color:#ffd76a}
+  .launch-sheet p{margin:0 0 26px;font-size:1.08rem;line-height:1.55;color:#f4efff}
+  .launch-sheet .close{position:absolute;top:10px;right:12px;width:40px;height:40px;border-radius:999px;border:1px solid rgba(245,197,81,.5);background:transparent;color:#ffe9a8;font-size:22px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body id="top">
@@ -356,6 +366,7 @@ footer .fyenoh em{font-style:italic;color:#fff7dd}
     </div>
   </section>
 
+  <div class="cart-row"><button class="btn gold" id="addToCartBtn" type="button" aria-haspopup="dialog">Add to Cart</button></div>
   <section aria-label="Dedication">
     <div class="dedication">
       <figure>
@@ -929,5 +940,29 @@ cardInner.addEventListener("pointercancel",function(){ drag=null; applyRot(true)
 renderGrid();
 show(0,false);
 </script>
+  <div class="modal" id="launchModal" role="dialog" aria-modal="true" aria-labelledby="launchTitle" aria-describedby="launchMsg">
+    <div class="launch-sheet">
+      <button class="close" id="launchClose" type="button" aria-label="Close">&times;</button>
+      <h3 id="launchTitle">Coming Soon</h3>
+      <p id="launchMsg">We're launching soon — coming soon! Pre-order the decks you're interested in to be the first one of the very first drop.</p>
+      <button class="btn gold" id="launchOk" type="button">Got it</button>
+    </div>
+  </div>
+  <script>
+  /* Add to Cart - coming soon / pre-order notice pop-up (no purchase or checkout) */
+  (function(){
+    var launchModal=document.getElementById("launchModal"),
+        addToCartBtn=document.getElementById("addToCartBtn"),
+        launchClose=document.getElementById("launchClose"),
+        launchOk=document.getElementById("launchOk");
+    function openLaunch(){launchModal.classList.add("open");launchClose.focus();}
+    function closeLaunch(){launchModal.classList.remove("open");addToCartBtn.focus();}
+    addToCartBtn.addEventListener("click",openLaunch);
+    launchClose.addEventListener("click",closeLaunch);
+    launchOk.addEventListener("click",closeLaunch);
+    launchModal.addEventListener("click",function(e){if(e.target===launchModal)closeLaunch();});
+    document.addEventListener("keydown",function(e){if(e.key==="Escape"&&launchModal.classList.contains("open"))closeLaunch();});
+  })();
+  </script>
 </body>
 </html>
