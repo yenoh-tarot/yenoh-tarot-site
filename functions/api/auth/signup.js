@@ -1,10 +1,17 @@
 // POST /api/auth/signup — create a Yenoh Tarot account.
-// Body: { email, password, display_name, zodiac_sign?, remember_me? }
+// Body: { email, password, display_name, zodiac_sign?, phone?, remember_me?, agreed_terms }
 // 201 { user } + session cookie. 400 bad input, 409 email taken, 429 too many tries.
+// agreed_terms is the sign-up disclosures checkbox (the little scroll):
+// nobody makes an account without ticking "I agree". The moment they agree
+// is stored in users.terms_agreed_at.
 // remember_me works the same as login: true = 30-day persistent cookie,
 // false or absent = browser-session cookie + 12-hour server-side expiry.
 // The sign-up form ticks the box by default, so a new account is remembered
 // unless the visitor unticks it.
+// Phone is optional, for getting back into the account one day. It is only
+// ever stored, never used to text anyone in v1 (no SMS service is wired up).
+// If someone invited this email, the invite turns into a friend request
+// waiting on the new account — the new user still says yes or no to it.
 import {
   json,
   err,
@@ -18,6 +25,7 @@ import {
   createSession,
   sessionCookie,
 } from '../_lib/auth.js';
+import { normalizePhone } from './phone.js';
 
 export async function onRequestPost({ request, env }) {
   const db = env.DB;
@@ -36,6 +44,7 @@ export async function onRequestPost({ request, env }) {
     const displayName = String(body.display_name || '').trim();
     const sign = body.zodiac_sign || null;
     const remember = body.remember_me === true;
+    const phone = normalizePhone(body.phone);
 
     if (!validEmail(email)) return err('Enter a valid email address.', 400);
     if (typeof password !== 'string' || password.length < 8) {
@@ -46,6 +55,12 @@ export async function onRequestPost({ request, env }) {
     }
     if (sign !== null && !SIGNS.includes(sign)) {
       return err('Pick a real zodiac sign.', 400);
+    }
+    if (phone === undefined) {
+      return err("That phone number doesn't look right.", 400);
+    }
+    if (body.agreed_terms !== true) {
+      return err('Please read the little scroll and tick "I agree" to make your account.', 400);
     }
 
     const existing = await db
@@ -62,13 +77,50 @@ export async function onRequestPost({ request, env }) {
     const now = Date.now();
     await db
       .prepare(
-        `INSERT INTO users (id, email, display_name, zodiac_sign, password_hash,
+        `INSERT INTO users (id, email, display_name, zodiac_sign, phone, password_hash,
                             password_salt, password_iterations, email_verified,
-                            created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?, ?)`,
+                            terms_agreed_at, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?, ?)`,
       )
-      .bind(id, email, displayName, sign, hash, salt, iterations, now, now)
+      .bind(id, email, displayName, sign, phone, hash, salt, iterations, now, now, now)
       .run();
+
+    // Someone invited this email? The invite becomes a friend request waiting
+    // on the new account. If this bit fails, the sign-up still stands.
+    try {
+      const invites = await db
+        .prepare(
+          `SELECT id, inviter_user_id FROM invites
+            WHERE invitee_email = ? AND status = 'sent' AND expires_at > ?`,
+        )
+        .bind(email, now)
+        .all();
+      for (const inv of invites.results || []) {
+        if (inv.inviter_user_id === id) continue;
+        const pending = await db
+          .prepare(
+            `SELECT id FROM friend_requests WHERE status = 'pending'
+              AND ((from_user_id = ? AND to_user_id = ?) OR (from_user_id = ? AND to_user_id = ?))`,
+          )
+          .bind(inv.inviter_user_id, id, id, inv.inviter_user_id)
+          .first();
+        if (!pending) {
+          await db
+            .prepare(
+              `INSERT INTO friend_requests (id, from_user_id, to_user_id, status, created_at, updated_at)
+               VALUES (?, ?, ?, 'pending', ?, ?)`,
+            )
+            .bind(crypto.randomUUID(), inv.inviter_user_id, id, now, now)
+            .run();
+        }
+        await db
+          .prepare("UPDATE invites SET status = 'claimed' WHERE id = ?")
+          .bind(inv.id)
+          .run();
+      }
+    } catch (e) {
+      console.error('invite hook failed (sign-up still ok):', e.message);
+    }
 
     const token = await createSession(db, id, remember);
     const user = {
@@ -77,6 +129,7 @@ export async function onRequestPost({ request, env }) {
       display_name: displayName,
       zodiac_sign: sign,
       role: 'user',
+      phone: phone || null,
       email_verified: false,
       created_at: now,
     };

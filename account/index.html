@@ -66,6 +66,12 @@
   .msg.error{display:block;background:rgba(255,46,90,.18);border:1px solid rgba(255,120,150,.6);color:#ffd9e2}
   .msg.ok{display:block;background:rgba(46,160,90,.18);border:1px solid rgba(120,220,150,.6);color:#d9ffe6}
   .fineprint{font-size:16px;color:rgba(253,243,216,.75);text-align:center;margin-top:18px}
+  /* The little scroll at sign-up — the disclosures. Same wording as
+     terms-disclosures.md (also on the profile page and the homepage pop-up).
+     Short on purpose: a scroll, not a wall of text. */
+  .terms-scroll{max-height:150px;overflow-y:auto;border:var(--gold-border);border-radius:14px;background:rgba(0,0,0,.45);padding:12px 14px;font-size:17px;line-height:1.5;text-align:left}
+  .terms-scroll p{margin:0 0 10px}
+  .terms-title{color:#ffd76a;font-size:19px;font-weight:600}
   .signedin{text-align:center}
   .signedin .big{font-size:26px;color:#ffe9a8;font-weight:600}
   .owner-badge{display:inline-block;margin:4px 0 0;padding:4px 18px;border-radius:999px;border:1px solid rgba(245,197,81,.6);background:linear-gradient(120deg,rgba(255,106,0,.78),rgba(255,46,136,.78));color:#fff6da;font-weight:600;font-size:18px;box-shadow:0 0 22px rgba(245,197,81,.3),0 10px 28px rgba(0,0,0,.4)}
@@ -103,6 +109,7 @@
       <input id="in-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
       <label class="remember" for="in-remember"><input id="in-remember" name="remember_me" type="checkbox"> Remember me</label>
       <button class="submit" type="submit">Sign in</button>
+      <p class="fineprint"><button class="linklike" id="forgot-link" type="button">Forgot password?</button></p>
     </form>
 
     <form id="form-signup" novalidate hidden>
@@ -112,6 +119,8 @@
       <input id="up-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
       <label for="up-password">Password</label>
       <input id="up-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+      <label for="up-phone">Phone <span style="font-weight:400">(optional — for getting back into your account one day)</span></label>
+      <input id="up-phone" name="phone" type="tel" autocomplete="tel" placeholder="Only if you want to add it">
       <p class="hint">Your password is stored scrambled — we never see it and never share your email.</p>
       <label for="up-sign">Your sign <span style="font-weight:400">(optional)</span></label>
       <select id="up-sign" name="zodiac_sign">
@@ -121,6 +130,16 @@
         <option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
       </select>
       <label class="remember" for="up-remember"><input id="up-remember" name="remember_me" type="checkbox" checked> Remember me</label>
+      <label>A few things before you join</label>
+      <div class="terms-scroll" tabindex="0">
+        <p class="terms-title">A few things before you join</p>
+        <p><strong>Your page is yours.</strong> Your profile shows your name, your sign, and your birthday if you choose to share it. You can hide your birthday any time, and you can hide your friends list too. Only people who make an account get a profile, and nobody can make or change a profile for someone else.</p>
+        <p><strong>No marketing or selling — not yet.</strong> Right now, profiles and messages are for connecting, not for promoting or selling. That means no prices, no “buy this,” no shop links. Any marketing done or attempted before it is allowed will be blocked until changes are made to allow it. If something of yours is blocked, you will get a friendly note showing you what was caught — nothing happens to your account, no hold, no trouble.</p>
+        <p><strong>Everyone is equal.</strong> These rules apply to everyone — including Tiara’s own account.</p>
+        <p><strong>Your information stays safe.</strong> We only ask for your name, your email, and your sign if you want to share it. Your password is stored scrambled, never in plain words. We never read your address book. You can report anything that feels wrong, and Tiara only ever sees a message if someone reports it. <a href="../privacy/">Read the full privacy page.</a></p>
+        <p><strong>Be kind.</strong></p>
+      </div>
+      <label class="remember" for="up-agree"><input id="up-agree" name="agreed_terms" type="checkbox"> I agree to the terms above</label>
       <button class="submit" type="submit">Create my account</button>
     </form>
 
@@ -128,16 +147,59 @@
     <p class="fineprint">Accounts are for grown-ups (18+). We only ever ask for your email, your name, and your sign if you want to share it.</p>
   </div>
 
+  <div class="panel" id="reset-panel" hidden>
+    <h2 style="font-family:'Great Vibes',cursive;font-weight:400;font-size:44px;line-height:1.1;margin:0 0 10px;background:var(--gold-text);-webkit-background-clip:text;background-clip:text;color:transparent">Get back in</h2>
+    <p>We will send a code to your email. It works for 15 minutes, and only once.</p>
+    <div id="reset-step1">
+      <label for="rs-email">Your account email</label>
+      <input id="rs-email" type="email" autocomplete="email" placeholder="you@example.com">
+      <button class="submit" id="rs-send" type="button">Send me a code</button>
+    </div>
+    <div id="reset-step2" hidden>
+      <label for="rs-code">The 6-digit code</label>
+      <input id="rs-code" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" maxlength="6">
+      <button class="submit" id="rs-check" type="button">Check my code</button>
+    </div>
+    <div id="reset-step3" hidden>
+      <label for="rs-pass">Your new password</label>
+      <input id="rs-pass" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+      <button class="submit" id="rs-change" type="button">Change my password</button>
+      <p class="hint">Changing your password signs you out everywhere else, so anyone with the old one is out.</p>
+    </div>
+    <div class="msg" id="reset-msg" role="status" aria-live="polite"></div>
+    <p class="fineprint"><button class="linklike" id="reset-back" type="button">Back to sign in</button></p>
+  </div>
+
+  <div class="panel" id="invite-banner" hidden>
+    <p class="big" id="invite-text" style="font-size:22px;color:#ffe9a8;font-weight:600"></p>
+    <p id="invite-sub"></p>
+    <button class="submit" id="invite-accept" type="button">Accept the invite</button>
+    <p class="fineprint"><button class="linklike" id="invite-dismiss" type="button">Not now</button></p>
+  </div>
+
   <div class="panel signedin" id="signedin-panel" hidden>
     <p class="big" id="welcome">Welcome back.</p>
     <p><span class="owner-badge" id="owner-badge" hidden>✦ Owner ✦</span></p>
     <p id="who"></p>
+    <p><a href="#" id="my-profile-link" style="color:#ffd76a">See my profile page</a></p>
     <p>Your sign, your readings, your people — all in one place soon.</p>
+    <div style="text-align:left">
+      <label for="my-phone">Phone for account recovery <span style="font-weight:400">(optional)</span></label>
+      <input id="my-phone" type="tel" autocomplete="tel" placeholder="Add a phone number">
+      <p class="hint">Only ever used to help you get back into your account one day. We never text you in v1 — email codes are the only way back in for now.</p>
+      <button class="submit" id="save-phone" type="button" style="margin-top:12px">Save phone number</button>
+      <div class="msg" id="phone-msg" role="status" aria-live="polite"></div>
+    </div>
+    <div id="notices-box" hidden style="text-align:left;margin-top:18px">
+      <h3 style="color:#ffe9a8;margin:0 0 8px">Notes from Yenoh Tarot</h3>
+      <div id="notices-list"></div>
+    </div>
     <button class="linklike" id="signout" type="button">Sign out</button>
   </div>
 
   <footer>
     <div class="brand-foot">Yenoh Tarot</div>
+    <p><a href="../privacy/" style="color:#ffd76a">Privacy</a></p>
     <p>© 2026 Tiara K McDaniel. All Rights Reserved.</p>
   </footer>
 </div>
@@ -179,11 +241,155 @@
     welcome.textContent = 'Welcome back, ' + user.display_name + '.';
     ownerBadge.hidden = user.role !== 'owner';
     who.textContent = user.email + (user.zodiac_sign ? ' · ' + user.zodiac_sign : '');
+    document.getElementById('my-profile-link').href = '../profile/?u=' + encodeURIComponent(user.id);
+    document.getElementById('my-phone').value = user.phone || '';
+    loadNotices();
+    checkInvite();
   }
   function showSignedOut() {
     signedPanel.hidden = true;
     authPanel.hidden = false;
   }
+
+  async function loadNotices() {
+    try {
+      var res = await fetch('/api/profile/notices', { credentials: 'same-origin' });
+      if (!res.ok) return;
+      var data = await res.json();
+      var box = document.getElementById('notices-box');
+      var list = document.getElementById('notices-list');
+      if (!data.notices || !data.notices.length) { box.hidden = true; return; }
+      box.hidden = false;
+      list.innerHTML = data.notices.map(function (n) {
+        var div = document.createElement('div');
+        div.style.cssText = 'border:1px solid rgba(245,197,81,.6);border-radius:14px;padding:12px 16px;margin-top:10px;background:rgba(0,0,0,.3)';
+        var t = document.createElement('strong');
+        t.textContent = n.title;
+        var b = document.createElement('p');
+        b.style.whiteSpace = 'pre-wrap';
+        b.textContent = n.body;
+        div.appendChild(t);
+        div.appendChild(b);
+        return div.outerHTML;
+      }).join('');
+    } catch (e) { /* notices are a bonus — the page works without them */ }
+  }
+
+  // ---- Invite banner (?invite=CODE) -------------------------------------
+  var inviteCode = new URLSearchParams(location.search).get('invite') || '';
+  async function checkInvite() {
+    var banner = document.getElementById('invite-banner');
+    if (!inviteCode) { banner.hidden = true; return; }
+    try {
+      var res = await fetch('/api/friends/invite?code=' + encodeURIComponent(inviteCode), { credentials: 'same-origin' });
+      if (!res.ok) { banner.hidden = true; return; }
+      var data = await res.json();
+      document.getElementById('invite-text').textContent =
+        'You were invited by ' + data.inviter.display_name +
+        (data.inviter.zodiac_sign ? ' (' + data.inviter.zodiac_sign + ')' : '') + '.';
+      document.getElementById('invite-sub').textContent =
+        'Accept, and a friend request from them will be waiting on your page — you still say yes or no to it.';
+      banner.hidden = false;
+    } catch (e) { banner.hidden = true; }
+  }
+  document.getElementById('invite-accept').addEventListener('click', async function () {
+    var btn = document.getElementById('invite-accept');
+    btn.disabled = true;
+    try {
+      var data = await api('/api/friends/invite-accept', { code: inviteCode });
+      document.getElementById('invite-text').textContent = 'Invite accepted.';
+      document.getElementById('invite-sub').textContent = 'Their friend request is waiting on your profile page.';
+      btn.hidden = true;
+    } catch (err) {
+      document.getElementById('invite-sub').textContent = err.message + ' Sign in first, then come back to this link.';
+    } finally { btn.disabled = false; }
+  });
+  document.getElementById('invite-dismiss').addEventListener('click', function () {
+    document.getElementById('invite-banner').hidden = true;
+  });
+
+  // ---- Forgot password (email code) ---------------------------------------
+  var resetPanel = document.getElementById('reset-panel');
+  var resetEmail = '';
+  var resetCode = '';
+  function showReset() {
+    authPanel.hidden = true;
+    signedPanel.hidden = true;
+    resetPanel.hidden = false;
+    document.getElementById('reset-step1').hidden = false;
+    document.getElementById('reset-step2').hidden = true;
+    document.getElementById('reset-step3').hidden = true;
+    var m = document.getElementById('reset-msg');
+    m.className = 'msg'; m.textContent = '';
+  }
+  function resetMsg(text, kind) {
+    var m = document.getElementById('reset-msg');
+    m.textContent = text;
+    m.className = 'msg ' + (kind || 'error');
+  }
+  document.getElementById('forgot-link').addEventListener('click', showReset);
+  document.getElementById('reset-back').addEventListener('click', function () {
+    resetPanel.hidden = true;
+    showSignedOut();
+    showTab('signin');
+  });
+  document.getElementById('rs-send').addEventListener('click', async function () {
+    var btn = document.getElementById('rs-send');
+    btn.disabled = true;
+    try {
+      resetEmail = document.getElementById('rs-email').value;
+      var data = await api('/api/auth/reset-request', { email: resetEmail });
+      resetMsg(data.message, 'ok');
+      document.getElementById('reset-step2').hidden = false;
+    } catch (err) {
+      resetMsg(err.message, 'error');
+    } finally { btn.disabled = false; }
+  });
+  document.getElementById('rs-check').addEventListener('click', async function () {
+    var btn = document.getElementById('rs-check');
+    btn.disabled = true;
+    try {
+      resetCode = document.getElementById('rs-code').value;
+      await api('/api/auth/reset-verify', { email: resetEmail, code: resetCode });
+      resetMsg('That code is right — pick a new password.', 'ok');
+      document.getElementById('reset-step3').hidden = false;
+    } catch (err) {
+      resetMsg(err.message, 'error');
+    } finally { btn.disabled = false; }
+  });
+  document.getElementById('rs-change').addEventListener('click', async function () {
+    var btn = document.getElementById('rs-change');
+    btn.disabled = true;
+    try {
+      var data = await api('/api/auth/reset-confirm', {
+        email: resetEmail,
+        code: resetCode,
+        new_password: document.getElementById('rs-pass').value,
+      });
+      resetMsg(data.message + ' Sign in below with it.', 'ok');
+      document.getElementById('reset-step1').hidden = true;
+      document.getElementById('reset-step2').hidden = true;
+      document.getElementById('reset-step3').hidden = true;
+    } catch (err) {
+      resetMsg(err.message, 'error');
+    } finally { btn.disabled = false; }
+  });
+  if (new URLSearchParams(location.search).get('reset') === '1') showReset();
+
+  // ---- Phone number (account recovery) ------------------------------------
+  document.getElementById('save-phone').addEventListener('click', async function () {
+    var m = document.getElementById('phone-msg');
+    m.className = 'msg'; m.textContent = '';
+    var btn = document.getElementById('save-phone');
+    btn.disabled = true;
+    try {
+      var data = await api('/api/auth/phone', { phone: document.getElementById('my-phone').value });
+      m.className = 'msg ok';
+      m.textContent = data.user.phone ? 'Saved. We will only ever use it to help you get back in.' : 'Removed.';
+    } catch (err) {
+      m.className = 'msg error'; m.textContent = err.message;
+    } finally { btn.disabled = false; }
+  });
 
   async function api(path, body) {
     var res = await fetch(path, {
@@ -229,7 +435,9 @@
         password: document.getElementById('up-password').value,
         display_name: document.getElementById('up-name').value,
         zodiac_sign: sign,
+        phone: document.getElementById('up-phone').value || null,
         remember_me: document.getElementById('up-remember').checked,
+        agreed_terms: document.getElementById('up-agree').checked,
       });
       showMsg('Your account is ready. Welcome to Yenoh Tarot.', 'ok');
       showSignedIn(data.user);

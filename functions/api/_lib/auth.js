@@ -59,6 +59,7 @@ export function publicUser(row) {
     display_name: row.display_name,
     zodiac_sign: row.zodiac_sign || null,
     role: row.role || 'user',
+    phone: row.phone || null,
     email_verified: !!row.email_verified,
     created_at: row.created_at,
   };
@@ -135,10 +136,12 @@ CREATE TABLE IF NOT EXISTS users (
   display_name TEXT NOT NULL,
   zodiac_sign TEXT,
   role TEXT NOT NULL DEFAULT 'user',
+  phone TEXT,
   password_hash TEXT NOT NULL,
   password_salt TEXT NOT NULL,
   password_iterations INTEGER NOT NULL DEFAULT 100000,
   email_verified INTEGER NOT NULL DEFAULT 0,
+  terms_agreed_at INTEGER,
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL
 );
@@ -155,7 +158,79 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   key TEXT PRIMARY KEY,
   attempts INTEGER NOT NULL DEFAULT 0,
   window_start INTEGER NOT NULL
-);`;
+);
+-- Phase 2: profiles, posts, friends, invites, notices, password resets.
+CREATE TABLE IF NOT EXISTS profiles (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  bio TEXT,
+  background TEXT NOT NULL DEFAULT 'default',
+  show_friends INTEGER NOT NULL DEFAULT 1,
+  -- Profile features (Jan 2, 2027): avatar_key / background_upload are R2
+  -- object keys (see _lib/uploads.js), birthday is YYYY-MM-DD and
+  -- show_birthday hides it from outside viewers.
+  avatar_key TEXT,
+  background_upload TEXT,
+  birthday TEXT,
+  show_birthday INTEGER NOT NULL DEFAULT 1,
+  -- Profile format (Tiara, Jan 2, 2027): the orb stays in the middle, its
+  -- colour is a choice (galaxy default) and pattern is a page overlay choice.
+  orb_color TEXT NOT NULL DEFAULT 'galaxy',
+  pattern TEXT NOT NULL DEFAULT 'none',
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS profile_posts (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  body TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_posts_user ON profile_posts(user_id, created_at DESC);
+CREATE TABLE IF NOT EXISTS friendships (
+  user_a TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  user_b TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  created_at INTEGER NOT NULL,
+  PRIMARY KEY (user_a, user_b)
+);
+CREATE TABLE IF NOT EXISTS friend_requests (
+  id TEXT PRIMARY KEY,
+  from_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  to_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  status TEXT NOT NULL DEFAULT 'pending',
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  UNIQUE (from_user_id, to_user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_requests_to ON friend_requests(to_user_id, status);
+CREATE TABLE IF NOT EXISTS invites (
+  id TEXT PRIMARY KEY,
+  inviter_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  invitee_email TEXT NOT NULL,
+  code_hash TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'sent',
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_invites_email ON invites(invitee_email, status);
+CREATE TABLE IF NOT EXISTS notices (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_notices_user ON notices(user_id, created_at DESC);
+CREATE TABLE IF NOT EXISTS password_resets (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  code_hash TEXT NOT NULL,
+  expires_at INTEGER NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  used INTEGER NOT NULL DEFAULT 0,
+  created_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_resets_user ON password_resets(user_id, created_at DESC);`;
 
 export async function ensureSchema(db) {
   // D1's exec() does not reliably run multi-statement SQL, so each statement
@@ -164,6 +239,38 @@ export async function ensureSchema(db) {
     .map((s) => s.trim())
     .filter(Boolean);
   await db.batch(statements.map((sql) => db.prepare(sql)));
+  // The live users table was created by phase 1 without a phone column.
+  // ALTER is idempotent here only by catching the "duplicate column" error.
+  try {
+    await db.prepare('ALTER TABLE users ADD COLUMN phone TEXT').run();
+  } catch {
+    // Column already exists — that is the expected state after the first run.
+  }
+  // Profile features (Jan 2, 2027): profile picture, custom background
+  // uploads, birthday + hide toggle, sign-up disclosures agreement.
+  // Same statements as migrations/0003_profile_features.sql.
+  const profileAlters = [
+    'ALTER TABLE profiles ADD COLUMN avatar_key TEXT',
+    'ALTER TABLE profiles ADD COLUMN background_upload TEXT',
+    'ALTER TABLE profiles ADD COLUMN birthday TEXT',
+    'ALTER TABLE profiles ADD COLUMN show_birthday INTEGER NOT NULL DEFAULT 1',
+    // Profile format (Tiara, Jan 2, 2027): orb colour + pattern choices.
+    // Same statements as migrations/0004_profile_format.sql.
+    "ALTER TABLE profiles ADD COLUMN orb_color TEXT NOT NULL DEFAULT 'galaxy'",
+    "ALTER TABLE profiles ADD COLUMN pattern TEXT NOT NULL DEFAULT 'none'",
+  ];
+  for (const sql of profileAlters) {
+    try {
+      await db.prepare(sql).run();
+    } catch {
+      // Column already exists — that is the expected state after the first run.
+    }
+  }
+  try {
+    await db.prepare('ALTER TABLE users ADD COLUMN terms_agreed_at INTEGER').run();
+  } catch {
+    // Column already exists — that is the expected state after the first run.
+  }
 }
 
 // ---------------------------------------------------------------- rate limit
@@ -241,7 +348,7 @@ export async function getSessionUser(db, request) {
   const row = await db
     .prepare(
       `SELECT s.id AS sid, u.id AS uid, u.email, u.display_name, u.zodiac_sign,
-              u.role, u.email_verified, u.created_at
+              u.role, u.phone, u.email_verified, u.created_at
          FROM sessions s JOIN users u ON u.id = s.user_id
         WHERE s.id = ? AND s.expires_at > ?`,
     )
@@ -256,6 +363,7 @@ export async function getSessionUser(db, request) {
       display_name: row.display_name,
       zodiac_sign: row.zodiac_sign || null,
       role: row.role || 'user',
+      phone: row.phone || null,
       email_verified: !!row.email_verified,
       created_at: row.created_at,
     },

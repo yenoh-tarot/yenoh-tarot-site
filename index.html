@@ -115,6 +115,7 @@
   .shop-dropdown a:hover{color:#ffd76a;background:rgba(255,215,106,.12)}
   .shop-dropdown .soon-item{color:#ffe9a8}
   .shop-dropdown .soon-tag{font-size:14px;font-weight:600;letter-spacing:.04em;color:#fff3c4;background:rgba(245,197,81,.16);border:var(--gold-border);border-radius:999px;padding:0 12px}
+  .shop-divider{height:1px;margin:6px 10px;background:rgba(245,197,81,.45)}
   .horo-date{color:#ffd76a;font-size:18px;font-style:italic;margin:2px 0 0}
   .horo-teaser{display:block;max-width:760px;margin:52px auto 0;text-align:center;text-decoration:none;color:#ffedbe;border:var(--gold-border);background:var(--panel-bg);backdrop-filter:blur(2px) saturate(1.12);-webkit-backdrop-filter:blur(2px) saturate(1.12);box-shadow:var(--panel-glow);border-radius:26px;padding:26px 26px 24px;transition:transform .18s,box-shadow .18s}
   .horo-teaser:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(255,233,168,.12),0 0 34px rgba(245,197,81,.38),0 24px 52px rgba(0,0,0,.45)}
@@ -228,6 +229,9 @@
       <a href="../the-order-tarot/">The Order Tarot</a>
       <a href="../yenoh-tarot/">Yenoh Tarot</a>
       <a href="../jammin-tarot/">Jammin' Tarot</a>
+      <div class="shop-divider" aria-hidden="true"></div>
+      <a href="profile/" id="yp-profile-link" hidden>✦ View my profile</a>
+      <a href="profile/?edit=1" id="yp-edit-link" hidden>✦ Edit profile</a>
     </nav>
   </div>
   <div class="brand"><a href="#top" aria-label="Yenoh Tarot — home"><span class="spark" aria-hidden="true">✦</span> Yenoh Tarot <span class="spark" aria-hidden="true">✦</span></a></div>
@@ -607,6 +611,17 @@
   data-yenoh-signin to the nav "Sign in" link (and the footer "Sign in" link
   if there is one) so a visitor can reopen the pop-up after closing it.
 
+  Also, for the hamburger ("Shop Tarot") menu: inside the repo homepage's
+  #shop-dropdown nav, after the 7 deck links, add these lines:
+    <div class="shop-divider" aria-hidden="true"></div>
+    <a href="profile/" id="yp-profile-link" hidden>✦ View my profile</a>
+    <a href="profile/?edit=1" id="yp-edit-link" hidden>✦ Edit profile</a>
+  The style and the show-when-signed-in script for those links live in
+  this file (below). The links stay hidden until /api/auth/me says someone
+  is signed in, and hide again on sign-out. (Tiara, Jan 1, 2027: "View my
+  profile" stacked under Shop Tarot in the hamburger, signed-in only;
+  Jan 2, 2027: "Edit profile" in the same hamburger too.)
+
   Behaviour (Tiara, Jan 1, 2027):
   - Hovers over the homepage the first time a visitor lands on it.
   - X at the top right closes it; clicking the dimmed backdrop or pressing
@@ -646,10 +661,25 @@
   .yp-msg.error{display:block;background:rgba(255,46,90,.18);border:1px solid rgba(255,120,150,.6);color:#ffd9e2}
   .yp-msg.ok{display:block;background:rgba(46,160,90,.18);border:1px solid rgba(120,220,150,.6);color:#d9ffe6}
   .yp-fineprint{font-size:16px;color:rgba(253,243,216,.75);text-align:center;margin-top:18px}
+  /* The little scroll at sign-up — the disclosures. Same wording as
+     terms-disclosures.md (also on the account page and the profile page).
+     Short on purpose: a scroll, not a wall of text. */
+  .yp-terms-scroll{max-height:150px;overflow-y:auto;border:1px solid rgba(245,197,81,.6);border-radius:14px;background:rgba(0,0,0,.45);padding:12px 14px;font-size:17px;line-height:1.5;text-align:left}
+  .yp-terms-scroll p{margin:0 0 10px}
+  .yp-terms-title{color:#ffd76a;font-size:19px;font-weight:600}
   .yp-foot{font-size:16px;color:rgba(253,243,216,.75);text-align:center;margin-top:16px}
   .yp-signedin{text-align:center}
   .yp-signedin .big{font-size:26px;color:#ffe9a8;font-weight:600}
   .yp-signedin a{color:#ffd76a}
+  /* "View my profile" and "Edit profile" in the Shop Tarot hamburger —
+     signed-in only. The links themselves live in the repo homepage's
+     #shop-dropdown (see the note at the top of this file). The [hidden]
+     guard matters: the dropdown's own link rule sets display:flex, which
+     would beat the browser's built-in hiding for the hidden attribute. */
+  .shop-dropdown .shop-divider{height:1px;background:rgba(245,197,81,.35);margin:8px 10px}
+  .shop-dropdown a#yp-profile-link,.shop-dropdown a#yp-edit-link{color:#ffd76a;font-weight:600}
+  .shop-dropdown a#yp-profile-link[hidden]{display:none}
+  .shop-dropdown a#yp-edit-link[hidden]{display:none}
   .yp-linklike{background:none;border:none;cursor:pointer;color:#ffd76a;text-decoration:underline;font-family:inherit;font-size:19px;padding:4px}
   .yp-dialog a:focus-visible,.yp-dialog button:focus-visible,.yp-dialog input:focus-visible,.yp-dialog select:focus-visible{outline:2px solid #ffd76a;outline-offset:3px;border-radius:8px}
 </style>
@@ -673,6 +703,8 @@
         <input id="yp-up-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
         <label for="yp-up-password">Password</label>
         <input id="yp-up-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+        <label for="yp-up-phone">Phone <span style="font-weight:400">(optional — for getting back into your account one day)</span></label>
+        <input id="yp-up-phone" name="phone" type="tel" autocomplete="tel" placeholder="Only if you want to add it">
         <p class="yp-hint">Your password is stored scrambled — we never see it and never share your email.</p>
         <label for="yp-up-sign">Your sign <span style="font-weight:400">(optional)</span></label>
         <select id="yp-up-sign" name="zodiac_sign">
@@ -682,6 +714,16 @@
           <option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
         </select>
         <label class="yp-remember" for="yp-up-remember"><input id="yp-up-remember" name="remember_me" type="checkbox" checked> Remember me</label>
+        <label>A few things before you join</label>
+        <div class="yp-terms-scroll" tabindex="0">
+          <p class="yp-terms-title">A few things before you join</p>
+          <p><strong>Your page is yours.</strong> Your profile shows your name, your sign, and your birthday if you choose to share it. You can hide your birthday any time, and you can hide your friends list too. Only people who make an account get a profile, and nobody can make or change a profile for someone else.</p>
+          <p><strong>No marketing or selling — not yet.</strong> Right now, profiles and messages are for connecting, not for promoting or selling. That means no prices, no “buy this,” no shop links. Any marketing done or attempted before it is allowed will be blocked until changes are made to allow it. If something of yours is blocked, you will get a friendly note showing you what was caught — nothing happens to your account, no hold, no trouble.</p>
+          <p><strong>Everyone is equal.</strong> These rules apply to everyone — including Tiara’s own account.</p>
+          <p><strong>Your information stays safe.</strong> We only ask for your name, your email, and your sign if you want to share it. Your password is stored scrambled, never in plain words. We never read your address book. You can report anything that feels wrong, and Tiara only ever sees a message if someone reports it. <a href="privacy/">Read the full privacy page.</a></p>
+          <p><strong>Be kind.</strong></p>
+        </div>
+        <label class="yp-remember" for="yp-agree"><input id="yp-agree" name="agreed_terms" type="checkbox"> I agree to the terms above</label>
         <button class="yp-submit" type="submit">Create my account</button>
       </form>
 
@@ -692,6 +734,7 @@
         <input id="yp-in-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
         <label class="yp-remember" for="yp-in-remember"><input id="yp-in-remember" name="remember_me" type="checkbox"> Remember me</label>
         <button class="yp-submit" type="submit">Sign in</button>
+        <p class="yp-fineprint"><a href="account/?reset=1">Forgot password?</a></p>
       </form>
 
       <div class="yp-msg" id="yp-msg" role="status" aria-live="polite"></div>
@@ -760,11 +803,25 @@
     welcome.textContent = 'Welcome back, ' + user.display_name + '.';
     who.textContent = user.email + (user.zodiac_sign ? ' · ' + user.zodiac_sign : '');
     markSeen();
+    setProfileLink(true);
   }
   function showSignedOut() {
     signedBox.hidden = true;
     authBox.hidden = false;
     showTab('signup');
+    setProfileLink(false);
+  }
+
+  // "View my profile" and "Edit profile" in the Shop Tarot hamburger —
+  // only for signed-in visitors. The links live in the repo homepage's
+  // #shop-dropdown (see the note at the top of this file); this just shows
+  // or hides them. If the merge ever forgets a link, this safely does
+  // nothing for that one.
+  function setProfileLink(signedIn) {
+    var view = document.getElementById('yp-profile-link');
+    if (view) view.hidden = !signedIn;
+    var edit = document.getElementById('yp-edit-link');
+    if (edit) edit.hidden = !signedIn;
   }
 
   async function api(path, body) {
@@ -812,7 +869,9 @@
         password: document.getElementById('yp-up-password').value,
         display_name: document.getElementById('yp-up-name').value,
         zodiac_sign: sign,
+        phone: document.getElementById('yp-up-phone').value || null,
         remember_me: document.getElementById('yp-up-remember').checked,
+        agreed_terms: document.getElementById('yp-agree').checked,
       });
       showMsg('Your account is ready. Welcome to Yenoh Tarot.', 'ok');
       showSignedIn(data.user);
@@ -834,10 +893,11 @@
   fetch('/api/auth/me', { credentials: 'same-origin' })
     .then(function (res) { return res.ok ? res.json() : null; })
     .then(function (data) {
-      if (data && data.user) { markSeen(); return; }
+      if (data && data.user) { markSeen(); setProfileLink(true); return; }
+      setProfileLink(false);
       if (!seen()) setTimeout(show, 800);
     })
-    .catch(function () { if (!seen()) setTimeout(show, 800); });
+    .catch(function () { setProfileLink(false); if (!seen()) setTimeout(show, 800); });
 })();
 </script>
 
